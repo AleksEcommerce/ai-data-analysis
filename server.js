@@ -24,7 +24,7 @@ if (production) {
   vite = await createViteServer({ server: { middlewareMode: true, hmr: { server }, fs: { allow: [fileURLToPath(new URL('./client', import.meta.url)), fileURLToPath(new URL('./node_modules', import.meta.url))] } }, appType: 'custom' });
   app.use(vite.middlewares);
 }
-app.get(['/', '/bigquery-report', '/analytics-preview'], async (req, res, next) => {
+app.get(['/', '/dashboard', '/bigquery-report', '/analytics-preview'], async (req, res, next) => {
   try {
     const path = production ? './dist/index.html' : './client/index.html';
     let html = await readFile(new URL(path, import.meta.url), 'utf8');
@@ -40,7 +40,7 @@ server.on('error', async error => {
   console.error(error.code === 'EADDRINUSE' ? `Порт ${port} занят. Остановите предыдущий сервер через Ctrl+C.` : error.message);
   await vite?.close(); process.exitCode = 1;
 });
-server.listen(port, 'localhost', () => console.log(`Puremetics React: http://localhost:${port}/bigquery-report`));
+server.listen(port, 'localhost', () => console.log(`Puremetics dashboard: http://localhost:${port}/dashboard`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, async () => {
   await vite?.close(); server.close(() => process.exit(0));
 });

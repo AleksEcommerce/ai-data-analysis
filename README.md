@@ -12,6 +12,12 @@ Rows are cached per day in ignored `.cache/metrics/` until midnight in `SHOP_TIM
 
 Development without BigQuery: `METRICS_FIXTURE_FILE=.cache/bigquery/<file>.json npm start` reads rows from a saved report; responses carry a `fixture_mode` warning.
 
+## Dashboard page (alpha, stage 3)
+
+Open http://localhost:3000/dashboard (also `/`). Widgets load data through `/api/query` with TanStack Query: KPI with sparkline and comparison, trends (line, bar, area, split series, dashed comparison, hover values), breakdowns (bars, donut, list), sortable tables with totals. Provisional metrics carry a «предварительно» badge; data warnings and metric notes are under «Примечания». «Обновить данные» reloads all visible periods from BigQuery. «Сбросить раскладку» restores the default page. Layout editing arrives in stages 4–5.
+
+Theme: dashboard styles (`client/src/dashboard/dashboard.css`) use the same tokens as the design preview (`client/src/analytics/tokens.css`). After pulling run `npm install` (new: @tanstack/react-query).
+
 ## Dashboard model (alpha, stage 2)
 
 `client/src/dashboard/`: configuration types, zod schema, inheritance resolver (widget → section → page), relative periods and comparisons in shop days, default page and widget templates, Zustand store saved to localStorage key `puremetics.dashboard`. After pulling this stage run `npm install` (new: zustand, zod, vitest). `npm test` runs server tests (node:test) and client model tests (vitest).

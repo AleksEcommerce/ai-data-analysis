@@ -1,10 +1,11 @@
 const pages = [
+  { href: '/dashboard', label: 'Дашборд' },
   { href: '/analytics-preview', label: 'Analytics Preview' },
   { href: '/bigquery-report', label: 'BigQuery JSON' },
 ];
 
 export function AppHeader() {
-  const current = location.pathname === '/' ? '/bigquery-report' : location.pathname;
+  const current = location.pathname === '/' ? '/dashboard' : location.pathname;
   return <header className="app-header">
     <span className="brand">Shopify Analytics</span>
     <nav aria-label="Разделы">{pages.map(page =>

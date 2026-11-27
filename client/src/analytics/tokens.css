@@ -1,5 +1,5 @@
 /* All tokens are scoped to the preview. Change theme here without touching components. */
-.analytics-shell {
+.analytics-shell, .db-shell {
   --an-font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --an-font-size: .875rem;
   --an-font-small: .75rem;

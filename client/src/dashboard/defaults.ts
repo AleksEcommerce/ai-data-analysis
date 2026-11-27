@@ -56,7 +56,7 @@ export function defaultPage(today: string): Page {
     sections: [
       {
         id: newId(), title: 'Обзор', collapsed: false, context: {},
-        widgets: ['kpi_orders', 'kpi_net_sales', 'kpi_aov', 'kpi_new_share', 'trend_orders_segment', 'sales_by_category', 'segment_mix', 'category_table']
+        widgets: ['kpi_orders', 'kpi_net_sales', 'kpi_aov', 'kpi_new_share', 'trend_orders_segment', 'segment_mix', 'trend_sales', 'sales_by_category', 'category_table']
           .map(id => widgetFromTemplate(id)),
       },
       ...splitMonthSections(today),

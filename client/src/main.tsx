@@ -1,7 +1,9 @@
+import type React from 'react';
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './styles.css';
 import AnalyticsPage from './analytics/AnalyticsPage';
+import DashboardPage from './dashboard/DashboardPage';
 import { AppHeader } from './AppHeader';
 
 type Period = { from: string; to: string };
@@ -49,4 +51,6 @@ function App() {
       </section>
     </main></>;
 }
-createRoot(document.getElementById('root')!).render(<><AppHeader/>{location.pathname === '/analytics-preview' ? <AnalyticsPage/> : <App/>}</>);
+const routes: Record<string, () => React.ReactElement> = { '/': DashboardPage, '/dashboard': DashboardPage, '/analytics-preview': AnalyticsPage, '/bigquery-report': App };
+const Page = routes[location.pathname] ?? App;
+createRoot(document.getElementById('root')!).render(<><AppHeader/><Page/></>);
