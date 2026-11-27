@@ -123,6 +123,9 @@ open_questions:
   - Как определяется New / Returning customer?
   - Формулы New Customer Order Share и New Customer Sales Share в Looker Studio.
   - Расписание обновления, глубина пересчёта, где хранится статус успешной загрузки.
+  - Смешиваются ли заказ и возврат в одной строке (пример 2026-11-02 general_collections New)?
+  - Отсутствие строки означает ноль?
+  - Стабильны ли коды entry_category_code?
 
 changelog:
   - 2026-11-27: черновик карточки по данным и коду, без подтверждения аналитика.

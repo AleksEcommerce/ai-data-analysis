@@ -18,14 +18,14 @@
 ## Разрезы
 
 - [ ] 5. `entry_category_code` / `entry_category_name`: это категория страницы, с которой начался визит, а не категория купленного товара. Верно?
-- [ ] 6. Что попадает в `unknown`, `other_urls`, `service_pages`, `search`? Почему у `unknown` значение `entry_group_kind = UNMAPPED`?
+- [ ] 6. Что попадает в `unknown`, `other_urls`, `service_pages`, `search`? Почему у `unknown` значение `entry_group_kind = UNMAPPED`? За 1–26 ноября на `service_pages` приходится 18,8% `net_sales`, на `unknown` 11,6%: это ожидаемо?
 - [ ] 7. `customer_segment`: по какому правилу клиент считается New, а по какому Returning (первый заказ вообще или в каком-то окне)?
 - [ ] 8. Представление оставляет только `New Customer Web Orders` и `Returning Customer Web Orders`. Какие ещё сегменты есть в `puremetics_entry_sales_daily` и почему они исключены?
 
 ## Показатели
 
 - [ ] 9. В какой валюте `total_sales`, `net_sales`, `aov_weighted_basis`?
-- [ ] 10. Чем `total_sales` отличается от `net_sales` (налоги, доставка, скидки)?
+- [ ] 10. Чем `total_sales` отличается от `net_sales` (налоги, доставка, скидки)? За 1–26 ноября `total_sales` / `net_sales` = 1,251.
 - [ ] 11. Что такое `aov_weighted_basis`? Почему в 63 строках из 484 он отличается от `net_sales`? Пример: 2026-11-02, `general_collections`, New: `net_sales = -32.68`, `aov_weighted_basis = 12.56`.
 - [ ] 12. `aov_order_count` во всех строках равен `orders`. Может ли он когда-нибудь отличаться?
 - [ ] 13. Средний чек правильно считать как `SUM(aov_weighted_basis) / SUM(aov_order_count)`? Какую формулу использует Looker?
@@ -53,3 +53,9 @@
 ## Остальные источники
 
 - [ ] 22. Какие из 20 представлений `reporting_looker_studio` используются в текущем отчёте и на каких страницах? Какие из них backup или устаревшие?
+
+## Добавлено в ходе разработки альфы (2026-11-27)
+
+- [ ] 23. Может ли в одной строке смешиваться новый заказ и возврат? Пример: 2026-11-02, `general_collections`, New: `orders = 1`, `net_sales = -32.68`, `net_items_sold = -3`, `aov_weighted_basis = 12.56`. Тогда `net_sales` строки не описывает заказы этого дня.
+- [ ] 24. Отсутствие строки за день для сочетания категории и типа клиента всегда означает 0 заказов и 0 продаж? Дашборд заполняет такие дни нулями.
+- [ ] 25. Стабильны ли коды `entry_category_code`? Могут ли появиться новые категории или измениться названия `entry_category_name` для прошлых дней?

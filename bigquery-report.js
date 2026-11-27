@@ -1,12 +1,16 @@
 import { BigQuery } from '@google-cloud/bigquery';
 import { createReportCache } from './report-cache.js';
+import { appSettings } from './config/app.js';
+import { calendarDay, addDays } from './metrics/dates.js';
 
 export const source = 'puremetics-metrics.reporting_looker_studio.puremetics_entry_customer_mix_daily';
 
 
-export function reportPeriod(query, now = new Date()) {
-  const to = query.to ?? new Date(now.getTime() - 86400000).toISOString().slice(0, 10);
-  const from = query.from ?? new Date(now.getTime() - 30 * 86400000).toISOString().slice(0, 10);
+// Default: the previous 30 calendar days of the shop time zone, excluding today.
+export function reportPeriod(query, now = new Date(), timeZone = appSettings().shopTimeZone) {
+  const today = calendarDay(now, timeZone);
+  const to = query.to ?? addDays(today, -1);
+  const from = query.from ?? addDays(today, -30);
   for (const value of [from, to]) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value) {
       throw new Error('Укажите существующие даты в формате YYYY-MM-DD.');

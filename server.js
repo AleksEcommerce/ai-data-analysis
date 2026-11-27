@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { registerBigQueryReport } from './bigquery-report.js';
+import { registerMetricsApi } from './metrics/api.js';
 
 dotenv.config({ path: fileURLToPath(new URL('.env', import.meta.url)), quiet: true });
 const production = process.argv.includes('--production');
@@ -13,6 +14,7 @@ const app = express();
 const server = createServer(app);
 app.disable('x-powered-by');
 registerBigQueryReport(app);
+registerMetricsApi(app);
 app.get('/api/{*path}', (req, res) => res.status(404).json({ error: 'API route not found' }));
 let vite;
 if (production) {

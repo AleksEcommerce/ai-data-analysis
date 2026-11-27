@@ -1,5 +1,21 @@
 # Shopify Analytics POC
 
+## Dashboard metrics API (alpha, stage 1)
+
+Server layer for dashboard widgets: `metrics/`. Plan: [docs/alpha-plan.md](./docs/alpha-plan.md).
+
+- `GET /api/catalog`: metrics, dimensions, statuses (`observed`, `provisional`), shop time zone and today.
+- `POST /api/query`: `{ "metrics": ["orders"], "breakdown": "day", "split": "customer_segment", "filters": { "entry_category": ["home"] }, "ranges": [{ "from": "2026-11-01", "to": "2026-11-10" }] }`. Breakdowns: `none`, `day`, `week`, `month`, `customer_segment`, `entry_category`, `entry_group_kind`. Up to 8 metrics, 4 ranges, 366 days per range. Days without rows are returned as zero. Responses include `warnings` for disputed or incomplete data.
+- `POST /api/query/refresh`: `{ "from", "to" }` reloads these days from BigQuery.
+
+Rows are cached per day in ignored `.cache/metrics/` until midnight in `SHOP_TIMEZONE` (Europe/Berlin), so overlapping periods do not query BigQuery again. Money is summed exactly (BigInt) and returned as decimal strings with 2 digits; ratios as numbers. The browser never sends SQL.
+
+Development without BigQuery: `METRICS_FIXTURE_FILE=.cache/bigquery/<file>.json npm start` reads rows from a saved report; responses carry a `fixture_mode` warning.
+
+## Dashboard model (alpha, stage 2)
+
+`client/src/dashboard/`: configuration types, zod schema, inheritance resolver (widget → section → page), relative periods and comparisons in shop days, default page and widget templates, Zustand store saved to localStorage key `puremetics.dashboard`. After pulling this stage run `npm install` (new: zustand, zod, vitest). `npm test` runs server tests (node:test) and client model tests (vitest).
+
 ## Analytics design preview
 
 Open http://localhost:3000/analytics-preview after `npm start`. Separate Shopify-inspired layout with synthetic fixtures, 24 cards and theme variables. See [theme documentation](./client/src/analytics/README.md). Restart the Node server once to register the new route; subsequent client edits use hot reload.
@@ -85,8 +101,9 @@ add access control before any public deployment.
 Settings: `config/report-cache.js`, overridable in `.env`:
 
 ```dotenv
+SHOP_TIMEZONE=Europe/Berlin
 BIGQUERY_CACHE_ENABLED=true
-BIGQUERY_CACHE_TIMEZONE=Europe/Bucharest
+# BIGQUERY_CACHE_TIMEZONE=...  (optional; defaults to SHOP_TIMEZONE)
 ```
 
 GET `/api/bigquery-report?from=...&to=...` reuses the saved report for that exact

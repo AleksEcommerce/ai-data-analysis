@@ -6,28 +6,30 @@ import { AppHeader } from './AppHeader';
 
 type Period = { from: string; to: string };
 type Report = { source: string; period: Period; fetched_at: string; row_count: number; cache: { enabled: boolean; hit: boolean; day: string; time_zone: string }; rows: Record<string, unknown>[] };
-function initialPeriod(): Period {
+// Without dates in the URL the server picks the default period in the shop time zone.
+function initialPeriod(): Period | null {
   const params = new URLSearchParams(location.search);
-  const day = (offset: number) => new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
-  return { from: params.get('from') ?? day(30), to: params.get('to') ?? day(1) };
+  const from = params.get('from'), to = params.get('to');
+  return from && to ? { from, to } : null;
 }
 function App() {
-  const [period, setPeriod] = useState(initialPeriod);
+  const [period, setPeriod] = useState<Period>(() => initialPeriod() ?? { from: '', to: '' });
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const controller = useRef<AbortController | null>(null);
-  async function load(selected: Period, refresh = false) {
+  async function load(selected: Period | null, refresh = false) {
     controller.current?.abort();
     const current = new AbortController(); controller.current = current;
     setLoading(true); setError(''); setReport(null);
-    const params = new URLSearchParams(selected);
-    history.replaceState(null, '', `/bigquery-report?${params}`);
+    const params = new URLSearchParams(selected ?? {});
+    if (selected) history.replaceState(null, '', `/bigquery-report?${params}`);
     try {
       const response = await fetch(`/api/bigquery-report${refresh ? '/refresh' : ''}?${params}`, { method: refresh ? 'POST' : 'GET', signal: current.signal });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || 'Не удалось получить данные.');
       setReport(body);
+      if (!selected) setPeriod(body.period);
     } catch (cause) {
       if (!current.signal.aborted) setError(cause instanceof Error ? cause.message : 'Ошибка загрузки.');
     } finally { if (!current.signal.aborted) setLoading(false); }
