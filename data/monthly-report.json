@@ -1,0 +1,3191 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "monthly-report-08-09-2026",
+  "metadata": {
+    "title": "Monthly Report — Puremetics / Shopify",
+    "brandAsReported": "Puremetics",
+    "preparedBy": [
+      "Slava",
+      "Sergei"
+    ],
+    "declaredPeriods": {
+      "current": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "previous": {
+        "start": "2026-08-01",
+        "end": "2026-08-31"
+      }
+    },
+    "dataSourcesAsReported": [
+      "Shopify",
+      "Triple Whale",
+      "GA4",
+      "BigQuery",
+      "Meta"
+    ],
+    "exclusionsAsReported": [
+      "retention"
+    ],
+    "source": {
+      "filename": "MONTHLY REPORT 08-09.2026.pdf",
+      "format": "PDF",
+      "pageCount": 14,
+      "sha256": "44d01936bff070054d6a31cefd8ff4fb006ecc3991c0f23179a3e9fdc3329f2d"
+    },
+    "extraction": {
+      "method": "PDF text extraction and manual visual transcription of embedded screenshots",
+      "date": "2026-10-26",
+      "scope": "All readable visible table cells; inaccessible rows and exact unlabelled chart points are not reconstructed",
+      "completeUnderlyingDataset": false
+    }
+  },
+  "conventions": {
+    "percent": "Percentage values use a 0–100 scale: 5.95 means 5.95%, not 0.0595.",
+    "reportedChangePercent": "Relative percent change as printed; preserved without silently correcting rounding or errors.",
+    "reportedChange": "Absolute change as printed; percentage-point differences for rate metrics.",
+    "null": "Missing, blank, clipped or unavailable; never automatically interpreted as zero.",
+    "status": "reportedStatus is copied from the PDF; computedTargetStatus is separately derived.",
+    "periods": "Section periods take precedence over the cover period. Unspecified periods remain unresolved.",
+    "dailyRates": "Daily rate values are transcribed; do not average them to reproduce period rates without denominators.",
+    "assets": "Paths are relative to this JSON file. Screenshots preserve information not available as exact numbers."
+  },
+  "products": [
+    {
+      "id": "gut_health",
+      "labelsAsReported": [
+        "Gut Health Strawberry",
+        "Gut Health Blend"
+      ],
+      "url": "https://tryceltara.com/products/gut-health-blend",
+      "identityNeedsConfirmation": true
+    },
+    {
+      "id": "mango_pineapple",
+      "labelsAsReported": [
+        "Mango & Pineapple"
+      ],
+      "url": "https://tryceltara.com/products/mango-pineapple"
+    },
+    {
+      "id": "liver_health",
+      "labelsAsReported": [
+        "Liver Health Blend"
+      ],
+      "url": "https://tryceltara.com/products/liver-health-blend"
+    },
+    {
+      "id": "metabolic_health",
+      "labelsAsReported": [
+        "Metabolic Health Blend"
+      ],
+      "url": null
+    },
+    {
+      "id": "immune_support",
+      "labelsAsReported": [
+        "Immune Support Blend"
+      ],
+      "url": null
+    }
+  ],
+  "coreStoreMetrics": {
+    "sourcePage": 2,
+    "periods": {
+      "current": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "previous": {
+        "start": "2026-08-01",
+        "end": "2026-08-31"
+      }
+    },
+    "metrics": [
+      {
+        "id": "new_customer_sales",
+        "label": "Total Sales / New Customers",
+        "unit": "EUR",
+        "current": 41331.83,
+        "previous": 63704.47,
+        "reportedChangePercent": -35.12
+      },
+      {
+        "id": "returning_customer_sales",
+        "label": "Total Sales / Returning Customers",
+        "unit": "EUR",
+        "current": 147662.18,
+        "previous": 78592.19,
+        "reportedChangePercent": 87.88
+      },
+      {
+        "id": "new_customer_paid_orders",
+        "label": "Paid Orders / New Customers",
+        "unit": "count",
+        "current": 738,
+        "previous": 1223,
+        "reportedChangePercent": -39.66
+      },
+      {
+        "id": "returning_customer_paid_orders",
+        "label": "Paid Orders / Returning Customers",
+        "unit": "count",
+        "current": 2256,
+        "previous": 1284,
+        "reportedChangePercent": 75.7
+      },
+      {
+        "id": "sessions",
+        "label": "Sessions",
+        "unit": "count",
+        "current": 43012,
+        "previous": 33281,
+        "reportedChangePercent": 29.24
+      },
+      {
+        "id": "new_customer_draft_orders",
+        "label": "Draft Orders / New Customers",
+        "unit": "count",
+        "current": 1,
+        "previous": null,
+        "reportedChangePercent": 100,
+        "previousRaw": "-"
+      },
+      {
+        "id": "new_customer_canceled_orders",
+        "label": "Canceled Orders / New Customers",
+        "unit": "count",
+        "current": 2,
+        "previous": 5,
+        "reportedChangePercent": -60
+      },
+      {
+        "id": "returning_customer_draft_orders",
+        "label": "Draft Orders / Returning Customers",
+        "unit": "count",
+        "current": 21,
+        "previous": 27,
+        "reportedChangePercent": -22.22
+      },
+      {
+        "id": "returning_customer_canceled_orders",
+        "label": "Canceled Orders / Returning Customers",
+        "unit": "count",
+        "current": 16,
+        "previous": 4,
+        "reportedChangePercent": 300
+      },
+      {
+        "id": "new_customer_aov",
+        "label": "Paid Orders AOV / New Customers",
+        "unit": "EUR",
+        "current": 45.48,
+        "previous": 42.03,
+        "reportedChangePercent": 8.21
+      },
+      {
+        "id": "returning_customer_aov",
+        "label": "Paid Orders AOV / Returning Customers",
+        "unit": "EUR",
+        "current": 54.05,
+        "previous": 50.23,
+        "reportedChangePercent": 7.61
+      },
+      {
+        "id": "all_paid_orders_aov",
+        "label": "Paid Orders AOV / All Paid Orders",
+        "unit": "EUR",
+        "current": 51.94,
+        "previous": 46.23,
+        "reportedChangePercent": 12.35
+      },
+      {
+        "id": "conversion_rate",
+        "label": "Conversion Rate",
+        "unit": "percent",
+        "current": 5.95,
+        "previous": 6.24,
+        "reportedChangePercent": -4.65,
+        "currentRaw": "5.95",
+        "previousRaw": "6.24",
+        "unitInferredFromPage3": true
+      },
+      {
+        "id": "bounce_rate",
+        "label": "Bounce Rate",
+        "unit": "percent",
+        "current": 58.15,
+        "previous": 55.14,
+        "reportedChangePercent": 5.46
+      },
+      {
+        "id": "revenue_per_session",
+        "label": "Revenue per Session",
+        "unit": "EUR",
+        "current": 2.88,
+        "previous": 2.67,
+        "reportedChangePercent": 7.87
+      }
+    ]
+  },
+  "performanceKpis": {
+    "sourcePage": 3,
+    "periods": {
+      "current": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "previous": {
+        "start": "2026-08-01",
+        "end": "2026-08-31"
+      }
+    },
+    "targetHeadingAsReported": "N-CEC target: <= 83.38",
+    "metrics": [
+      {
+        "id": "n_mer",
+        "label": "N-Mer [NC ROAS]",
+        "unit": "ratio",
+        "current": 0.61,
+        "previous": 0.64,
+        "reportedChangePercent": -4.69,
+        "target": {
+          "operator": ">=",
+          "value": 0.8
+        },
+        "reportedStatus": {
+          "current": "below",
+          "previous": "below"
+        },
+        "computedTargetStatus": {
+          "current": "not_met",
+          "previous": "not_met"
+        }
+      },
+      {
+        "id": "n_cac",
+        "label": "N-CAC [NC CPA]",
+        "unit": "EUR",
+        "current": 93.9,
+        "previous": 91,
+        "reportedChangePercent": 3.19,
+        "target": {
+          "operator": "<=",
+          "value": 83.38
+        },
+        "reportedStatus": {
+          "current": "below",
+          "previous": "below"
+        },
+        "computedTargetStatus": {
+          "current": "not_met",
+          "previous": "not_met"
+        }
+      },
+      {
+        "id": "store_cr",
+        "label": "Store CR",
+        "unit": "percent",
+        "current": 5.95,
+        "previous": 6.24,
+        "reportedChangePercent": -4.65,
+        "target": {
+          "operator": ">=",
+          "value": 5
+        },
+        "reportedStatus": {
+          "current": "critical",
+          "previous": "below"
+        },
+        "computedTargetStatus": {
+          "current": "met",
+          "previous": "met"
+        }
+      },
+      {
+        "id": "added_to_cart_rate",
+        "label": "Added to Cart Rate",
+        "unit": "percent",
+        "current": 12.7,
+        "previous": 15.94,
+        "reportedChangePercent": -20.33,
+        "target": {
+          "operator": ">=",
+          "value": 12
+        },
+        "reportedStatus": {
+          "current": "critical",
+          "previous": "below"
+        },
+        "computedTargetStatus": {
+          "current": "met",
+          "previous": "met"
+        }
+      },
+      {
+        "id": "checkout_atc_rate",
+        "label": "Checkout / ATC Rate",
+        "unit": "percent",
+        "current": 12.7,
+        "previous": 15.94,
+        "reportedChangePercent": -20.33,
+        "target": {
+          "operator": ">=",
+          "value": 60
+        },
+        "reportedStatus": {
+          "current": "critical",
+          "previous": "below"
+        },
+        "computedTargetStatus": {
+          "current": "not_met",
+          "previous": "not_met"
+        }
+      },
+      {
+        "id": "checkout_conversion_rate",
+        "label": "Checkout Conversion Rate",
+        "unit": "percent",
+        "current": 73.91,
+        "previous": 68.19,
+        "reportedChangePercent": 8.39,
+        "target": {
+          "operator": ">=",
+          "value": 70
+        },
+        "reportedStatus": {
+          "current": "below",
+          "previous": "below"
+        },
+        "computedTargetStatus": {
+          "current": "met",
+          "previous": "not_met"
+        }
+      }
+    ]
+  },
+  "promotedProductPerformance": {
+    "sourcePage": 4,
+    "periods": null,
+    "periodLabelsAsReported": [
+      "Текущая",
+      "Предыдущая"
+    ],
+    "periodNote": "No dates on page 4; many numbers match the October weekly breakdown. Do not assign the cover month automatically.",
+    "products": [
+      {
+        "productId": "gut_health",
+        "metrics": [
+          {
+            "id": "new_customer_orders",
+            "label": "New Customer Orders",
+            "unit": "count",
+            "current": 14,
+            "previous": 25,
+            "reportedChangePercent": -44
+          },
+          {
+            "id": "new_customer_sales",
+            "label": "New Customer Sales",
+            "unit": "EUR",
+            "current": 853.96,
+            "previous": 1326.11,
+            "reportedChangePercent": -35.6
+          },
+          {
+            "id": "ad_spend_meta",
+            "label": "Ad Spend Meta",
+            "unit": "EUR",
+            "current": 0,
+            "previous": 818.16,
+            "reportedChangePercent": -100
+          },
+          {
+            "id": "new_customer_aov",
+            "label": "New Customer AOV",
+            "unit": "EUR",
+            "current": 57.83,
+            "previous": 53.6,
+            "reportedChangePercent": 7.89
+          },
+          {
+            "id": "sessions",
+            "label": "Sessions",
+            "unit": "count",
+            "current": 499,
+            "previous": 910,
+            "reportedChangePercent": -45.16
+          },
+          {
+            "id": "conversion_rate",
+            "label": "Conversion rate",
+            "unit": "percent",
+            "current": 4.61,
+            "previous": 3.52,
+            "reportedChangePercent": 31.07
+          },
+          {
+            "id": "added_to_cart_rate",
+            "label": "Added to Cart Rate",
+            "unit": "percent",
+            "current": 11.02,
+            "previous": 9.78,
+            "reportedChangePercent": 12.7
+          },
+          {
+            "id": "reached_checkout_rate",
+            "label": "Reached Checkout Rate",
+            "unit": "percent",
+            "current": 70.91,
+            "previous": 71.91,
+            "reportedChangePercent": -1.39
+          },
+          {
+            "id": "checkout_conversion_rate",
+            "label": "Checkout Conversion Rate",
+            "unit": "percent",
+            "current": 58.97,
+            "previous": 50,
+            "reportedChangePercent": 17.95
+          }
+        ]
+      },
+      {
+        "productId": "mango_pineapple",
+        "metrics": [
+          {
+            "id": "new_customer_orders",
+            "label": "New Customer Orders",
+            "unit": "count",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "new_customer_sales",
+            "label": "New Customer Sales",
+            "unit": "EUR",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "ad_spend_meta",
+            "label": "Ad Spend Meta",
+            "unit": "EUR",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "new_customer_aov",
+            "label": "New Customer AOV",
+            "unit": "EUR",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "sessions",
+            "label": "Sessions",
+            "unit": "count",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "conversion_rate",
+            "label": "Conversion rate",
+            "unit": "percent",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "added_to_cart_rate",
+            "label": "Added to Cart Rate",
+            "unit": "percent",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "reached_checkout_rate",
+            "label": "Reached Checkout Rate",
+            "unit": "percent",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          },
+          {
+            "id": "checkout_conversion_rate",
+            "label": "Checkout Conversion Rate",
+            "unit": "percent",
+            "current": null,
+            "previous": null,
+            "reportedChangePercent": null
+          }
+        ]
+      },
+      {
+        "productId": "liver_health",
+        "metrics": [
+          {
+            "id": "new_customer_orders",
+            "label": "New Customer Orders",
+            "unit": "count",
+            "current": 265,
+            "previous": 234,
+            "reportedChangePercent": 13.25
+          },
+          {
+            "id": "new_customer_sales",
+            "label": "New Customer Sales",
+            "unit": "EUR",
+            "current": 14399.78,
+            "previous": 13516.29,
+            "reportedChangePercent": 6.54
+          },
+          {
+            "id": "ad_spend_meta",
+            "label": "Ad Spend Meta",
+            "unit": "EUR",
+            "current": 29119.35,
+            "previous": 25557.45,
+            "reportedChangePercent": 13.94
+          },
+          {
+            "id": "new_customer_aov",
+            "label": "New Customer AOV",
+            "unit": "EUR",
+            "current": 54.94,
+            "previous": 56.3,
+            "reportedChangePercent": -2.42
+          },
+          {
+            "id": "sessions",
+            "label": "Sessions",
+            "unit": "count",
+            "current": 9692,
+            "previous": 7598,
+            "reportedChangePercent": 27.56
+          },
+          {
+            "id": "conversion_rate",
+            "label": "Conversion rate",
+            "unit": "percent",
+            "current": 2.84,
+            "previous": 3.36,
+            "reportedChangePercent": -15.46
+          },
+          {
+            "id": "added_to_cart_rate",
+            "label": "Added to Cart Rate",
+            "unit": "percent",
+            "current": 8.2,
+            "previous": 9.53,
+            "reportedChangePercent": -13.92
+          },
+          {
+            "id": "reached_checkout_rate",
+            "label": "Reached Checkout Rate",
+            "unit": "percent",
+            "current": 77.11,
+            "previous": 78.59,
+            "reportedChangePercent": -1.89
+          },
+          {
+            "id": "checkout_conversion_rate",
+            "label": "Checkout Conversion Rate",
+            "unit": "percent",
+            "current": 44.86,
+            "previous": 44.82,
+            "reportedChangePercent": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  "promoCodes": {
+    "sourcePage": 5,
+    "chartPeriod": {
+      "start": "2026-09-19",
+      "end": "2026-10-18"
+    },
+    "tablePeriods": {
+      "current": {
+        "start": "2026-10-12",
+        "end": "2026-10-18"
+      },
+      "previous": {
+        "start": "2026-10-05",
+        "end": "2026-10-11"
+      }
+    },
+    "currencyAsReported": "USD",
+    "discountColumnLabel": "Applied Discounts ($)",
+    "visibleRows": [
+      {
+        "code": "WELCOME10",
+        "orders": 181,
+        "previousWeekOrders": 179,
+        "reportedChangeOrders": 2,
+        "reportedChangePercent": 1.12,
+        "appliedDiscounts": 1060.71
+      },
+      {
+        "code": "BDAY",
+        "orders": 17,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 17,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 50.73
+      },
+      {
+        "code": "RITUAL",
+        "orders": 16,
+        "previousWeekOrders": 13,
+        "reportedChangeOrders": 3,
+        "reportedChangePercent": 23.08,
+        "appliedDiscounts": 157.51
+      },
+      {
+        "code": "DEE",
+        "orders": 3,
+        "previousWeekOrders": 1,
+        "reportedChangeOrders": 2,
+        "reportedChangePercent": 200,
+        "appliedDiscounts": 32.35
+      },
+      {
+        "code": "ASHLEYPEREZ",
+        "orders": 1,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 1,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 13.18
+      },
+      {
+        "code": "ARIELNICOLETTE",
+        "orders": 1,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 1,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 13.18
+      },
+      {
+        "code": "ASHLEE",
+        "orders": 0,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 0,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 0
+      },
+      {
+        "code": "LELA",
+        "orders": 0,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 0,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 0
+      },
+      {
+        "code": "NASEYA",
+        "orders": 0,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 0,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 0
+      },
+      {
+        "code": "TRY20",
+        "orders": 0,
+        "previousWeekOrders": 0,
+        "reportedChangeOrders": 0,
+        "reportedChangePercent": null,
+        "appliedDiscounts": 0
+      }
+    ],
+    "underlyingTableRowsAsReported": 95,
+    "sourceAsset": "assets/page-05.png",
+    "charts": [
+      {
+        "title": "Daily Promo Code Usage Trends",
+        "exactSeries": null,
+        "reason": "Only plotted lines; no exact daily values printed.",
+        "visibleLegendLabels": [
+          "WELCOM...",
+          "RITUAL",
+          "BDAY",
+          "DEE",
+          "DRARCHI..."
+        ]
+      },
+      {
+        "title": "Daily Total Eligible Orders",
+        "exactSeries": null,
+        "reason": "Only plotted line; no exact daily values printed."
+      },
+      {
+        "title": "Top Promo Codes by Orders",
+        "exactValues": null,
+        "reason": "Bars have no numeric labels; chart period differs from weekly table.",
+        "labelsInDisplayOrder": [
+          "WELCOME10",
+          "RITUAL",
+          "BDAY",
+          "DEE",
+          "DRARCHIMAMAJOR",
+          "DENA10",
+          "ASHLEYPEREZ",
+          "ARIELNICOLETTE",
+          "LELA",
+          "TANEEYAH",
+          "CLARACRAESMEYER",
+          "COMEBACK15",
+          "KEEP20",
+          "LABOR5",
+          "ESLI",
+          "START15",
+          "KAYLASAVAGE",
+          "MADISON",
+          "YANNALOVE",
+          "MEGHAN"
+        ]
+      }
+    ]
+  },
+  "landingPagePerformance": {
+    "sourcePages": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "periods": {
+      "current": {
+        "start": "2026-10-12",
+        "end": "2026-10-18"
+      },
+      "previous": {
+        "start": "2026-10-05",
+        "end": "2026-10-11"
+      }
+    },
+    "sourceAsReported": "Shopify",
+    "chartMode": "All Products",
+    "trendMode": "Daily",
+    "metrics": [
+      {
+        "id": "conversion_rate",
+        "label": "Overall store CR",
+        "sectionNumberAsReported": "4.1",
+        "sourcePage": 6,
+        "unit": "percent",
+        "target": 3.5,
+        "direction": "higher",
+        "summary": [
+          {
+            "productId": "gut_health",
+            "current": 4.61,
+            "previous": 3.52,
+            "reportedChange": 1.09,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": 31.07,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "mango_pineapple",
+            "current": 1.59,
+            "previous": 2.63,
+            "reportedChange": -1.04,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -39.68,
+            "reportedStatus": "Worse"
+          },
+          {
+            "productId": "liver_health",
+            "current": 2.84,
+            "previous": 3.36,
+            "reportedChange": -0.52,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -15.46,
+            "reportedStatus": "Worse"
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "productId": "gut_health"
+          },
+          {
+            "rank": 2,
+            "productId": "liver_health"
+          },
+          {
+            "rank": 3,
+            "productId": "mango_pineapple"
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-10-12",
+            "gut_health": 3.95,
+            "mango_pineapple": null,
+            "liver_health": 2.66,
+            "target": 3.5
+          },
+          {
+            "date": "2026-10-13",
+            "gut_health": 5.17,
+            "mango_pineapple": null,
+            "liver_health": 2.69,
+            "target": 3.5
+          },
+          {
+            "date": "2026-10-14",
+            "gut_health": 6.38,
+            "mango_pineapple": null,
+            "liver_health": 3.19,
+            "target": 3.5
+          },
+          {
+            "date": "2026-10-15",
+            "gut_health": 2.7,
+            "mango_pineapple": null,
+            "liver_health": 2.5,
+            "target": 3.5
+          },
+          {
+            "date": "2026-10-16",
+            "gut_health": 5.48,
+            "mango_pineapple": null,
+            "liver_health": 3,
+            "target": 3.5
+          },
+          {
+            "date": "2026-10-17",
+            "gut_health": 3.57,
+            "mango_pineapple": null,
+            "liver_health": 3.31,
+            "target": 3.5
+          },
+          {
+            "date": "2026-10-18",
+            "gut_health": 4.41,
+            "mango_pineapple": null,
+            "liver_health": 2.29,
+            "target": 3.5
+          }
+        ],
+        "dailyMissingReason": {
+          "mango_pineapple": "Cells are blank in the PDF chart-data table."
+        }
+      },
+      {
+        "id": "sessions",
+        "label": "Sessions",
+        "sectionNumberAsReported": "4.2",
+        "sourcePage": 7,
+        "unit": "count",
+        "target": null,
+        "direction": "higher",
+        "summary": [
+          {
+            "productId": "gut_health",
+            "current": 499,
+            "previous": 910,
+            "reportedChange": -411,
+            "reportedChangeUnit": "count",
+            "reportedChangePercent": -45.16,
+            "reportedStatus": "Worse"
+          },
+          {
+            "productId": "mango_pineapple",
+            "current": 63,
+            "previous": 38,
+            "reportedChange": 25,
+            "reportedChangeUnit": "count",
+            "reportedChangePercent": 65.79,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "liver_health",
+            "current": 9692,
+            "previous": 7598,
+            "reportedChange": 2094,
+            "reportedChangeUnit": "count",
+            "reportedChangePercent": 27.56,
+            "reportedStatus": "Improved"
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "productId": "liver_health"
+          },
+          {
+            "rank": 2,
+            "productId": "gut_health"
+          },
+          {
+            "rank": 3,
+            "productId": "mango_pineapple"
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-10-12",
+            "gut_health": 76,
+            "mango_pineapple": null,
+            "liver_health": 1201,
+            "target": null
+          },
+          {
+            "date": "2026-10-13",
+            "gut_health": 58,
+            "mango_pineapple": null,
+            "liver_health": 1154,
+            "target": null
+          },
+          {
+            "date": "2026-10-14",
+            "gut_health": 94,
+            "mango_pineapple": null,
+            "liver_health": 1753,
+            "target": null
+          },
+          {
+            "date": "2026-10-15",
+            "gut_health": 74,
+            "mango_pineapple": null,
+            "liver_health": 1078,
+            "target": null
+          },
+          {
+            "date": "2026-10-16",
+            "gut_health": 73,
+            "mango_pineapple": null,
+            "liver_health": 1602,
+            "target": null
+          },
+          {
+            "date": "2026-10-17",
+            "gut_health": 56,
+            "mango_pineapple": null,
+            "liver_health": 1421,
+            "target": null
+          },
+          {
+            "date": "2026-10-18",
+            "gut_health": 68,
+            "mango_pineapple": null,
+            "liver_health": 1483,
+            "target": null
+          }
+        ],
+        "dailyMissingReason": {
+          "mango_pineapple": "Cells are blank in the PDF chart-data table."
+        }
+      },
+      {
+        "id": "bounce_rate",
+        "label": "Bounce Rate",
+        "sectionNumberAsReported": "4.3",
+        "sourcePage": 8,
+        "unit": "percent",
+        "target": 70,
+        "direction": "lower",
+        "summary": [
+          {
+            "productId": "gut_health",
+            "current": 50.9,
+            "previous": 59.89,
+            "reportedChange": -8.99,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -15.01,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "mango_pineapple",
+            "current": 77.78,
+            "previous": 78.95,
+            "reportedChange": -1.17,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -1.48,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "liver_health",
+            "current": 63.11,
+            "previous": 64.86,
+            "reportedChange": -1.75,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -2.69,
+            "reportedStatus": "Improved"
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "productId": "gut_health"
+          },
+          {
+            "rank": 2,
+            "productId": "liver_health"
+          },
+          {
+            "rank": 3,
+            "productId": "mango_pineapple"
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-10-12",
+            "gut_health": 48.68,
+            "mango_pineapple": null,
+            "liver_health": 64.53,
+            "target": 70
+          },
+          {
+            "date": "2026-10-13",
+            "gut_health": 27.59,
+            "mango_pineapple": null,
+            "liver_health": 61.44,
+            "target": 70
+          },
+          {
+            "date": "2026-10-14",
+            "gut_health": 61.7,
+            "mango_pineapple": null,
+            "liver_health": 63.95,
+            "target": 70
+          },
+          {
+            "date": "2026-10-15",
+            "gut_health": 62.16,
+            "mango_pineapple": null,
+            "liver_health": 64.56,
+            "target": 70
+          },
+          {
+            "date": "2026-10-16",
+            "gut_health": 42.47,
+            "mango_pineapple": null,
+            "liver_health": 63.3,
+            "target": 70
+          },
+          {
+            "date": "2026-10-17",
+            "gut_health": 57.14,
+            "mango_pineapple": null,
+            "liver_health": 60.52,
+            "target": 70
+          },
+          {
+            "date": "2026-10-18",
+            "gut_health": 50,
+            "mango_pineapple": null,
+            "liver_health": 63.52,
+            "target": 70
+          }
+        ],
+        "dailyMissingReason": {
+          "mango_pineapple": "Cells are blank in the PDF chart-data table."
+        }
+      },
+      {
+        "id": "atc_rate",
+        "label": "ATC Rate",
+        "sectionNumberAsReported": "4.6",
+        "sourcePage": 9,
+        "unit": "percent",
+        "target": 10,
+        "direction": "higher",
+        "summary": [
+          {
+            "productId": "gut_health",
+            "current": 11.02,
+            "previous": 9.78,
+            "reportedChange": 1.24,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": 12.7,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "mango_pineapple",
+            "current": 9.52,
+            "previous": 5.26,
+            "reportedChange": 4.26,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": 80.95,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "liver_health",
+            "current": 8.2,
+            "previous": 9.53,
+            "reportedChange": -1.33,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -13.92,
+            "reportedStatus": "Worse"
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "productId": "gut_health"
+          },
+          {
+            "rank": 2,
+            "productId": "mango_pineapple"
+          },
+          {
+            "rank": 3,
+            "productId": "liver_health"
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-10-12",
+            "gut_health": 7.89,
+            "mango_pineapple": null,
+            "liver_health": 7.66,
+            "target": 10
+          },
+          {
+            "date": "2026-10-13",
+            "gut_health": 17.24,
+            "mango_pineapple": null,
+            "liver_health": 7.97,
+            "target": 10
+          },
+          {
+            "date": "2026-10-14",
+            "gut_health": 10.64,
+            "mango_pineapple": null,
+            "liver_health": 7.47,
+            "target": 10
+          },
+          {
+            "date": "2026-10-15",
+            "gut_health": 5.41,
+            "mango_pineapple": null,
+            "liver_health": 8.35,
+            "target": 10
+          },
+          {
+            "date": "2026-10-16",
+            "gut_health": 16.44,
+            "mango_pineapple": null,
+            "liver_health": 9.61,
+            "target": 10
+          },
+          {
+            "date": "2026-10-17",
+            "gut_health": 8.93,
+            "mango_pineapple": null,
+            "liver_health": 9.29,
+            "target": 10
+          },
+          {
+            "date": "2026-10-18",
+            "gut_health": 11.76,
+            "mango_pineapple": null,
+            "liver_health": 7.01,
+            "target": 10
+          }
+        ],
+        "dailyMissingReason": {
+          "mango_pineapple": "Cells are blank in the PDF chart-data table."
+        }
+      },
+      {
+        "id": "atc_to_rc_rate",
+        "label": "ATC to RC Rate",
+        "sectionNumberAsReported": "4.7",
+        "sourcePage": 10,
+        "unit": "percent",
+        "target": 85,
+        "direction": "higher",
+        "summary": [
+          {
+            "productId": "gut_health",
+            "current": 70.91,
+            "previous": 71.91,
+            "reportedChange": -1,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -1.39,
+            "reportedStatus": "Worse"
+          },
+          {
+            "productId": "mango_pineapple",
+            "current": 50,
+            "previous": 50,
+            "reportedChange": 0,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": 0,
+            "reportedStatus": "Worse"
+          },
+          {
+            "productId": "liver_health",
+            "current": 77.11,
+            "previous": 78.59,
+            "reportedChange": -1.48,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -1.89,
+            "reportedStatus": "Worse"
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "productId": "liver_health"
+          },
+          {
+            "rank": 2,
+            "productId": "gut_health"
+          },
+          {
+            "rank": 3,
+            "productId": "mango_pineapple"
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-10-12",
+            "gut_health": 66.67,
+            "mango_pineapple": null,
+            "liver_health": 71.74,
+            "target": 85
+          },
+          {
+            "date": "2026-10-13",
+            "gut_health": 60,
+            "mango_pineapple": null,
+            "liver_health": 75,
+            "target": 85
+          },
+          {
+            "date": "2026-10-14",
+            "gut_health": 80,
+            "mango_pineapple": null,
+            "liver_health": 80.15,
+            "target": 85
+          },
+          {
+            "date": "2026-10-15",
+            "gut_health": 50,
+            "mango_pineapple": null,
+            "liver_health": 74.44,
+            "target": 85
+          },
+          {
+            "date": "2026-10-16",
+            "gut_health": 75,
+            "mango_pineapple": null,
+            "liver_health": 77.27,
+            "target": 85
+          },
+          {
+            "date": "2026-10-17",
+            "gut_health": 80,
+            "mango_pineapple": null,
+            "liver_health": 80.3,
+            "target": 85
+          },
+          {
+            "date": "2026-10-18",
+            "gut_health": 75,
+            "mango_pineapple": null,
+            "liver_health": 77.88,
+            "target": 85
+          }
+        ],
+        "dailyMissingReason": {
+          "mango_pineapple": "Cells are blank in the PDF chart-data table."
+        }
+      },
+      {
+        "id": "rc_to_cc_rate",
+        "label": "RC to CC Rate",
+        "sectionNumberAsReported": "4.8",
+        "sourcePage": 11,
+        "unit": "percent",
+        "target": 50,
+        "direction": "higher",
+        "summary": [
+          {
+            "productId": "gut_health",
+            "current": 58.97,
+            "previous": 50,
+            "reportedChange": 8.97,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": 17.95,
+            "reportedStatus": "Improved"
+          },
+          {
+            "productId": "mango_pineapple",
+            "current": 33.33,
+            "previous": 100,
+            "reportedChange": -66.67,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": -66.67,
+            "reportedStatus": "Worse"
+          },
+          {
+            "productId": "liver_health",
+            "current": 44.86,
+            "previous": 44.82,
+            "reportedChange": 0.05,
+            "reportedChangeUnit": "percentage_points",
+            "reportedChangePercent": 0.1,
+            "reportedStatus": "Improved"
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "productId": "gut_health"
+          },
+          {
+            "rank": 2,
+            "productId": "liver_health"
+          },
+          {
+            "rank": 3,
+            "productId": "mango_pineapple"
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-10-12",
+            "gut_health": 75,
+            "mango_pineapple": null,
+            "liver_health": 48.48,
+            "target": 50
+          },
+          {
+            "date": "2026-10-13",
+            "gut_health": 50,
+            "mango_pineapple": null,
+            "liver_health": 44.93,
+            "target": 50
+          },
+          {
+            "date": "2026-10-14",
+            "gut_health": 75,
+            "mango_pineapple": null,
+            "liver_health": 53.33,
+            "target": 50
+          },
+          {
+            "date": "2026-10-15",
+            "gut_health": 100,
+            "mango_pineapple": null,
+            "liver_health": 40.3,
+            "target": 50
+          },
+          {
+            "date": "2026-10-16",
+            "gut_health": 44.44,
+            "mango_pineapple": null,
+            "liver_health": 40.34,
+            "target": 50
+          },
+          {
+            "date": "2026-10-17",
+            "gut_health": 50,
+            "mango_pineapple": null,
+            "liver_health": 44.34,
+            "target": 50
+          },
+          {
+            "date": "2026-10-18",
+            "gut_health": 50,
+            "mango_pineapple": null,
+            "liver_health": 41.98,
+            "target": 50
+          }
+        ],
+        "dailyMissingReason": {
+          "mango_pineapple": "Cells are blank in the PDF chart-data table."
+        }
+      }
+    ]
+  },
+  "crossSellAndUpsell": {
+    "sourcePage": 12,
+    "sourceAsset": "assets/page-12.png",
+    "filters": {
+      "landingGroup": "All Landing Pages",
+      "attachedProduct": "All Attached Products",
+      "dateRange": null
+    },
+    "underlyingTableRowsAsReported": 473,
+    "visibleRows": [
+      {
+        "grain": "month",
+        "period": "2026-10",
+        "newCustomerWebOrders": 852,
+        "crossSellOrders": 77,
+        "crossSellJars": 93,
+        "crossSellRatePercent": 9.04,
+        "upsellOrders": 50,
+        "upsellJars": 56,
+        "upsellRatePercent": 5.87
+      },
+      {
+        "grain": "week",
+        "period": "2026-10-19/2026-10-25",
+        "newCustomerWebOrders": 1,
+        "crossSellOrders": 0,
+        "crossSellJars": 0,
+        "crossSellRatePercent": 0,
+        "upsellOrders": 1,
+        "upsellJars": 1,
+        "upsellRatePercent": 100
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-19",
+        "newCustomerWebOrders": 1,
+        "crossSellOrders": 0,
+        "crossSellJars": 0,
+        "crossSellRatePercent": 0,
+        "upsellOrders": 1,
+        "upsellJars": 1,
+        "upsellRatePercent": 100
+      },
+      {
+        "grain": "week",
+        "period": "2026-10-12/2026-10-18",
+        "newCustomerWebOrders": 316,
+        "crossSellOrders": 33,
+        "crossSellJars": 38,
+        "crossSellRatePercent": 10.44,
+        "upsellOrders": 24,
+        "upsellJars": 27,
+        "upsellRatePercent": 7.59
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-18",
+        "newCustomerWebOrders": 41,
+        "crossSellOrders": 3,
+        "crossSellJars": 4,
+        "crossSellRatePercent": 7.32,
+        "upsellOrders": 2,
+        "upsellJars": 2,
+        "upsellRatePercent": 4.88
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-17",
+        "newCustomerWebOrders": 51,
+        "crossSellOrders": 4,
+        "crossSellJars": 4,
+        "crossSellRatePercent": 7.84,
+        "upsellOrders": 10,
+        "upsellJars": 12,
+        "upsellRatePercent": 19.61
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-16",
+        "newCustomerWebOrders": 53,
+        "crossSellOrders": 10,
+        "crossSellJars": 12,
+        "crossSellRatePercent": 18.87,
+        "upsellOrders": 2,
+        "upsellJars": 2,
+        "upsellRatePercent": 3.77
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-15",
+        "newCustomerWebOrders": 32,
+        "crossSellOrders": 1,
+        "crossSellJars": 1,
+        "crossSellRatePercent": 3.13,
+        "upsellOrders": 3,
+        "upsellJars": 3,
+        "upsellRatePercent": 9.38
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-14",
+        "newCustomerWebOrders": 62,
+        "crossSellOrders": 5,
+        "crossSellJars": 5,
+        "crossSellRatePercent": 8.06,
+        "upsellOrders": 2,
+        "upsellJars": 2,
+        "upsellRatePercent": 3.23
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-13",
+        "newCustomerWebOrders": 35,
+        "crossSellOrders": 6,
+        "crossSellJars": 8,
+        "crossSellRatePercent": 17.14,
+        "upsellOrders": 2,
+        "upsellJars": 2,
+        "upsellRatePercent": 5.71
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-12",
+        "newCustomerWebOrders": 42,
+        "crossSellOrders": 4,
+        "crossSellJars": 4,
+        "crossSellRatePercent": 9.52,
+        "upsellOrders": 3,
+        "upsellJars": 4,
+        "upsellRatePercent": 7.14
+      },
+      {
+        "grain": "week",
+        "period": "2026-10-05/2026-10-11",
+        "newCustomerWebOrders": 294,
+        "crossSellOrders": 27,
+        "crossSellJars": 31,
+        "crossSellRatePercent": 9.18,
+        "upsellOrders": 25,
+        "upsellJars": 28,
+        "upsellRatePercent": 8.5
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-11",
+        "newCustomerWebOrders": 74,
+        "crossSellOrders": 6,
+        "crossSellJars": 6,
+        "crossSellRatePercent": 8.11,
+        "upsellOrders": 5,
+        "upsellJars": 5,
+        "upsellRatePercent": 6.76
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-10",
+        "newCustomerWebOrders": 70,
+        "crossSellOrders": 4,
+        "crossSellJars": 5,
+        "crossSellRatePercent": 5.71,
+        "upsellOrders": 7,
+        "upsellJars": 7,
+        "upsellRatePercent": 10
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-09",
+        "newCustomerWebOrders": 40,
+        "crossSellOrders": 5,
+        "crossSellJars": 7,
+        "crossSellRatePercent": 12.5,
+        "upsellOrders": 7,
+        "upsellJars": 9,
+        "upsellRatePercent": 17.5
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-08",
+        "newCustomerWebOrders": 33,
+        "crossSellOrders": 5,
+        "crossSellJars": 5,
+        "crossSellRatePercent": 15.15,
+        "upsellOrders": 3,
+        "upsellJars": 4,
+        "upsellRatePercent": 9.09
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-07",
+        "newCustomerWebOrders": 29,
+        "crossSellOrders": 4,
+        "crossSellJars": 4,
+        "crossSellRatePercent": 13.79,
+        "upsellOrders": 1,
+        "upsellJars": 1,
+        "upsellRatePercent": 3.45
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-06",
+        "newCustomerWebOrders": 24,
+        "crossSellOrders": 3,
+        "crossSellJars": 4,
+        "crossSellRatePercent": 12.5,
+        "upsellOrders": 1,
+        "upsellJars": 1,
+        "upsellRatePercent": 4.17
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-05",
+        "newCustomerWebOrders": 24,
+        "crossSellOrders": 0,
+        "crossSellJars": 0,
+        "crossSellRatePercent": 0,
+        "upsellOrders": 1,
+        "upsellJars": 1,
+        "upsellRatePercent": 4.17
+      },
+      {
+        "grain": "week",
+        "period": "2026-09-28/2026-10-04",
+        "newCustomerWebOrders": 391,
+        "crossSellOrders": 34,
+        "crossSellJars": 47,
+        "crossSellRatePercent": 8.7,
+        "upsellOrders": 1,
+        "upsellJars": 1,
+        "upsellRatePercent": 0.26
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-04",
+        "newCustomerWebOrders": 45,
+        "crossSellOrders": 4,
+        "crossSellJars": 5,
+        "crossSellRatePercent": 8.89,
+        "upsellOrders": 0,
+        "upsellJars": 0,
+        "upsellRatePercent": 0
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-03",
+        "newCustomerWebOrders": 68,
+        "crossSellOrders": 4,
+        "crossSellJars": 6,
+        "crossSellRatePercent": 5.88,
+        "upsellOrders": 0,
+        "upsellJars": 0,
+        "upsellRatePercent": 0
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-02",
+        "newCustomerWebOrders": 73,
+        "crossSellOrders": 3,
+        "crossSellJars": 3,
+        "crossSellRatePercent": 4.11,
+        "upsellOrders": 0,
+        "upsellJars": 0,
+        "upsellRatePercent": 0
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-01",
+        "newCustomerWebOrders": 55,
+        "crossSellOrders": 6,
+        "crossSellJars": 10,
+        "crossSellRatePercent": 10.91,
+        "upsellOrders": 0,
+        "upsellJars": 0,
+        "upsellRatePercent": 0
+      },
+      {
+        "grain": "month",
+        "period": "2026-09",
+        "newCustomerWebOrders": 1876,
+        "crossSellOrders": 205,
+        "crossSellJars": 262,
+        "crossSellRatePercent": 10.93,
+        "upsellOrders": 31,
+        "upsellJars": 37,
+        "upsellRatePercent": 1.65
+      }
+    ],
+    "productShareCharts": [
+      {
+        "kind": "cross_sell",
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "unit": "percent",
+        "shares": [
+          {
+            "productId": "gut_health",
+            "reportedPercent": 25
+          },
+          {
+            "productId": "liver_health",
+            "reportedPercent": 11.1
+          },
+          {
+            "productId": "mango_pineapple",
+            "reportedPercent": 36.1
+          },
+          {
+            "productId": "metabolic_health",
+            "reportedPercent": 22.2
+          },
+          {
+            "productId": "immune_support",
+            "reportedPercent": 5.6
+          }
+        ],
+        "basis": "Printed pie-chart labels only; denominator is not specified. No counts inferred.",
+        "missingReason": "Small slices without numeric labels remain null; a null is not a zero."
+      },
+      {
+        "kind": "upsell",
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "unit": "percent",
+        "shares": [
+          {
+            "productId": "gut_health",
+            "reportedPercent": 19.2
+          },
+          {
+            "productId": "liver_health",
+            "reportedPercent": 73.1
+          },
+          {
+            "productId": "mango_pineapple",
+            "reportedPercent": null
+          },
+          {
+            "productId": "metabolic_health",
+            "reportedPercent": null
+          },
+          {
+            "productId": "immune_support",
+            "reportedPercent": null
+          }
+        ],
+        "basis": "Printed pie-chart labels only; denominator is not specified. No counts inferred.",
+        "missingReason": "Small slices without numeric labels remain null; a null is not a zero."
+      },
+      {
+        "kind": "cross_sell",
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "unit": "percent",
+        "shares": [
+          {
+            "productId": "gut_health",
+            "reportedPercent": 32.3
+          },
+          {
+            "productId": "liver_health",
+            "reportedPercent": 12.9
+          },
+          {
+            "productId": "mango_pineapple",
+            "reportedPercent": 25.8
+          },
+          {
+            "productId": "metabolic_health",
+            "reportedPercent": 22.6
+          },
+          {
+            "productId": "immune_support",
+            "reportedPercent": 6.5
+          }
+        ],
+        "basis": "Printed pie-chart labels only; denominator is not specified. No counts inferred.",
+        "missingReason": "Small slices without numeric labels remain null; a null is not a zero."
+      },
+      {
+        "kind": "upsell",
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "unit": "percent",
+        "shares": [
+          {
+            "productId": "gut_health",
+            "reportedPercent": 20
+          },
+          {
+            "productId": "liver_health",
+            "reportedPercent": 72
+          },
+          {
+            "productId": "mango_pineapple",
+            "reportedPercent": 8
+          },
+          {
+            "productId": "metabolic_health",
+            "reportedPercent": null
+          },
+          {
+            "productId": "immune_support",
+            "reportedPercent": null
+          }
+        ],
+        "basis": "Printed pie-chart labels only; denominator is not specified. No counts inferred.",
+        "missingReason": "Small slices without numeric labels remain null; a null is not a zero."
+      }
+    ],
+    "footnotes": [
+      "Исторические данные до 2026-07-16 построены по Shopify CSV exports и утверждённым historical mapping rules.",
+      "Данные с 2026-07-16 и далее строятся по текущему line-item role pipeline."
+    ]
+  },
+  "jarTakeRate": {
+    "sourcePage": 13,
+    "sourceAsset": "assets/page-13.png",
+    "filters": {
+      "productScope": "All Products",
+      "landingGroup": "All Landing Pages",
+      "orderType": "All Web Orders"
+    },
+    "underlyingTableRowsAsReported": 167,
+    "visibleRows": [
+      {
+        "grain": "month",
+        "period": "2026-10",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 348,
+            "ratePercent": 36.71
+          },
+          {
+            "jars": "2",
+            "orders": 426,
+            "ratePercent": 44.94
+          },
+          {
+            "jars": "3",
+            "orders": 138,
+            "ratePercent": 14.56
+          },
+          {
+            "jars": "4",
+            "orders": 17,
+            "ratePercent": 1.79
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "week",
+        "period": "2026-10-19/2026-10-25",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "2",
+            "orders": 1,
+            "ratePercent": 100
+          },
+          {
+            "jars": "3",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-19",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "2",
+            "orders": 1,
+            "ratePercent": 100
+          },
+          {
+            "jars": "3",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "week",
+        "period": "2026-10-12/2026-10-18",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 131,
+            "ratePercent": 36.59
+          },
+          {
+            "jars": "2",
+            "orders": 152,
+            "ratePercent": 42.46
+          },
+          {
+            "jars": "3",
+            "orders": 55,
+            "ratePercent": 15.36
+          },
+          {
+            "jars": "4",
+            "orders": 8,
+            "ratePercent": 2.23
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-18",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 19,
+            "ratePercent": 45.24
+          },
+          {
+            "jars": "2",
+            "orders": 20,
+            "ratePercent": 47.62
+          },
+          {
+            "jars": "3",
+            "orders": 2,
+            "ratePercent": 4.76
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 2.38
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-17",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 21,
+            "ratePercent": 36.21
+          },
+          {
+            "jars": "2",
+            "orders": 20,
+            "ratePercent": 34.48
+          },
+          {
+            "jars": "3",
+            "orders": 11,
+            "ratePercent": 18.97
+          },
+          {
+            "jars": "4",
+            "orders": 3,
+            "ratePercent": 5.17
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-16",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 25,
+            "ratePercent": 40.98
+          },
+          {
+            "jars": "2",
+            "orders": 23,
+            "ratePercent": 37.7
+          },
+          {
+            "jars": "3",
+            "orders": 11,
+            "ratePercent": 18.03
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-15",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 14,
+            "ratePercent": 37.84
+          },
+          {
+            "jars": "2",
+            "orders": 15,
+            "ratePercent": 40.54
+          },
+          {
+            "jars": "3",
+            "orders": 5,
+            "ratePercent": 13.51
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 2.7
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-14",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 21,
+            "ratePercent": 28.38
+          },
+          {
+            "jars": "2",
+            "orders": 38,
+            "ratePercent": 51.35
+          },
+          {
+            "jars": "3",
+            "orders": 14,
+            "ratePercent": 18.92
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 1.35
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-13",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 16,
+            "ratePercent": 41.03
+          },
+          {
+            "jars": "2",
+            "orders": 15,
+            "ratePercent": 38.46
+          },
+          {
+            "jars": "3",
+            "orders": 5,
+            "ratePercent": 12.82
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 2.56
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-12",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 15,
+            "ratePercent": 31.91
+          },
+          {
+            "jars": "2",
+            "orders": 21,
+            "ratePercent": 44.68
+          },
+          {
+            "jars": "3",
+            "orders": 7,
+            "ratePercent": 14.89
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 2.13
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "week",
+        "period": "2026-10-05/2026-10-11",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 114,
+            "ratePercent": 34.34
+          },
+          {
+            "jars": "2",
+            "orders": 154,
+            "ratePercent": 46.39
+          },
+          {
+            "jars": "3",
+            "orders": 53,
+            "ratePercent": 15.96
+          },
+          {
+            "jars": "4",
+            "orders": 5,
+            "ratePercent": 1.51
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-11",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 26,
+            "ratePercent": 32.91
+          },
+          {
+            "jars": "2",
+            "orders": 41,
+            "ratePercent": 51.9
+          },
+          {
+            "jars": "3",
+            "orders": 11,
+            "ratePercent": 13.92
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 1.27
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-10",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 27,
+            "ratePercent": 35.06
+          },
+          {
+            "jars": "2",
+            "orders": 36,
+            "ratePercent": 46.75
+          },
+          {
+            "jars": "3",
+            "orders": 13,
+            "ratePercent": 16.88
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 1.3
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-09",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 14,
+            "ratePercent": 29.79
+          },
+          {
+            "jars": "2",
+            "orders": 22,
+            "ratePercent": 46.81
+          },
+          {
+            "jars": "3",
+            "orders": 9,
+            "ratePercent": 19.15
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-08",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 14,
+            "ratePercent": 34.15
+          },
+          {
+            "jars": "2",
+            "orders": 18,
+            "ratePercent": 43.9
+          },
+          {
+            "jars": "3",
+            "orders": 4,
+            "ratePercent": 9.76
+          },
+          {
+            "jars": "4",
+            "orders": 2,
+            "ratePercent": 4.88
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-07",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 14,
+            "ratePercent": 42.42
+          },
+          {
+            "jars": "2",
+            "orders": 13,
+            "ratePercent": 39.39
+          },
+          {
+            "jars": "3",
+            "orders": 5,
+            "ratePercent": 15.15
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-06",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 9,
+            "ratePercent": 33.33
+          },
+          {
+            "jars": "2",
+            "orders": 11,
+            "ratePercent": 40.74
+          },
+          {
+            "jars": "3",
+            "orders": 6,
+            "ratePercent": 22.22
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 3.7
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-05",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 10,
+            "ratePercent": 35.71
+          },
+          {
+            "jars": "2",
+            "orders": 13,
+            "ratePercent": 46.43
+          },
+          {
+            "jars": "3",
+            "orders": 5,
+            "ratePercent": 17.86
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "week",
+        "period": "2026-09-28/2026-10-04",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 162,
+            "ratePercent": 38.3
+          },
+          {
+            "jars": "2",
+            "orders": 192,
+            "ratePercent": 45.39
+          },
+          {
+            "jars": "3",
+            "orders": 55,
+            "ratePercent": 13
+          },
+          {
+            "jars": "4",
+            "orders": 11,
+            "ratePercent": 2.6
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-04",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 22,
+            "ratePercent": 43.14
+          },
+          {
+            "jars": "2",
+            "orders": 21,
+            "ratePercent": 41.18
+          },
+          {
+            "jars": "3",
+            "orders": 7,
+            "ratePercent": 13.73
+          },
+          {
+            "jars": "4",
+            "orders": 1,
+            "ratePercent": 1.96
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-03",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 29,
+            "ratePercent": 40.85
+          },
+          {
+            "jars": "2",
+            "orders": 36,
+            "ratePercent": 50.7
+          },
+          {
+            "jars": "3",
+            "orders": 6,
+            "ratePercent": 8.45
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-02",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 28,
+            "ratePercent": 36.84
+          },
+          {
+            "jars": "2",
+            "orders": 39,
+            "ratePercent": 51.32
+          },
+          {
+            "jars": "3",
+            "orders": 9,
+            "ratePercent": 11.84
+          },
+          {
+            "jars": "4",
+            "orders": 0,
+            "ratePercent": 0
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "day",
+        "period": "2026-10-01",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 24,
+            "ratePercent": 40.68
+          },
+          {
+            "jars": "2",
+            "orders": 23,
+            "ratePercent": 38.98
+          },
+          {
+            "jars": "3",
+            "orders": 8,
+            "ratePercent": 13.56
+          },
+          {
+            "jars": "4",
+            "orders": 3,
+            "ratePercent": 5.08
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport."
+      },
+      {
+        "grain": "month",
+        "period": "2026-09",
+        "buckets": [
+          {
+            "jars": "1",
+            "orders": 808,
+            "ratePercent": 39.47
+          },
+          {
+            "jars": "2",
+            "orders": 897,
+            "ratePercent": 43.82
+          },
+          {
+            "jars": "3",
+            "orders": 262,
+            "ratePercent": 12.8
+          },
+          {
+            "jars": "4",
+            "orders": 54,
+            "ratePercent": 2.64
+          },
+          {
+            "jars": "5+",
+            "orders": null,
+            "ratePercent": null
+          }
+        ],
+        "missingReason": "5+ jars columns are clipped by the screenshot viewport.",
+        "reviewNote": "Bottom row is partly covered by the scrollbar; values transcribed from its readable upper portion. Verify against the workbook."
+      }
+    ],
+    "unavailableColumns": [
+      "orders5PlusJars",
+      "rate5PlusJarsPercent"
+    ],
+    "weeklyCharts": [
+      {
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "shares": [
+          {
+            "jars": "1",
+            "reportedPercent": 36.6
+          },
+          {
+            "jars": "2",
+            "reportedPercent": 42.5
+          },
+          {
+            "jars": "3",
+            "reportedPercent": 15.4
+          },
+          {
+            "jars": "4",
+            "reportedPercent": null
+          },
+          {
+            "jars": "5+",
+            "reportedPercent": null
+          }
+        ],
+        "missingReason": "Small slices have no printed percentages. Exact table values are stored separately."
+      },
+      {
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "shares": [
+          {
+            "jars": "1",
+            "reportedPercent": 34.3
+          },
+          {
+            "jars": "2",
+            "reportedPercent": 46.4
+          },
+          {
+            "jars": "3",
+            "reportedPercent": 16
+          },
+          {
+            "jars": "4",
+            "reportedPercent": null
+          },
+          {
+            "jars": "5+",
+            "reportedPercent": null
+          }
+        ],
+        "missingReason": "Small slices have no printed percentages. Exact table values are stored separately."
+      }
+    ]
+  },
+  "subscriptions": {
+    "sourcePage": 14,
+    "periods": {
+      "current": {
+        "start": "2026-10-12",
+        "end": "2026-10-18"
+      },
+      "previous": {
+        "start": "2026-10-05",
+        "end": "2026-10-11"
+      }
+    },
+    "rateUnit": "percent",
+    "rows": [
+      {
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "entityId": "gut_health",
+        "url": "https://tryceltara.com/products/gut-health-blend",
+        "ncSubRatePercent": 57.14,
+        "webSubRatePercent": 36.36
+      },
+      {
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "entityId": "liver_health",
+        "url": "https://tryceltara.com/products/liver-health-blend",
+        "ncSubRatePercent": 82.64,
+        "webSubRatePercent": 77.66
+      },
+      {
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "entityId": "mango_pineapple",
+        "url": "https://tryceltara.com/products/mango-pineapple",
+        "ncSubRatePercent": 100,
+        "webSubRatePercent": 100
+      },
+      {
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "entityId": "other_urls",
+        "url": null,
+        "ncSubRatePercent": 84.21,
+        "webSubRatePercent": 49.23
+      },
+      {
+        "period": {
+          "start": "2026-10-12",
+          "end": "2026-10-18"
+        },
+        "entityId": "all_store",
+        "url": null,
+        "ncSubRatePercent": 81.76,
+        "webSubRatePercent": 70.27
+      },
+      {
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "entityId": "gut_health",
+        "url": "https://tryceltara.com/products/gut-health-blend",
+        "ncSubRatePercent": 80,
+        "webSubRatePercent": 52.63
+      },
+      {
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "entityId": "liver_health",
+        "url": "https://tryceltara.com/products/liver-health-blend",
+        "ncSubRatePercent": 82.63,
+        "webSubRatePercent": 78.31
+      },
+      {
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "entityId": "mango_pineapple",
+        "url": "https://tryceltara.com/products/mango-pineapple",
+        "ncSubRatePercent": 100,
+        "webSubRatePercent": 100
+      },
+      {
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "entityId": "other_urls",
+        "url": null,
+        "ncSubRatePercent": 82.86,
+        "webSubRatePercent": 50
+      },
+      {
+        "period": {
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "entityId": "all_store",
+        "url": null,
+        "ncSubRatePercent": 82.49,
+        "webSubRatePercent": 70.81
+      }
+    ]
+  },
+  "dataIssues": [
+    {
+      "id": "mixed_periods",
+      "sourcePages": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "description": "Cover describes September versus August; later pages use October daily/weekly data."
+    },
+    {
+      "id": "unresolved_product_period",
+      "sourcePages": [
+        4
+      ],
+      "description": "Current and previous periods are unnamed; repeated October values suggest weekly data but dates cannot be asserted."
+    },
+    {
+      "id": "brand_mismatch",
+      "sourcePages": [
+        1,
+        14
+      ],
+      "description": "Cover says Puremetics; subscription URLs point to tryceltara.com."
+    },
+    {
+      "id": "product_identity",
+      "sourcePages": [
+        4,
+        6
+      ],
+      "description": "Gut Health Strawberry and Gut Health Blend are mapped to gut_health based on matching metrics; confirm the identity."
+    },
+    {
+      "id": "kpi_status_conflicts",
+      "sourcePages": [
+        3
+      ],
+      "description": "Several reported statuses conflict with the printed targets. Original and computed statuses are stored separately."
+    },
+    {
+      "id": "duplicate_funnel_row",
+      "sourcePages": [
+        3
+      ],
+      "description": "Checkout / ATC Rate duplicates Added to Cart Rate values and relative change; not corrected without source data."
+    },
+    {
+      "id": "target_label_typo",
+      "sourcePages": [
+        3
+      ],
+      "description": "Target heading says N-CEC, while the metric row says N-CAC."
+    },
+    {
+      "id": "different_targets",
+      "sourcePages": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "description": "Monthly and landing-page sections use different CR and funnel targets; keep section-specific targets."
+    },
+    {
+      "id": "currency_mismatch",
+      "sourcePages": [
+        2,
+        4,
+        5
+      ],
+      "description": "Sales and ad spend use EUR; promo discount header uses $. USD is assigned from the dollar symbol and needs confirmation."
+    },
+    {
+      "id": "aov_reconciliation",
+      "sourcePages": [
+        2,
+        4
+      ],
+      "description": "Sales divided by paid/new-customer order counts does not match displayed AOV; definitions or filters are unspecified."
+    },
+    {
+      "id": "session_reconciliation",
+      "sourcePages": [
+        2
+      ],
+      "description": "Paid orders divided by sessions do not reproduce reported CR; total sales divided by sessions does not reproduce revenue per session."
+    },
+    {
+      "id": "missing_product_daily_data",
+      "sourcePages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "description": "Mango & Pineapple daily cells are blank despite populated period summaries."
+    },
+    {
+      "id": "hidden_rows",
+      "sourcePages": [
+        5,
+        12,
+        13
+      ],
+      "description": "Screenshot pagination refers to more rows than are visible; those rows are unavailable in the PDF."
+    },
+    {
+      "id": "unlabelled_charts",
+      "sourcePages": [
+        5,
+        12,
+        13
+      ],
+      "description": "Exact values for unlabelled plotted points, bars and pie slices cannot be recovered reliably; source screenshots retained."
+    },
+    {
+      "id": "clipped_columns",
+      "sourcePages": [
+        13
+      ],
+      "description": "5+ jars table columns are outside the visible area; September row is partly covered by a scrollbar."
+    },
+    {
+      "id": "rank_order",
+      "sourcePages": [
+        7
+      ],
+      "description": "Sessions rank table lists Gut Health above Mango & Pineapple despite their opposite change direction; rank copied as printed."
+    },
+    {
+      "id": "unchanged_marked_worse",
+      "sourcePages": [
+        10
+      ],
+      "description": "Mango & Pineapple has 50% versus 50%, yet reported status is Worse."
+    },
+    {
+      "id": "rounding",
+      "sourcePages": [
+        11
+      ],
+      "description": "Liver RC-to-CC: 44.86 minus 44.82 is 0.04 pp using displayed values; reported change is 0.05 pp. May reflect unrounded inputs."
+    },
+    {
+      "id": "incomplete_current_periods",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "description": "October and October 19–25 aggregates appear to include data through October 19 only; report gives no explicit completeness flag."
+    },
+    {
+      "id": "share_denominator",
+      "sourcePages": [
+        12
+      ],
+      "description": "Pie shares are not documented well enough to identify an orders-versus-jars denominator; no counts inferred."
+    },
+    {
+      "id": "section_numbering",
+      "sourcePages": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "description": "Numbering skips section 3 and subsections 4.4–4.5; no extra pages inferred."
+    }
+  ],
+  "pageCoverage": [
+    {
+      "page": 1,
+      "section": "metadata",
+      "method": "text",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": null
+    },
+    {
+      "page": 2,
+      "section": "coreStoreMetrics",
+      "method": "text",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": null
+    },
+    {
+      "page": 3,
+      "section": "performanceKpis",
+      "method": "text",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": null
+    },
+    {
+      "page": 4,
+      "section": "promotedProductPerformance",
+      "method": "text",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": null
+    },
+    {
+      "page": 5,
+      "section": "promoCodes",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": true,
+      "note": null
+    },
+    {
+      "page": 6,
+      "section": "landingPagePerformance",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": "Daily Mango values blank in source."
+    },
+    {
+      "page": 7,
+      "section": "landingPagePerformance",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": "Daily Mango values blank in source."
+    },
+    {
+      "page": 8,
+      "section": "landingPagePerformance",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": "Daily Mango values blank in source."
+    },
+    {
+      "page": 9,
+      "section": "landingPagePerformance",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": "Daily Mango values blank in source."
+    },
+    {
+      "page": 10,
+      "section": "landingPagePerformance",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": "Daily Mango values blank in source."
+    },
+    {
+      "page": 11,
+      "section": "landingPagePerformance",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": "Daily Mango values blank in source."
+    },
+    {
+      "page": 12,
+      "section": "crossSellAndUpsell",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": true,
+      "note": null
+    },
+    {
+      "page": 13,
+      "section": "jarTakeRate",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": true,
+      "note": null
+    },
+    {
+      "page": 14,
+      "section": "subscriptions",
+      "method": "visual_transcription",
+      "readableVisibleTablesExtracted": true,
+      "hasUnavailableUnderlyingData": false,
+      "note": null
+    }
+  ],
+  "sourceText": [
+    {
+      "page": 1,
+      "text": "Monthly Report — Puremetics / Shopify\nReporting period: September, 2026\nComparison: August, 2026\nPrepared by: Slava, Sergei\nData sources: Shopify / Triple Whale / GA4 / BigQuery / Meta\nNote: This report does not include retention"
+    },
+    {
+      "page": 2,
+      "text": "1. Core Store Metrics\nTotal Sales September August Δ [%] Paid Orders September August Δ [%]\nNew Customers €41,331.83 €63,704.47 - 35.12 % New Customers 738 1223 - 39.66 %\nReturning Customers €147,662.18 €78,592.19 + 87.88 % Returning Customers 2256 1284 + 75.70 %\nΔ [%] Draft/Canceled Orders September August Δ [%]\nSeptember August\nSessions New Customers 1 / 2 - / 5 + 100 % / - 60.00%\n43,012 33,281 + 29.24 %\nReturning Customers 21 / 16 27 / 4 - 22.22% / + 300 %\nPaid Orders AOV September August Δ [%] September August Δ [%]\nConversion\nRate\nNew Customers €45.48 €42.03 + 8.21 % 5.95 6.24 - 4.65 %\n€54.05 €50.23 + 7.61 %\nReturning Customers September August Δ [%]\nBounce\nRate\nAll Paid Orders €51.94 €46.23 + 12.35 % 58.15% 55.14% + 5.46 %\nSeptember August Δ [%]\nRevenue per Session\n€2.88 €2.67 + 7.87 %"
+    },
+    {
+      "page": 3,
+      "text": "2. Performance KPI vs Target\n2.1. Performance Targets\nN-MER target: >= 0.8 N-CEC target: <= 83.38\nStore CR target: >= 5% Add to Cart Rate target: >= 12% Checkout / ATC Rate target: >= 60% Checkout Conversion Rate target: >= 70%\n2.2. Performance KPI\nKPI September August Δ [%]\nN-Mer [NC ROAS] 0.61 | target 0.8 | status below 0.64 | target 0.8 | status below - 4.69 %\nN-CAC [NC CPA] €93.90 | target €83.38 | status below €91.00 | target €83.38 | status below + 3.19 %\nStore CR 5.95% | target 5% | status critical 6.24% | target 5% | status below - 4.65 %\nAdded to Cart Rate 12.70% | target 12% | status critical 15.94% | target 12% | status below - 20.33 %\nCheckout / ATC Rate 12.70% | target 60% | status critical 15.94% | target 60% | status below - 20.33 %\nCheckout Conversion Rate 73.91% | target 70% | status below 68.19% | target 70% | status below + 8.39 %"
+    },
+    {
+      "page": 4,
+      "text": "4. Landing page performance for promoted products\nGut Health Strawberry Mango & Pineapple Liver Health Blend\nProducts\nТекущая Предыдущая Δ [%] Текущая Предыдущая Δ [%] Текущая Предыдущая Δ [%]\nNew Customer Orders 14 25 - 44.00% — — — 265 234 + 13.25%\nNew Customer Sales €853.96 €1,326.11 - 35.60% — — — €14,399.78 €13,516.29 + 6.54%\nAd Spend Meta €0.00 €818.16 - 100% — — — €29,119.35 €25,557.45 + 13.94%\nNew Customer AOV €57.83 €53.60 + 7.89% — — — €54.94 €56.30 - 2.42%\nSessions 499 910 - 45.16% — — — 9692 7598 + 27.56%\nConversion rate 4.61% 3.52% + 31.07% — — — 2.84% 3.36% - 15.46%\nAdded to Cart Rate 11.02% 9.78% + 12.70% — — — 8.20% 9.53% - 13.92%\nReached Checkout Rate 70.91% 71.91% - 1.39% — — — 77.11% 78.59% - 1.89%\nCheckout Conversion Rate 58.97% 50.00% + 17.95% — — — 44.86% 44.82% + 0.10%"
+    },
+    {
+      "page": 5,
+      "text": ""
+    },
+    {
+      "page": 6,
+      "text": "4.1 Conversion Rate breakdown by landing pages 12 - 18 vs 5 - 11 October 2026"
+    },
+    {
+      "page": 7,
+      "text": "4.2 Session breakdown by landing pages 12 - 18 vs 5 - 11 October 2026"
+    },
+    {
+      "page": 8,
+      "text": "4.3 Bounce Rate breakdown by landing pages 12 - 18 vs 5 - 11 October 2026"
+    },
+    {
+      "page": 9,
+      "text": "4.6 ATC Rate breakdown by landing pages 12 - 18 vs 5 - 11 October 2026"
+    },
+    {
+      "page": 10,
+      "text": "4.7 ATC to RC Rate breakdown by landing pages 12 - 18 vs 5 - 11 October 2026"
+    },
+    {
+      "page": 11,
+      "text": "4.8 RC to CC Rate breakdown by landing pages 12 - 18 vs 5 - 11 October 2026"
+    },
+    {
+      "page": 12,
+      "text": ""
+    },
+    {
+      "page": 13,
+      "text": ""
+    },
+    {
+      "page": 14,
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+# Shopify Analytics POC
+
+Рабочая спецификация, требования и открытые вопросы: [SPEC.md](./SPEC.md).
+
+Requires Node.js 20+. Uses the existing Shopify app and OAuth Authorization Code Grant.
+
+1. In the existing app's Dev Dashboard configuration, allow the exact redirect URL `http://localhost:3000/auth/callback`. Ensure `read_reports` is available in the app's scope configuration. Save/release configuration changes as needed.
+2. Fill in `SHOPIFY_SHOP`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `SHOPIFY_API_VERSION`, and optionally `PORT` in `.env`. If changing PORT, update the allowed redirect URL too.
+3. Run `npm install`, then `node index.js`.
+4. Open http://localhost:3000/auth in your browser and approve Shopify authorization.
+
+The callback validates the configured shop, a single-use browser-bound state (10 minute expiry), and Shopify HMAC. It exchanges the authorization code, saves the token in the ignored `.env`, tests the shop query, and prints unmodified ShopifyQL columns and rows for the last 30 days.
+
+Every startup waits for OAuth. A saved `SHOPIFY_ACCESS_TOKEN` is not used at startup. Tokens and client secrets are never intentionally logged or sent to the browser. API or ShopifyQL errors are printed in the terminal and the server remains running; open `/auth` again to retry.
+
+ShopifyQL requires `read_reports` and Level 2 protected customer data access. No other scopes are requested. Real analytics require successful browser authorization and store permissions.
+
+References: [OAuth and callback HMAC](https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps?lang=node), [ShopifyQL query](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopifyqlQuery).
+
+## Orders page
+
+After OAuth, `/orders` shows orders by day. `/sales` has reports by day, product, and sales channel, with orders, total sales, net sales, and average order value returned by ShopifyQL.
+
+Both pages share navigation and period filters: 7 days, 30 days, current month, or custom dates. For custom dates select the custom period and fill both dates. Filters persist across navigation. Each page request retrieves fresh data using the in-memory OAuth token; restarting requires OAuth again. No extra scopes are requested, and the Admin API token stays on the server. API errors appear on the page with detailed diagnostics in the terminal.
+
+## Monthly report JSON
+
+Open `/monthly-report` to view the full PDF report object as formatted JSON. This page does not require Shopify OAuth. `/api/monthly-report` returns the same object as `application/json`; the page also provides a download link.
+
+The project keeps its own snapshot at `data/monthly-report.json`. Replace that file to update the displayed report; the server reads it on each request. The original extraction is in `../output/monthly-report/`. This snapshot does not refresh from Shopify or BigQuery.
+
+## Report overview
+
+Open `/report-overview` for tables built from the same JSON, without Shopify OAuth. The default tab shows store metrics for September versus August. It filters by metric group and customer type; customer-specific views exclude shared metrics that have no customer breakdown. Empty combinations show an explicit empty state.
+
+Other tabs show the available weekly product funnel, promo code orders and discounts, cross-sell/upsell, jar counts and subscription rates. Period choices are limited to the source data for each section. Cross-sell and jar tabs support individual available daily, weekly and monthly rows without summing different grains. Incomplete October periods are marked. The undated promoted-product table is intentionally excluded from dated comparisons.
+
+Select filters and click «Применить». Filters are stored in the URL, so the selected view can be bookmarked. Comparison can be hidden. If the preceding period is absent, the page explains why comparison is unavailable. Rate changes are calculated in percentage points, other changes as relative percentages (zero baseline and null values are handled explicitly). Target status is recomputed from the printed threshold; questionable data has expandable notes. No new aggregate rates are invented.
+
+## Live BigQuery JSON
+
+`/bigquery-report` renders live BigQuery results as escaped, formatted JSON.
+`/api/bigquery-report` returns the same envelope as JSON. Both accept `from` and
+`to` (YYYY-MM-DD), default to the previous 30 UTC calendar days excluding today,
+and allow at most 366 days. No Shopify OAuth is needed for these routes.
+
+Source: `puremetics-metrics.reporting_looker_studio.puremetics_entry_customer_mix_daily`
+in `europe-west3`. Queries use date parameters, no row truncation, a 30-second
+job timeout and a 1 GB maximum bytes billed limit. Each request queries BigQuery;
+there is no automatic background polling. `fetched_at` is request completion time,
+not source freshness. Values use BigQuery TO_JSON_STRING serialization (NUMERIC
+values may be numbers or strings; large integers may be strings).
+
+Local setup:
+1. Install dependencies with `npm install`.
+2. Install the official Google Cloud CLI: https://cloud.google.com/sdk/docs/install
+3. Run `gcloud auth application-default login` using the account with data access.
+4. Run `gcloud auth application-default set-quota-project puremetics-metrics`.
+5. Your account needs permission to read the reporting views and their underlying
+   data (or authorized views), and to create query jobs in `puremetics-metrics`.
+6. Run `npm start`, open http://localhost:3000/bigquery-report.
+
+Optional `.env`: `BIGQUERY_PROJECT_ID=puremetics-metrics` selects the query/billing
+project; the source remains fixed. Credentials stay outside the repository.
+The existing server binds only to localhost. These endpoints are for local use;
+add access control before any public deployment.

@@ -1,0 +1,15 @@
+# Local secrets and dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+
+# Google credentials (keep outside the repository)
+*credentials*.json
+*service-account*.json
+*.pem
+*.key
+
+# Local artifacts
+.DS_Store
+*.log
