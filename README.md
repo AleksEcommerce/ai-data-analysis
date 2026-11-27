@@ -1,5 +1,9 @@
 # Shopify Analytics POC
 
+## Analytics design preview
+
+Open http://localhost:3000/analytics-preview after `npm start`. Separate Shopify-inspired layout with synthetic fixtures, 24 cards and theme variables. See [theme documentation](./client/src/analytics/README.md). Restart the Node server once to register the new route; subsequent client edits use hot reload.
+
 ## React development (feature/react)
 
 Run `npm start` (or `npm run dev`), then open http://localhost:3000/bigquery-report.

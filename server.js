@@ -22,7 +22,7 @@ if (production) {
   vite = await createViteServer({ server: { middlewareMode: true, hmr: { server }, fs: { allow: [fileURLToPath(new URL('./client', import.meta.url)), fileURLToPath(new URL('./node_modules', import.meta.url))] } }, appType: 'custom' });
   app.use(vite.middlewares);
 }
-app.get(['/', '/bigquery-report'], async (req, res, next) => {
+app.get(['/', '/bigquery-report', '/analytics-preview'], async (req, res, next) => {
   try {
     const path = production ? './dist/index.html' : './client/index.html';
     let html = await readFile(new URL(path, import.meta.url), 'utf8');

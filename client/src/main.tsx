@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './styles.css';
+import AnalyticsPage from './analytics/AnalyticsPage';
 
 type Period = { from: string; to: string };
 type Report = { source: string; period: Period; fetched_at: string; row_count: number; rows: Record<string, unknown>[] };
@@ -32,7 +33,7 @@ function App() {
   }
   useEffect(() => { void load(initialPeriod()); return () => controller.current?.abort(); }, []);
   function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); void load(period); }
-  return <><header><span className="brand">Shopify Analytics</span><nav aria-label="Разделы"><a href="/bigquery-report" aria-current="page">BigQuery JSON</a></nav><span className="badge">React · Puremetics</span></header>
+  return <><header><span className="brand">Shopify Analytics</span><nav aria-label="Разделы"><a href="/analytics-preview">Analytics Preview</a><a href="/bigquery-report" aria-current="page">BigQuery JSON</a></nav><span className="badge">React · Puremetics</span></header>
     <main><h1>BigQuery — JSON отчёта</h1><p>Подготовленные данные Puremetics за выбранный период.</p>
       <form onSubmit={submit}><label>С<input type="date" required value={period.from} onChange={e => setPeriod({ ...period, from: e.target.value })}/></label><label>По<input type="date" required value={period.to} min={period.from} onChange={e => setPeriod({ ...period, to: e.target.value })}/></label><button disabled={loading}>{loading ? 'Загрузка…' : 'Получить данные'}</button></form>
       <section aria-live="polite" aria-busy={loading}>
@@ -45,4 +46,4 @@ function App() {
       </section>
     </main></>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(location.pathname === '/analytics-preview' ? <AnalyticsPage/> : <App/>);
