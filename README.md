@@ -2,6 +2,8 @@
 
 Рабочая спецификация, требования и открытые вопросы: [SPEC.md](./SPEC.md).
 
+Хронология изменений и связанные коммиты: [STORYBOOK.md](./STORYBOOK.md).
+
 Requires Node.js 20+. Uses the existing Shopify app and OAuth Authorization Code Grant.
 
 1. In the existing app's Dev Dashboard configuration, allow the exact redirect URL `http://localhost:3000/auth/callback`. Ensure `read_reports` is available in the app's scope configuration. Save/release configuration changes as needed.
