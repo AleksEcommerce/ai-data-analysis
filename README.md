@@ -1,5 +1,14 @@
 # Shopify Analytics POC
 
+## React development (feature/react)
+
+Run `npm start` (or `npm run dev`), then open http://localhost:3000/bigquery-report.
+One process serves Express API and Vite hot reload. Shopify OAuth and Shopify environment variables are not needed in this mode; Google ADC is required for live data.
+
+`npm run build` checks TypeScript and builds `dist/`. `npm run start:production` serves that build locally. `npm run typecheck` checks types. Authentication is not implemented: this is not ready for public deployment.
+
+React source: `client/src/`; server: `server.js`. Only BigQuery JSON and its API are exposed by this entry point. Stop the previous server with Ctrl+C before restarting. React edits then update automatically. The older Shopify server is available with `npm run start:legacy`; its BigQuery HTML route has moved to the React entry point. Historical instructions below describe the older server.
+
 Рабочая спецификация, требования и открытые вопросы: [SPEC.md](./SPEC.md).
 
 Хронология изменений и связанные коммиты: [STORYBOOK.md](./STORYBOOK.md).

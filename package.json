@@ -7,11 +7,25 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node index.js"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "tsc --noEmit && vite build",
+    "start:production": "node server.js --production",
+    "start:legacy": "node index.js",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@google-cloud/bigquery": "^8.3.1",
     "dotenv": "^17.2.3",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
   }
 }
