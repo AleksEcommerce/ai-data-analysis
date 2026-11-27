@@ -1,0 +1,60 @@
+# Карточка источника данных. Скопировать как <view_name>.yaml и заполнить.
+# Статусы полей: confirmed (подтверждено аналитиком), observed (видно по данным), unknown.
+version: 1
+source:
+  table: project.dataset.view_name
+  region: europe-west3
+  owner: ""
+  status: draft            # draft | verified | deprecated
+  description: ""
+
+grain:
+  description: ""          # что означает одна строка
+  unique_key: []           # поля, образующие уникальный ключ
+  missing_rows_mean_zero: unknown
+
+date:
+  field: report_day
+  time_zone: shop          # требование проекта: часовой пояс магазина
+  partitioned_by: ""
+  refresh_schedule: unknown
+  last_success_location: unknown
+  backfill_days: unknown   # на сколько дней назад данные могут пересчитываться
+  last_day_may_be_partial: unknown
+
+dimensions:
+  - field: ""
+    type: STRING
+    meaning: ""
+    code_field: ""         # стабильный код
+    label_field: ""        # отображаемое название
+    values: []
+    nullable: unknown
+
+measures:
+  - field: ""
+    type: NUMERIC           # INTEGER | NUMERIC
+    unit: ""                # count | EUR | ...
+    additive: unknown       # можно ли суммировать по дням и разрезам
+    meaning: ""
+    includes: ""
+    excludes: ""
+
+derived_metrics:
+  - id: ""
+    label: ""
+    formula: ""             # через агрегаты полей, например SUM(a) / SUM(b)
+    looker_field: ""        # имя вычисляемого поля в Looker, если есть
+    status: unknown
+
+returns:
+  attribution: unknown      # return_date | order_date
+  included_in: []
+
+reconciliation:
+  period: { from: "", to: "" }
+  filters: {}
+  expected_totals: {}       # итоги из Looker Studio
+
+open_questions: []
+changelog: []

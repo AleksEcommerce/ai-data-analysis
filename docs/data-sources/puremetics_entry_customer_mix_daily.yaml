@@ -1,0 +1,128 @@
+# Карточка заполнена разработкой по коду, SPEC.md и данным кеша за 2026-10-28..2026-11-26 (484 строки).
+# confirmed = подтверждено аналитиком, observed = видно по данным, unknown = нужен ответ аналитика.
+version: 1
+source:
+  table: puremetics-metrics.reporting_looker_studio.puremetics_entry_customer_mix_daily
+  region: europe-west3
+  owner: unknown
+  status: draft
+  description: >
+    Ежедневные веб-заказы по категории страницы входа и типу клиента.
+    Строится из reporting_looker_studio.puremetics_entry_sales_daily (SELECT *),
+    которое читает mart.published_puremetics_entry_sales_daily.
+    Оставляет сегменты New Customer Web Orders и Returning Customer Web Orders,
+    переименованные в New customer и Returning customer.
+
+grain:
+  description: день × категория страницы входа × тип клиента
+  unique_key: [report_day, entry_category_code, customer_segment]   # observed: 484 из 484 уникальны
+  missing_rows_mean_zero: observed   # 12-22 строки в день из 36 возможных; сочетаний без данных нет
+
+date:
+  field: report_day
+  time_zone: unknown        # требование: часовой пояс магазина; подтвердить, что report_day считается в нём
+  partitioned_by: report_day (DAY), в физической таблице mart
+  refresh_schedule: unknown # наблюдение 2026-11-26: last modified 04:43 UTC+2
+  last_success_location: unknown
+  backfill_days: unknown
+  last_day_may_be_partial: unknown
+
+dimensions:
+  - field: entry_category_code
+    type: STRING
+    meaning: категория страницы, с которой начался визит (не категория купленного товара)
+    code_field: entry_category_code
+    label_field: entry_category_name
+    values: [accessoires, botanicals_infused_water, duschen_baden, ethereals, general_collections,
+             geschenkgutscheine, gesichtspflege, haarpflege, home, koerperpflege, lippenpflege,
+             naturseifen, other_urls, scentmelts, search, service_pages, sets_geschenkboxen, unknown]
+    nullable: unknown
+  - field: entry_group_kind
+    type: STRING
+    meaning: тип страницы входа; однозначно определяется entry_category_code (observed)
+    values: [PRODUCT_CATEGORY, GENERAL_LANDING, UNMAPPED]
+    nullable: unknown
+  - field: customer_segment
+    type: STRING
+    meaning: новый или повторный клиент на момент заказа (определение подтвердить)
+    values: [New customer, Returning customer]
+    nullable: unknown
+
+measures:
+  - field: orders
+    type: INTEGER
+    unit: count
+    additive: observed      # сегменты не пересекаются внутри представления
+    meaning: веб-заказы
+  - field: total_sales
+    type: NUMERIC
+    unit: unknown           # валюта не указана; предположительно EUR
+    additive: observed
+    meaning: unknown        # отличие от net_sales подтвердить (налоги, доставка?)
+  - field: net_sales
+    type: NUMERIC
+    unit: unknown
+    additive: observed
+    meaning: unknown        # бывает отрицательным в строках возвратов
+  - field: net_items_sold
+    type: INTEGER
+    unit: count
+    additive: observed
+    meaning: проданные единицы за вычетом возвратов (бывает отрицательным)
+  - field: aov_weighted_basis
+    type: NUMERIC
+    unit: unknown
+    additive: observed
+    meaning: unknown        # числитель среднего чека; отличается от net_sales в 63 из 484 строк
+  - field: aov_order_count
+    type: INTEGER
+    unit: count
+    additive: observed
+    meaning: знаменатель среднего чека; во всех строках равен orders (observed)
+
+derived_metrics:
+  - id: aov
+    label: Средний чек
+    formula: SUM(aov_weighted_basis) / SUM(aov_order_count)
+    looker_field: unknown
+    status: unknown         # подтвердить, что Looker использует именно эту базу
+  - id: new_customer_order_share
+    label: Доля заказов новых клиентов
+    formula: unknown        # предположительно SUM(orders | New) / SUM(orders)
+    looker_field: New Customer Order Share
+    status: unknown
+  - id: new_customer_sales_share
+    label: Доля продаж новых клиентов
+    formula: unknown        # какое поле продаж: total_sales или net_sales?
+    looker_field: New Customer Sales Share
+    status: unknown
+
+returns:
+  attribution: unknown      # observed: строки с orders = 0 и отрицательными продажами, похоже на дату возврата
+  included_in: [total_sales, net_sales, net_items_sold]   # observed
+  examples:
+    - "2026-11-12 gesichtspflege Returning: orders 0, net_sales -63.65, net_items_sold -5, basis 0"
+    - "2026-11-02 general_collections New: orders 1, net_sales -32.68, basis 12.56"
+
+reconciliation:
+  period: { from: "", to: "" }
+  filters: {}
+  expected_totals: {}       # заполнить по Looker Studio
+  observed_totals_2026-10-28_2026-11-26:
+    New customer: { orders: 2668, net_sales: 129010.53, total_sales: 162739.47, net_items_sold: 8485 }
+    Returning customer: { orders: 2291, net_sales: 126845.86, total_sales: 156875.19, net_items_sold: 8897 }
+    aov_by_basis: 51.79
+    aov_by_net_sales: 51.59
+
+# Полный список с примерами: docs/analyst-questions.md
+open_questions:
+  - Какой часовой пояс у report_day и совпадает ли он с часовым поясом магазина?
+  - Что такое aov_weighted_basis и почему он отличается от net_sales? Какой средний чек показывает Looker?
+  - Возвраты отражаются датой возврата или датой исходного заказа?
+  - Чем total_sales отличается от net_sales? Валюта?
+  - Как определяется New / Returning customer?
+  - Формулы New Customer Order Share и New Customer Sales Share в Looker Studio.
+  - Расписание обновления, глубина пересчёта, где хранится статус успешной загрузки.
+
+changelog:
+  - 2026-11-27: черновик карточки по данным и коду, без подтверждения аналитика.
