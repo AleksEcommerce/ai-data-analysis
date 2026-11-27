@@ -13,6 +13,18 @@
 - Записывать только фактически сделанное. Планы оставлять в спеке, секреты и учётные данные не включать.
 - Перед push проверять, что журнал отражает отправляемые изменения. Статус отправки проверяется через Git, не хранится как обещание в журнале.
 
+## 2026-11-27 - STORY-006 - Daily report cache
+
+**Result:** configurable daily server cache by selected period. Settings in config/report-cache.js and .env, enabled by default, Europe/Bucharest calendar days. Disk cache survives restarts and is excluded from Git. Page visits use cached GET; Get data forces POST refresh and bypasses BigQuery result cache. Page/JSON report cache metadata and original fetched_at.
+
+**Reliability:** atomic writes, coalesced concurrent loads, separate period keys, successful cache preserved on refresh failure. Disk write errors return the source result with a server warning.
+
+**Commit:** `[STORY-006] Cache BigQuery reports daily with explicit refresh`.
+
+**Validation:** npm test covers cache hits, restart persistence, periods, explicit refresh, failure, timezone midnight rollover, disabled cache, concurrency and config validation. TypeScript and production build passed. Tests use no paid BigQuery queries.
+
+**Limits:** shared local cache; add user/company scope before multi-tenant hosting. No background polling or automatic stale fallback. Settings changes require restart; cache requires writable storage.
+
 ## 2026-11-27 · STORY-005 · Общий хедер React-страниц
 
 **Результат:** навигация выделена в AppHeader.tsx и показана над BigQuery JSON и Analytics Preview. Активный пункт определяется по адресу. Внутренняя панель Analytics остаётся частью макета, а основной хедер общий для обеих страниц.

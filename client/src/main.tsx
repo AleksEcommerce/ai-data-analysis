@@ -5,7 +5,7 @@ import AnalyticsPage from './analytics/AnalyticsPage';
 import { AppHeader } from './AppHeader';
 
 type Period = { from: string; to: string };
-type Report = { source: string; period: Period; fetched_at: string; row_count: number; rows: Record<string, unknown>[] };
+type Report = { source: string; period: Period; fetched_at: string; row_count: number; cache: { enabled: boolean; hit: boolean; day: string; time_zone: string }; rows: Record<string, unknown>[] };
 function initialPeriod(): Period {
   const params = new URLSearchParams(location.search);
   const day = (offset: number) => new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
@@ -17,14 +17,14 @@ function App() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const controller = useRef<AbortController | null>(null);
-  async function load(selected: Period) {
+  async function load(selected: Period, refresh = false) {
     controller.current?.abort();
     const current = new AbortController(); controller.current = current;
     setLoading(true); setError(''); setReport(null);
     const params = new URLSearchParams(selected);
     history.replaceState(null, '', `/bigquery-report?${params}`);
     try {
-      const response = await fetch(`/api/bigquery-report?${params}`, { signal: current.signal });
+      const response = await fetch(`/api/bigquery-report${refresh ? '/refresh' : ''}?${params}`, { method: refresh ? 'POST' : 'GET', signal: current.signal });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || 'Не удалось получить данные.');
       setReport(body);
@@ -33,15 +33,15 @@ function App() {
     } finally { if (!current.signal.aborted) setLoading(false); }
   }
   useEffect(() => { void load(initialPeriod()); return () => controller.current?.abort(); }, []);
-  function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); void load(period); }
+  function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); void load(period, true); }
   return <>
     <main><h1>BigQuery — JSON отчёта</h1><p>Подготовленные данные Puremetics за выбранный период.</p>
       <form onSubmit={submit}><label>С<input type="date" required value={period.from} onChange={e => setPeriod({ ...period, from: e.target.value })}/></label><label>По<input type="date" required value={period.to} min={period.from} onChange={e => setPeriod({ ...period, to: e.target.value })}/></label><button disabled={loading}>{loading ? 'Загрузка…' : 'Получить данные'}</button></form>
       <section aria-live="polite" aria-busy={loading}>
-        {loading && <p role="status">Получаем данные из BigQuery…</p>}
+        {loading && <p role="status">Загружаем данные…</p>}
         {error && <div role="alert" className="error">{error}</div>}
-        {report && <><div className="meta"><span>Строк: {report.row_count}</span><span>Получено: {new Date(report.fetched_at).toLocaleString('ru-RU')}</span><a href={`/api/bigquery-report?${new URLSearchParams(report.period)}`} target="_blank" rel="noreferrer">Открыть API JSON ↗</a></div>
-          <p className="source">{report.source}</p><p>Время получения не означает время обновления источника. Для актуализации нажмите «Получить данные».</p>
+        {report && <><div className="meta"><span>Строк: {report.row_count}</span><span>{report.cache.hit ? 'Сохранённые данные за сегодня' : 'Данные получены из BigQuery'}</span><span>Получено: {new Date(report.fetched_at).toLocaleString('ru-RU')}</span><a href={`/api/bigquery-report?${new URLSearchParams(report.period)}`} target="_blank" rel="noreferrer">Открыть API JSON ↗</a></div>
+          <p className="source">{report.source}</p><p>При открытии используются сохранённые данные за текущий день для выбранного периода. Кнопка «Получить данные» обновляет их из BigQuery. Время получения не означает время обновления источника.</p>
           {report.row_count === 0 && <p>За выбранный период данных нет.</p>}
           <details open><summary>JSON отчёта · {report.row_count} строк</summary><pre>{JSON.stringify(report, null, 2)}</pre></details></>}
       </section>

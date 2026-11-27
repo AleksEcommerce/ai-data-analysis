@@ -79,3 +79,31 @@ Optional `.env`: `BIGQUERY_PROJECT_ID=puremetics-metrics` selects the query/bill
 project; the source remains fixed. Credentials stay outside the repository.
 The existing server binds only to localhost. These endpoints are for local use;
 add access control before any public deployment.
+
+## Daily BigQuery cache
+
+Settings: `config/report-cache.js`, overridable in `.env`:
+
+```dotenv
+BIGQUERY_CACHE_ENABLED=true
+BIGQUERY_CACHE_TIMEZONE=Europe/Bucharest
+```
+
+GET `/api/bigquery-report?from=...&to=...` reuses the saved report for that exact
+period during the calendar day in this timezone. A new period/day loads BigQuery.
+Ignored `.cache/bigquery/` files survive server restarts. Page visits use GET;
+the Get data button calls POST `/api/bigquery-report/refresh?from=...&to=...`,
+bypassing both the daily cache and BigQuery query-result cache. Source loads disable
+BigQuery result caching. No background polling is performed.
+
+The response includes `cache.enabled`, `hit`, `day`, `time_zone`. On a hit,
+`fetched_at` keeps the original retrieval time. A failed refresh does not overwrite
+a successful saved result. Stale data is not automatically served after midnight.
+Concurrent identical loads share one request within a server process. A disk-write
+failure logs a warning and returns the loaded result without persisting it.
+
+Set BIGQUERY_CACHE_ENABLED=false to disable persistence/reuse (in-flight requests
+can still be coalesced). Restart after changing server settings. Clear local cache
+by removing `.cache/bigquery/`. Cache is shared by this local prototype; add access
+scoping before multi-tenant hosting. The directory must be writable. Tests: `npm test`.
+This section supersedes earlier descriptions saying every page request queries BigQuery.

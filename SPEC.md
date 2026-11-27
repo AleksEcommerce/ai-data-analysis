@@ -166,3 +166,19 @@ React-основа установлена. Сначала изучить тек�
 Требование: оформление должно быть изменяемым через переменные. Основные дизайн-токены вынесены в `client/src/analytics/tokens.css`, компоненты — в `components.tsx`, демонстрационные значения — в `demo-data.ts`. Стили ограничены `.analytics-shell`; BigQuery JSON остаётся отдельной страницей. Цвета серий, толщина линий, толщина колец, тепловая шкала, отступы, шрифты, скругления и тени настраиваются токенами. Фильтры в макете демонстрируют вёрстку, но не пересчитывают значения. Перетаскивание и сохранение раскладок относятся к будущему этапу.
 
 2026-11-27: обе React-страницы используют общий верхний хедер AppHeader с навигацией и активным пунктом. Внутренняя панель Analytics остаётся частью макета.
+
+## 2026-11-27: daily cache (approved and implemented)
+
+Repeat page visits reuse the saved report for the same period within the current
+calendar day. The Get data button explicitly refreshes from BigQuery. Configuration:
+config/report-cache.js; BIGQUERY_CACHE_ENABLED=true, BIGQUERY_CACHE_TIMEZONE=Europe/Bucharest.
+A day means the calendar day in this timezone, not a sliding 24-hour window.
+
+Cache keys include period, query project and timezone. Ignored .cache/bigquery files
+survive server restarts. GET uses cache, POST /api/bigquery-report/refresh refreshes.
+Source queries disable BigQuery result cache. Concurrent loads are coalesced in one
+process. Failed refreshes preserve prior successful cache. Responses report cache
+metadata and keep original fetched_at on hits. No automatic stale fallback after
+midnight and no background polling. Cache is shared in the local prototype; future
+user/company authorization must be reflected in cache scoping. This requirement
+supersedes earlier statements that caching is not implemented.

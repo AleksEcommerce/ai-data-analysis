@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "start:production": "node server.js --production",
     "start:legacy": "node index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@google-cloud/bigquery": "^8.3.1",

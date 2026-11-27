@@ -1,4 +1,5 @@
 import { BigQuery } from '@google-cloud/bigquery';
+import { createReportCache } from './report-cache.js';
 
 export const source = 'puremetics-metrics.reporting_looker_studio.puremetics_entry_customer_mix_daily';
 
@@ -27,23 +28,27 @@ export async function loadReport(period) {
     location: 'europe-west3',
     maximumBytesBilled: '1000000000',
     jobTimeoutMs: 30000,
+    useQueryCache: false,
   });
   return { source, period, fetched_at: new Date().toISOString(), row_count: rows.length, rows: rows.map(row => JSON.parse(row.row_json)) };
 }
 
 export function registerBigQueryReport(app, loader = loadReport) {
-  app.get('/api/bigquery-report', async (req, res) => {
+  const cachedLoader = createReportCache(loader);
+  const handle = refresh => async (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     let period;
     try { period = reportPeriod(req.query); }
     catch (error) { return res.status(400).json({ error: error.message }); }
     let report, error;
-    try { report = await loader(period); }
+    try { report = await cachedLoader(period, { refresh }); }
     catch (cause) {
       console.error('BigQuery request failed:', cause.code || cause.name);
       error = 'Не удалось получить данные BigQuery. Проверьте локальную авторизацию Google и права BigQuery Data Viewer и Job User. Для локального входа: gcloud auth application-default login';
     }
     return res.status(error ? 502 : 200).json(error ? { error } : report);
-  });
+  };
+  app.get('/api/bigquery-report', handle(false));
+  app.post('/api/bigquery-report/refresh', handle(true));
 }
