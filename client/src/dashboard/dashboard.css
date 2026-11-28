@@ -22,8 +22,11 @@
 .db-shell .db-link{color:var(--an-link);text-decoration:underline;font-size:var(--an-font-small)}
 .db-banner{background:var(--db-warn-bg);color:var(--db-warn-text);border-radius:var(--an-control-radius);padding:var(--an-space-sm) var(--an-space-md);font-size:var(--an-font-small);margin-bottom:var(--an-space-md)}
 .db-banner--info{background:var(--an-row);color:var(--an-muted)}
-.db-section{margin-top:var(--an-space-lg)}
-.db-shell .db-section-head{display:flex;align-items:center;gap:var(--an-space-sm);flex-wrap:wrap;margin-bottom:var(--an-space-md)}
+/* A section is a visible container: its header (period, comparison, filters) and its widgets share one background. */
+.db-section{margin-top:var(--an-space-lg);background:var(--an-section-bg);border:1px solid var(--an-section-border);border-radius:var(--an-section-radius);padding:var(--an-section-padding)}
+.db-section--editing{border-style:dashed;border-color:var(--an-section-edit-border)}
+.db-shell .db-section-head{display:flex;align-items:center;gap:var(--an-space-sm);flex-wrap:wrap;margin-bottom:var(--an-space-md);padding:0 var(--an-space-xs)}
+.db-section--collapsed .db-section-head{margin-bottom:0}
 .db-section-head h2{font-size:1rem;font-weight:650;margin:0 var(--an-space-xs) 0 0}
 .db-collapse{width:26px;height:26px;display:grid;place-items:center;color:var(--an-muted)}
 .db-collapse:hover{background:var(--an-row)}
@@ -120,17 +123,18 @@
 .db-shell .db-error button{justify-self:start;border:1px solid #ebc2c2;padding:4px 10px;background:#fff}
 .db-empty{color:var(--an-muted);font-size:var(--an-font-small);margin:auto 0!important;text-align:center}
 @media(max-width:1200px){.db-w-S{grid-column:span 6}.db-w-M{grid-column:span 6}.db-w-L{grid-column:span 12}}
-@media(max-width:650px){.db-xaxis span:nth-child(even){display:none}.db-grid{grid-template-columns:minmax(0,1fr)}.db-w-S,.db-w-M,.db-w-L,.db-w-XL{grid-column:auto}.db-count{margin-left:0}.db-shell .db-main{padding:12px 16px 40px}}
+@media(max-width:650px){.db-section{--an-section-padding:10px;--an-section-radius:18px}.db-xaxis span:nth-child(even){display:none}.db-grid{grid-template-columns:minmax(0,1fr)}.db-w-S,.db-w-M,.db-w-L,.db-w-XL{grid-column:auto}.db-count{margin-left:0}.db-shell .db-main{padding:12px 16px 40px}}
 @media(prefers-reduced-motion:reduce){.db-skeleton,.db-card[aria-busy=true]::after{animation:none}}
 
 /* Editing (stage 4) */
 .db-card--editing{outline:1px dashed var(--an-border);outline-offset:3px}
 .db-shell .db-icon-button--strong{color:var(--an-text);background:var(--an-row)}
 .db-section-actions{display:flex;gap:var(--an-space-xs);flex-wrap:wrap}
-.db-shell .db-add-widget,.db-shell .db-add-section{border:1px dashed var(--an-border);border-radius:var(--an-card-radius);color:var(--an-muted);padding:var(--an-space-lg);min-height:84px;font-size:var(--an-font-small)}
+.db-shell .db-add-widget,.db-shell .db-add-section{border:1px dashed var(--an-section-edit-border);border-radius:var(--an-card-radius);color:var(--an-muted);padding:var(--an-space-lg);min-height:84px;font-size:var(--an-font-small)}
 .db-shell .db-add-widget{grid-column:span 3}
 .db-shell .db-add-section{display:block;width:100%;margin-top:var(--an-space-lg)}
 .db-add-widget:hover,.db-add-section:hover{background:var(--an-surface);color:var(--an-text)}
+.db-section .db-card--editing{outline-color:var(--an-section-edit-border)}
 .db-overlay{position:fixed;inset:0;background:#0000002e;z-index:50;display:flex;justify-content:flex-end}
 .db-panel{background:var(--an-surface);width:min(440px,100vw);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 24px #00000014}
 .db-panel--wide{width:min(900px,100vw)}
@@ -168,3 +172,10 @@
 @media(max-width:1200px){.db-shell .db-add-widget{grid-column:span 6}}
 @media(max-width:760px){.db-editor-grid{grid-template-columns:minmax(0,1fr)}.db-preview{position:static}}
 @media(max-width:650px){.db-shell .db-add-widget{grid-column:auto}.db-section-actions{width:100%}}
+
+/* Inline delete (edit mode) */
+.db-shell .db-icon-button--danger:hover{background:#fde8e7;color:var(--db-down)}
+.db-shell .db-button--danger-text{color:var(--db-down)}
+.db-shell .db-button--xs{padding:2px 8px;margin:0}
+.db-confirm--inline{gap:4px;white-space:nowrap}
+.db-section-actions .db-confirm{flex-wrap:wrap}

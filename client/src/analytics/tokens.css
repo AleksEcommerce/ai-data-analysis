@@ -54,4 +54,10 @@
   --an-space-sm: 8px;
   --an-space-md: 12px;
   --an-space-lg: 24px;
+  /* Dashboard sections: container around a section's header and widgets. */
+  --an-section-bg: #f0f1f3;
+  --an-section-border: #e1e3e7;
+  --an-section-edit-border: #9aa3b2;
+  --an-section-radius: 24px;
+  --an-section-padding: 16px;
 }

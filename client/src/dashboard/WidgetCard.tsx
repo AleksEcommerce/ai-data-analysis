@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { StoreApi } from 'zustand';
 import { useMetrics, type Catalog, type QueryResult } from './api';
 import { BarList, DataList, DonutChart, MetricTable, Sparkline, TrendChart } from './charts';
@@ -60,6 +61,7 @@ type CardProps = { widget: Widget; page: Page; section: Section; catalog: Catalo
 export function WidgetCard({ widget, page, section, catalog, store, preview = false, editing = false, onEdit }: CardProps) {
   const context = resolveContext(page, section, widget, catalog.today);
   const query = useMetrics(buildQuery(widget, context));
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const own = ownSettings(widget);
   const metrics = widget.metrics.map(id => catalog.metrics.find(m => m.id === id)).filter(m => m !== undefined);
   const provisional = metrics.filter(m => m.status === 'provisional');
@@ -74,10 +76,15 @@ export function WidgetCard({ widget, page, section, catalog, store, preview = fa
         {provisional.length > 0 && <span className="db-badge db-badge--warn" title={provisional.map(m => `${m.label}: ${m.note}`).join('\n')}>предварительно</span>}
         {own.map(key => <span key={key} className="db-badge db-badge--own" title={ownTitle(key)}>{OWN_LABELS[key]}</span>)}
         {own.length > 0 && !preview && <button type="button" className="db-icon-button" title="Вернуть к настройкам секции" aria-label="Вернуть к настройкам секции" onClick={() => store.getState().resetWidgetContext(widget.id)}>↺</button>}
-        {editing && !preview && <>
+        {editing && !preview && (confirmDelete
+          ? <span className="db-confirm db-confirm--inline" role="group" aria-label="Подтверждение удаления">Удалить?
+              <button type="button" className="db-button db-button--danger db-button--xs" onClick={() => store.getState().removeWidget(widget.id)}>Да</button>
+              <button type="button" className="db-button db-button--ghost db-button--xs" autoFocus onClick={() => setConfirmDelete(false)}>Нет</button></span>
+          : <>
           <button type="button" className="db-icon-button" title="Копировать виджет" aria-label={`Копировать виджет «${widgetTitle(widget, catalog)}»`} onClick={() => store.getState().copyWidget(widget.id)}>⧉</button>
           <button type="button" className="db-icon-button db-icon-button--strong" title="Настроить виджет" aria-label={`Настроить виджет «${widgetTitle(widget, catalog)}»`} onClick={onEdit}>⚙</button>
-        </>}
+          <button type="button" className="db-icon-button db-icon-button--danger" title="Удалить виджет" aria-label={`Удалить виджет «${widgetTitle(widget, catalog)}»`} onClick={() => setConfirmDelete(true)}>🗑</button>
+        </>)}
       </div>
     </header>
     <p className="db-period">{formatPeriod(context.period)}{context.comparePeriod && <span> · сравнение с {compareLabel}</span>}</p>

@@ -94,7 +94,8 @@ function SectionView({ section, page, catalog, store, editing, open }: { section
   const filters = Object.entries(context.filters).map(([d, values]) =>
     `${catalog.dimensions.find(x => x.id === d)?.label}: ${values!.map(v => label(d, v)).join(', ')}`);
   const bodyId = `section-${section.id}`;
-  return <section className="db-section" aria-labelledby={`${bodyId}-title`}>
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  return <section className={`db-section ${section.collapsed ? 'db-section--collapsed' : ''} ${editing ? 'db-section--editing' : ''}`} aria-labelledby={`${bodyId}-title`}>
     <header className="db-section-head">
       <button type="button" className="db-collapse" aria-expanded={!section.collapsed} aria-controls={bodyId}
         onClick={() => store.getState().updateSection(section.id, { collapsed: !section.collapsed })}>{section.collapsed ? '▸' : '▾'}</button>
@@ -109,6 +110,11 @@ function SectionView({ section, page, catalog, store, editing, open }: { section
       {editing && <span className="db-section-actions">
         <button type="button" className="db-button db-button--ghost" onClick={() => open({ kind: 'add', sectionId: section.id })}>+ Виджет</button>
         <button type="button" className="db-button db-button--ghost" onClick={() => open({ kind: 'section', id: section.id })}>Настроить секцию</button>
+        {confirmDelete
+          ? <span className="db-confirm" role="group" aria-label="Подтверждение удаления секции">Удалить секцию и {section.widgets.length} видж.?
+              <button type="button" className="db-button db-button--danger" onClick={() => store.getState().removeSection(section.id)}>Да, удалить</button>
+              <button type="button" className="db-button db-button--ghost" autoFocus onClick={() => setConfirmDelete(false)}>Нет</button></span>
+          : <button type="button" className="db-button db-button--ghost db-button--danger-text" aria-label={`Удалить секцию «${section.title}»`} onClick={() => setConfirmDelete(true)}>🗑 Удалить</button>}
       </span>}
     </header>
     {!section.collapsed && <div className="db-grid" id={bodyId}>

@@ -19,3 +19,6 @@ dist/
 
 # Local analytics cache (private data)
 .cache/
+
+# Files delivered by Claude (screenshots etc.)
+Claude outputs/
