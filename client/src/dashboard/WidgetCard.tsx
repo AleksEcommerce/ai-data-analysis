@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { StoreApi } from 'zustand';
 import { useMetrics, type Catalog, type QueryResult } from './api';
 import { BarList, DataList, DonutChart, MetricTable, Sparkline, TrendChart } from './charts';
@@ -6,7 +6,7 @@ import { delta, formatPeriod, formatValue } from './format';
 import { buildQuery, ownSettings, resolveContext } from './model';
 import { addDays, describeRange } from './dates';
 import type { DashboardState } from './store';
-import type { ContextKey, Page, Section, Widget } from './types';
+import { WIDGET_SIZES, type ContextKey, type Page, type Section, type Widget, type WidgetSize } from './types';
 
 const OWN_LABELS: Record<ContextKey, string> = { range: 'свой период', compare: 'своё сравнение', granularity: 'свой шаг', filters: 'свои фильтры' };
 
@@ -56,9 +56,11 @@ function Body({ widget, result, granularity, compareLabel, catalog }: { widget: 
   return <MetricTable metrics={result.metrics} points={series.points} totals={series.totals} comparePoints={previous?.series[0]?.points} dimensionLabel={dimension}/>;
 }
 
-type CardProps = { widget: Widget; page: Page; section: Section; catalog: Catalog; store: StoreApi<DashboardState>; preview?: boolean; editing?: boolean; onEdit?(): void };
+type CardProps = { widget: Widget; page: Page; section: Section; catalog: Catalog; store: StoreApi<DashboardState>; preview?: boolean; editing?: boolean; onEdit?(): void; handle?: ReactNode };
 
-export function WidgetCard({ widget, page, section, catalog, store, preview = false, editing = false, onEdit }: CardProps) {
+const SIZE_SHORT: Record<WidgetSize, string> = { S: 'Ширина ¼', M: 'Ширина ⅓', H: 'Ширина ½', L: 'Ширина ⅔', T: 'Ширина ¾', XL: 'Вся ширина' };
+
+export function WidgetCard({ widget, page, section, catalog, store, preview = false, editing = false, onEdit, handle }: CardProps) {
   const context = resolveContext(page, section, widget, catalog.today);
   const query = useMetrics(buildQuery(widget, context));
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -69,22 +71,31 @@ export function WidgetCard({ widget, page, section, catalog, store, preview = fa
   const ownTitle = (key: ContextKey) => key === 'range' && widget.context.range ? describeRange(widget.context.range)
     : key === 'filters' ? Object.entries(widget.context.filters ?? {}).map(([d, v]) => `${catalog.dimensions.find(x => x.id === d)?.label}: ${v.length ? v.join(', ') : 'все'}`).join('; ') : '';
 
-  return <article className={`db-card db-w-${widget.size} db-type-${widget.type} ${editing ? 'db-card--editing' : ''}`} aria-busy={query.isFetching}>
+  const tools = editing && !preview && <div className="db-card-tools">
+    {handle}
+    <span className="db-card-tools-right">{confirmDelete
+      ? <span className="db-confirm db-confirm--inline" role="group" aria-label="Подтверждение удаления">Удалить?
+          <button type="button" className="db-button db-button--danger db-button--xs" onClick={() => store.getState().removeWidget(widget.id)}>Да</button>
+          <button type="button" className="db-button db-button--ghost db-button--xs" autoFocus onClick={() => setConfirmDelete(false)}>Нет</button></span>
+      : <>
+        <select className="db-size" aria-label={`Ширина виджета «${widgetTitle(widget, catalog)}»`} title="Ширина" value={widget.size}
+          onChange={e => store.getState().updateWidget(widget.id, { size: e.target.value as WidgetSize })}>
+          {WIDGET_SIZES.map(s => <option key={s} value={s}>{SIZE_SHORT[s]}</option>)}
+        </select>
+        <button type="button" className="db-icon-button" title="Копировать виджет" aria-label={`Копировать виджет «${widgetTitle(widget, catalog)}»`} onClick={() => store.getState().copyWidget(widget.id)}>⧉</button>
+        <button type="button" className="db-icon-button db-icon-button--strong" title="Настроить виджет" aria-label={`Настроить виджет «${widgetTitle(widget, catalog)}»`} onClick={onEdit}>⚙</button>
+        <button type="button" className="db-icon-button db-icon-button--danger" title="Удалить виджет" aria-label={`Удалить виджет «${widgetTitle(widget, catalog)}»`} onClick={() => setConfirmDelete(true)}>🗑</button>
+      </>}</span>
+  </div>;
+
+  return <article className={`db-card db-type-${widget.type} ${editing ? 'db-card--editing' : ''}`} aria-busy={query.isFetching}>
+    {tools}
     <header className="db-card-head">
       <h3>{widgetTitle(widget, catalog)}</h3>
       <div className="db-badges">
         {provisional.length > 0 && <span className="db-badge db-badge--warn" title={provisional.map(m => `${m.label}: ${m.note}`).join('\n')}>предварительно</span>}
         {own.map(key => <span key={key} className="db-badge db-badge--own" title={ownTitle(key)}>{OWN_LABELS[key]}</span>)}
         {own.length > 0 && !preview && <button type="button" className="db-icon-button" title="Вернуть к настройкам секции" aria-label="Вернуть к настройкам секции" onClick={() => store.getState().resetWidgetContext(widget.id)}>↺</button>}
-        {editing && !preview && (confirmDelete
-          ? <span className="db-confirm db-confirm--inline" role="group" aria-label="Подтверждение удаления">Удалить?
-              <button type="button" className="db-button db-button--danger db-button--xs" onClick={() => store.getState().removeWidget(widget.id)}>Да</button>
-              <button type="button" className="db-button db-button--ghost db-button--xs" autoFocus onClick={() => setConfirmDelete(false)}>Нет</button></span>
-          : <>
-          <button type="button" className="db-icon-button" title="Копировать виджет" aria-label={`Копировать виджет «${widgetTitle(widget, catalog)}»`} onClick={() => store.getState().copyWidget(widget.id)}>⧉</button>
-          <button type="button" className="db-icon-button db-icon-button--strong" title="Настроить виджет" aria-label={`Настроить виджет «${widgetTitle(widget, catalog)}»`} onClick={onEdit}>⚙</button>
-          <button type="button" className="db-icon-button db-icon-button--danger" title="Удалить виджет" aria-label={`Удалить виджет «${widgetTitle(widget, catalog)}»`} onClick={() => setConfirmDelete(true)}>🗑</button>
-        </>)}
       </div>
     </header>
     <p className="db-period">{formatPeriod(context.period)}{context.comparePeriod && <span> · сравнение с {compareLabel}</span>}</p>

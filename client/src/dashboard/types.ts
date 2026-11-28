@@ -37,7 +37,9 @@ export type ContextKey = keyof ContextOverrides;
 
 export type WidgetType = 'kpi' | 'trend' | 'breakdown' | 'table';
 export type WidgetView = 'tile' | 'line' | 'bar' | 'area' | 'donut' | 'list' | 'table';
-export type WidgetSize = 'S' | 'M' | 'L' | 'XL';
+/** Width in a 12-column grid: S ¼ (3), M ⅓ (4), H ½ (6), L ⅔ (8), T ¾ (9), XL full (12). */
+export type WidgetSize = 'S' | 'M' | 'H' | 'L' | 'T' | 'XL';
+export const WIDGET_SIZES: WidgetSize[] = ['S', 'M', 'H', 'L', 'T', 'XL'];
 
 export const VIEWS_BY_TYPE: Record<WidgetType, WidgetView[]> = {
   kpi: ['tile'],

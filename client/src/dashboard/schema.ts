@@ -31,7 +31,7 @@ const widget = z.object({
   dimension: dimension.optional(),
   split: dimension.optional(),
   topN: z.number().int().min(1).max(50).optional(),
-  size: z.enum(['S', 'M', 'L', 'XL']),
+  size: z.enum(['S', 'M', 'H', 'L', 'T', 'XL']),
   context: overrides,
 });
 const section = z.object({ id: z.string().min(1), title: z.string().max(120), collapsed: z.boolean(), context: overrides, widgets: z.array(widget) });

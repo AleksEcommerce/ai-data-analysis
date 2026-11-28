@@ -10,7 +10,7 @@ import { TEMPLATES, widgetFromTemplate } from './defaults';
 import { formatPeriod } from './format';
 import { resolveContext, type ResolvedContext } from './model';
 import type { DashboardState } from './store';
-import { DIMENSIONS, type Compare, type ContextKey, type ContextOverrides, type DateRange, type DimensionId, type Filters, type Granularity, type Page, type RelativePreset, type Widget, type WidgetSize, type WidgetType } from './types';
+import { DIMENSIONS, type Compare, type ContextKey, type ContextOverrides, type DateRange, type DimensionId, type Filters, type Granularity, type Page, type RelativePreset, type Widget, type WidgetSize, type WidgetType, WIDGET_SIZES } from './types';
 import { WidgetCard, widgetTitle } from './WidgetCard';
 
 const MAX_DAYS = 366;
@@ -216,7 +216,7 @@ export function SectionEditor({ store, catalog, sectionId, onClose }: { store: S
   </Panel>;
 }
 
-const SIZE_LABELS: Record<WidgetSize, string> = { S: 'Маленький (¼)', M: 'Средний (⅓)', L: 'Большой (⅔)', XL: 'Во всю ширину' };
+const SIZE_LABELS: Record<WidgetSize, string> = { S: '¼ ширины', M: '⅓ ширины', H: '½ ширины', L: '⅔ ширины', T: '¾ ширины', XL: 'Во всю ширину' };
 
 /** Data and look of a widget (without inherited context). */
 function WidgetFields({ widget, catalog, onChange }: { widget: Widget; catalog: Catalog; onChange(w: Widget): void }) {
@@ -258,7 +258,7 @@ function WidgetFields({ widget, catalog, onChange }: { widget: Widget; catalog: 
       <input type="number" min={1} max={50} value={widget.topN ?? 10} onChange={e => { const n = Number(e.target.value); if (n >= 1 && n <= 50) set({ topN: n }); }}/>
     </Field>}
     <Field label="Размер">
-      <select value={widget.size} onChange={e => set({ size: e.target.value as WidgetSize })}>{(Object.keys(SIZE_LABELS) as WidgetSize[]).map(s => <option key={s} value={s}>{SIZE_LABELS[s]}</option>)}</select>
+      <select value={widget.size} onChange={e => set({ size: e.target.value as WidgetSize })}>{WIDGET_SIZES.map(s => <option key={s} value={s}>{SIZE_LABELS[s]}</option>)}</select>
     </Field>
     <Field label="Заголовок" hint="Пусто: заголовок по показателю.">
       <input value={widget.title ?? ''} maxLength={120} placeholder={widgetTitle({ ...widget, title: undefined }, catalog)} onChange={e => onChange({ ...widget, title: e.target.value || undefined })}/>

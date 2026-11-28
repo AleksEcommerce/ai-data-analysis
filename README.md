@@ -12,6 +12,10 @@ Rows are cached per day in ignored `.cache/metrics/` until midnight in `SHOP_TIM
 
 Development without BigQuery: `METRICS_FIXTURE_FILE=.cache/bigquery/<file>.json npm start` reads rows from a saved report; responses carry a `fixture_mode` warning.
 
+## Drag and drop (alpha, stage 5)
+
+In edit mode each widget has a «Перетащить» handle (@dnd-kit). The layout is an ordered list per section on a 12-column grid (widths ¼, ⅓, ½, ⅔, ¾, full; no x/y): drop on a widget to take its place, on a section's free area to insert at that position in reading order (e.g. the empty space at the end of a row); the target section is highlighted and a bar marks the insertion point in another section. Keyboard: focus the handle, Space, arrows step to the previous/next position (crossing into the neighbouring section at the edges), Space to drop, Escape to cancel. Touch: hold the handle for 0.2 s. A width selector is on each card, ↑/↓ move sections. Every drop is undoable. Logic: `client/src/dashboard/dnd.ts`. After pulling run `npm install` (new: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities).
+
 ## Dashboard editing (alpha, stage 4)
 
 «Настроить доску» switches to edit mode: page settings (title, default period, comparison, step, filters), «Настроить секцию» (title, own period/comparison/step/filters or «Как у страницы», duplicate, move up/down, delete), «+ Виджет» (templates or own configuration with live preview using the section context), widget settings (type, metric(s), dimension, split, view, top N, size, title; own context settings or «Как у секции»; copy or move to another section; delete). Only valid combinations are offered (`compat.ts`: donut only for additive metrics; shares cannot be split by customer type). Changes apply immediately, are saved in the browser and can be undone with «↶ Отменить» (30 steps, not persisted). Drag and drop arrives in stage 5.

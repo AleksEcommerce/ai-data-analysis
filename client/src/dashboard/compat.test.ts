@@ -30,3 +30,13 @@ test('normalize after type and metric changes', () => {
   expect(share.split).toBeUndefined();
   expect(normalizeWidget(w({ metrics: ['unknown'] }), catalog).metrics).toEqual(['orders']);
 });
+
+import { parsePage } from './schema';
+import { defaultPage } from './defaults';
+test('half and three-quarter widths are valid; old layouts still load', () => {
+  const page = defaultPage('2026-11-28');
+  page.sections[0].widgets[0].size = 'H';
+  page.sections[0].widgets[1].size = 'T';
+  expect(parsePage(JSON.parse(JSON.stringify(page)))?.sections[0].widgets.map(w => w.size).slice(0, 2)).toEqual(['H', 'T']);
+  expect(parsePage(JSON.parse(JSON.stringify(defaultPage('2026-11-28'))))).not.toBeNull();
+});
