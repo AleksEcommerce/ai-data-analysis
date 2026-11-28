@@ -1,10 +1,12 @@
 // Which widget configurations make sense for which metrics. The editor only offers
 // valid combinations; normalizeWidget repairs a widget after a type or metric change.
 import type { Catalog, CatalogMetric } from './api';
+import { m } from '../i18n';
 import { DIMENSIONS, VIEWS_BY_TYPE, type DimensionId, type Widget, type WidgetType, type WidgetView } from './types';
 
-export const TYPE_LABELS: Record<WidgetType, string> = { kpi: 'KPI', trend: 'Динамика', breakdown: 'Структура', table: 'Таблица' };
-export const VIEW_LABELS: Record<WidgetView, string> = { tile: 'Плитка', line: 'Линия', bar: 'Столбцы', area: 'Область', donut: 'Кольцо', list: 'Список', table: 'Таблица' };
+export const WIDGET_TYPES: WidgetType[] = ['kpi', 'trend', 'breakdown', 'table'];
+export const typeLabel = (type: WidgetType) => m().types[type];
+export const viewLabel = (view: WidgetView) => m().views[view];
 export const MAX_TABLE_METRICS = 8;
 
 const metricsOf = (ids: string[], catalog: Catalog) => ids.map(id => catalog.metrics.find(m => m.id === id)).filter((m): m is CatalogMetric => !!m);

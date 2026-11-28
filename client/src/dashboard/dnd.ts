@@ -1,6 +1,6 @@
 // Drop logic for drag and drop. Widgets are an ordered list per section (no x/y):
 // dropping on a widget takes its place, dropping on a section's free area appends.
-import type { Page } from './types';
+import type { Page, SectionSize } from './types';
 
 export const SECTION_PREFIX = 'section:';
 export const sectionDropId = (sectionId: string) => `${SECTION_PREFIX}${sectionId}`;
@@ -45,4 +45,24 @@ export type CellRect = { id: string; left: number; top: number; width: number; h
 export function insertionIndex(cells: CellRect[], point: { x: number; y: number }, activeId: string): number {
   return cells.filter(c => c.id !== activeId).filter(c =>
     c.top + c.height <= point.y || (c.top <= point.y && c.left + c.width / 2 < point.x)).length;
+}
+
+// Sections on the page's 12-column grid: which visual row each section lands in.
+const SECTION_COLUMNS: Record<SectionSize, number> = { XL: 12, L: 8, H: 6, M: 4 };
+
+/** Row number per section, packing widths left to right like the CSS grid does. */
+export function sectionRows(sizes: (SectionSize | undefined)[]): number[] {
+  let row = 0, used = 0;
+  return sizes.map(size => {
+    const columns = SECTION_COLUMNS[size ?? 'XL'];
+    if (used + columns > 12) { row += 1; used = 0; }
+    used += columns;
+    return row;
+  });
+}
+
+/** True when the section shares its row with another one (arrows become ← →). */
+export function sharesRow(sizes: (SectionSize | undefined)[], index: number): boolean {
+  const rows = sectionRows(sizes);
+  return rows.filter(r => r === rows[index]).length > 1;
 }

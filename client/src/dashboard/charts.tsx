@@ -1,5 +1,6 @@
 // Native SVG/CSS charts styled by design tokens (client/src/analytics/tokens.css).
 import { useMemo, useState, type CSSProperties } from 'react';
+import { useT } from '../i18n';
 import { formatBucket, formatCompact, formatValue, delta, niceMax, type Unit, type Value } from './format';
 import type { Point, Series } from './api';
 
@@ -27,6 +28,7 @@ type TrendProps = {
 
 /** Time series; comparison periods are aligned by position (day 1 with day 1). */
 export function TrendChart({ view, unit, metric, granularity, current, compare, compareLabel }: TrendProps) {
+  const t = useT();
   const [hover, setHover] = useState<number | null>(null);
   const width = 600, height = 220;
   const length = Math.max(...current.map(s => s.points.length), ...(compare ?? []).map(s => s.points.length), 1);
@@ -70,7 +72,7 @@ export function TrendChart({ view, unit, metric, granularity, current, compare, 
     <div className="db-yaxis">{ticks.map((t, i) => <span key={i}>{formatCompact(unit, t)}</span>)}</div>
     <div className="db-trend-body">
       <div className="db-plot">
-        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label="График по времени" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
+        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={t.chart.timeAria} onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
           {[0, 1, 2, 3, 4].map(i => <line key={i} className="db-grid" x1="0" x2={width} y1={(i * height) / 4} y2={(i * height) / 4} vectorEffect="non-scaling-stroke"/>)}
           {min < 0 && <line className="db-zero" x1="0" x2={width} y1={y(0)} y2={y(0)} vectorEffect="non-scaling-stroke"/>}
           {compare && lines(compare, true)}
@@ -88,10 +90,10 @@ export function TrendChart({ view, unit, metric, granularity, current, compare, 
       </div>
       <div className="db-xaxis">{labels.map((p, i) => i % every === 0 && <span key={p.key} style={{ left: `${labelLeft(i)}%` } as CSSProperties}>{formatBucket(granularity, p.key)}</span>)}</div>
       {(current.length > 1 || compare) && <div className="db-legend">
-        {current.map((s, i) => <span key={s.key}><i className={`db-series-bg-${(i % SERIES) + 1}`}/>{current.length > 1 ? s.label : 'Период'}</span>)}
-        {compare && <span><i className="db-legend-dash"/>{compareLabel ?? 'Сравнение'}</span>}
+        {current.map((s, i) => <span key={s.key}><i className={`db-series-bg-${(i % SERIES) + 1}`}/>{current.length > 1 ? s.label : t.chart.period}</span>)}
+        {compare && <span><i className="db-legend-dash"/>{compareLabel ?? t.chart.comparison}</span>}
       </div>}
-      {labels.some(p => p.partial) && <p className="db-footnote">* неполный период на краю диапазона</p>}
+      {labels.some(p => p.partial) && <p className="db-footnote">{t.chart.partial}</p>}
     </div>
   </div>;
 }
@@ -99,6 +101,7 @@ export function TrendChart({ view, unit, metric, granularity, current, compare, 
 type BreakdownProps = { unit: Unit; metric: string; points: Point[]; comparePoints?: Point[]; topN?: number };
 
 export function BarList({ unit, metric, points, comparePoints, topN = 10 }: BreakdownProps) {
+  const t = useT();
   const shown = points.slice(0, topN);
   const max = Math.max(...shown.map(p => Math.abs(toNumber(p.values[metric]) ?? 0)), 1e-9);
   const previous = new Map(comparePoints?.map(p => [p.key, p.values[metric]]));
@@ -115,15 +118,16 @@ export function BarList({ unit, metric, points, comparePoints, topN = 10 }: Brea
         </div>
       </div>;
     })}
-    {points.length > shown.length && <p className="db-footnote">Показаны {shown.length} из {points.length}</p>}
+    {points.length > shown.length && <p className="db-footnote">{t.chart.shown(shown.length, points.length)}</p>}
   </div>;
 }
 
 export function DonutChart({ unit, metric, points }: BreakdownProps) {
+  const t = useT();
   const top = points.slice(0, SERIES - 1);
   const restValue = points.slice(SERIES - 1).reduce((sum, p) => sum + Math.max(toNumber(p.values[metric]) ?? 0, 0), 0);
   const slices = [...top.map(p => ({ key: p.key, label: p.label, value: Math.max(toNumber(p.values[metric]) ?? 0, 0), raw: p.values[metric] })),
-    ...(points.length > SERIES - 1 ? [{ key: 'rest', label: `Остальные (${points.length - SERIES + 1})`, value: restValue, raw: restValue as Value }] : [])];
+    ...(points.length > SERIES - 1 ? [{ key: 'rest', label: t.chart.others(points.length - SERIES + 1), value: restValue, raw: restValue as Value }] : [])];
   const total = slices.reduce((s, x) => s + x.value, 0);
   const negative = points.some(p => (toNumber(p.values[metric]) ?? 0) < 0);
   let offset = 0;
@@ -140,7 +144,7 @@ export function DonutChart({ unit, metric, points }: BreakdownProps) {
     </div>
     <ul className="db-donut-legend">{slices.map((s, i) => <li key={s.key}><i className={`db-series-bg-${(i % SERIES) + 1}`}/><span title={s.label}>{s.label}</span>
       <span>{formatValue(unit, s.raw)} · {total ? Math.round((s.value / total) * 100) : 0}%</span></li>)}</ul>
-    {negative && <p className="db-footnote">Отрицательные значения (возвраты) не входят в кольцо.</p>}
+    {negative && <p className="db-footnote">{t.chart.negativeDonut}</p>}
   </div>;
 }
 
@@ -155,6 +159,7 @@ export function DataList({ unit, metric, points, comparePoints, topN = 10 }: Bre
 type TableProps = { metrics: { id: string; label: string; unit: Unit }[]; points: Point[]; totals: Record<string, Value>; comparePoints?: Point[]; dimensionLabel: string };
 
 export function MetricTable({ metrics, points, totals, comparePoints, dimensionLabel }: TableProps) {
+  const t = useT();
   const [sort, setSort] = useState<{ id: string; desc: boolean }>({ id: metrics[0]?.id, desc: true });
   const previous = useMemo(() => new Map(comparePoints?.map(p => [p.key, p])), [comparePoints]);
   const rows = useMemo(() => [...points].sort((a, b) => {
@@ -168,6 +173,6 @@ export function MetricTable({ metrics, points, totals, comparePoints, dimensionL
       const change = comparePoints ? delta(m.unit, p.values[m.id], previous.get(p.key)?.values[m.id] ?? null) : null;
       return <td key={m.id}>{formatValue(m.unit, p.values[m.id])}{change && <small className={`db-delta db-delta--${change.direction}`}>{change.text}</small>}</td>;
     })}</tr>)}</tbody>
-    <tfoot><tr><th scope="row">Итого</th>{metrics.map(m => <td key={m.id}>{formatValue(m.unit, totals[m.id])}</td>)}</tr></tfoot>
+    <tfoot><tr><th scope="row">{t.chart.total}</th>{metrics.map(m => <td key={m.id}>{formatValue(m.unit, totals[m.id])}</td>)}</tr></tfoot>
   </table></div>;
 }

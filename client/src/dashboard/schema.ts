@@ -34,7 +34,7 @@ const widget = z.object({
   size: z.enum(['S', 'M', 'H', 'L', 'T', 'XL']),
   context: overrides,
 });
-const section = z.object({ id: z.string().min(1), title: z.string().max(120), collapsed: z.boolean(), context: overrides, widgets: z.array(widget) });
+const section = z.object({ id: z.string().min(1), title: z.string().max(120), collapsed: z.boolean(), size: z.enum(['M', 'H', 'L', 'XL']).optional(), context: overrides, widgets: z.array(widget) });
 export const pageSchema = z.object({
   version: z.literal(SCHEMA_VERSION),
   title: z.string().max(120),

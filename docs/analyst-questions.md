@@ -60,3 +60,4 @@
 - [ ] 24. Отсутствие строки за день для сочетания категории и типа клиента всегда означает 0 заказов и 0 продаж? Дашборд заполняет такие дни нулями.
 - [ ] 25. Стабильны ли коды `entry_category_code`? Могут ли появиться новые категории или измениться названия `entry_category_name` для прошлых дней?
 - [ ] 26. 2026-11-22: 662 заказа повторных клиентов при обычных 30–90 в день, из них 359 со входом через `service_pages` (`net_sales` 21 117,87). Это реальное событие (рассылка, акция) или особенность загрузки? Что входит в `service_pages`?
+- [ ] 27. Проверить немецкие названия показателей и разрезов в интерфейсе (`client/src/i18n/de.ts`): Bestellungen, Nettoumsatz, Gesamtumsatz, Verkaufte Artikel, Durchschnittlicher Bestellwert, Bestellanteil Neukunden, Umsatzanteil Neukunden, Kundentyp (Neukunden / Wiederkehrende Kunden), Einstiegskategorie, Art der Einstiegsseite. Как эти показатели называются в отчётах магазина?

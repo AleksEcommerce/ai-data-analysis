@@ -1,4 +1,6 @@
-import { describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test } from 'vitest';
+import { localeStore } from '../i18n';
+beforeAll(() => localeStore.getState().setLocale('ru'));
 import { resolvePreset, resolveCompare, resolveGranularity } from './dates';
 import { buildQuery, mergeFilters, ownSettings, resolveContext } from './model';
 import { defaultPage, widgetFromTemplate } from './defaults';
@@ -131,7 +133,7 @@ describe('store', () => {
     expect(restored.getState().notice).toBeNull();
     const broken = createDashboardStore({ today: TODAY, storage: memory({ [STORAGE_KEY]: JSON.stringify({ version: 99 }) }) });
     expect(broken.getState().page.sections.length).toBe(3);
-    expect(broken.getState().notice).toMatch(/стандартная/);
+    expect(broken.getState().notice).toBe('outdated');
     const throwing: KeyValueStorage = { getItem: () => { throw new Error('denied'); }, setItem: () => { throw new Error('quota'); }, removeItem: () => {} };
     const safe = createDashboardStore({ today: TODAY, storage: throwing });
     expect(() => safe.getState().resetLayout()).not.toThrow();

@@ -4,6 +4,7 @@ import { createStore, type StoreApi } from 'zustand/vanilla';
 import { useStore } from 'zustand';
 import { defaultPage, newId } from './defaults';
 import { parsePage } from './schema';
+import { displayTitle, m } from '../i18n';
 import type { ContextKey, ContextOverrides, Page, PageContext, Section, Widget } from './types';
 
 export const STORAGE_KEY = 'puremetics.dashboard';
@@ -16,13 +17,13 @@ export type DashboardState = {
   /** Previous versions of the page for undo (not persisted). */
   past: Page[];
   /** Message for the owner when a saved layout could not be restored. */
-  notice: string | null;
+  notice: 'outdated' | 'unreadable' | null;
   undo(): void;
   updatePage(patch: Partial<Pick<Page, 'title'>>): void;
   setPageContext<K extends keyof PageContext>(key: K, value: PageContext[K]): void;
   addSection(section?: Partial<Section>, index?: number): string;
   duplicateSection(sectionId: string, context?: ContextOverrides): string | null;
-  updateSection(sectionId: string, patch: Partial<Pick<Section, 'title' | 'collapsed'>>): void;
+  updateSection(sectionId: string, patch: Partial<Pick<Section, 'title' | 'collapsed' | 'size'>>): void;
   setSectionContext<K extends ContextKey>(sectionId: string, key: K, value: ContextOverrides[K] | undefined): void;
   removeSection(sectionId: string): void;
   moveSection(sectionId: string, toIndex: number): void;
@@ -57,15 +58,15 @@ export function browserStorage(): KeyValueStorage | null {
 
 export function createDashboardStore({ today, storage = browserStorage() }: { today: string; storage?: KeyValueStorage | null }): StoreApi<DashboardState> {
   let initial: Page = defaultPage(today);
-  let notice: string | null = null;
+  let notice: DashboardState['notice'] = null;
   try {
     const raw = storage?.getItem(STORAGE_KEY);
     if (raw) {
       const saved = parsePage(JSON.parse(raw));
       if (saved) initial = saved;
-      else notice = 'Сохранённая раскладка устарела или повреждена: показана стандартная.';
+      else notice = 'outdated';
     }
-  } catch { notice = 'Сохранённую раскладку не удалось прочитать: показана стандартная.'; }
+  } catch { notice = 'unreadable'; }
 
   const store = createStore<DashboardState>()((set, get) => {
     // Every configuration change is undoable; collapsing a section is not recorded.
@@ -90,7 +91,7 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
         const id = newId();
         update(p => {
           const sections = [...p.sections];
-          sections.splice(index ?? sections.length, 0, { title: 'Новая секция', collapsed: false, context: {}, widgets: [], ...structuredClone(section), id });
+          sections.splice(index ?? sections.length, 0, { title: m().app.newSection, collapsed: false, context: {}, widgets: [], ...structuredClone(section), id });
           return { ...p, sections };
         });
         return id;
@@ -100,7 +101,7 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
         if (index < 0) return null;
         const source = get().page.sections[index];
         const copy: Section = {
-          ...structuredClone(source), id: newId(), title: `${source.title} (копия)`,
+          ...structuredClone(source), id: newId(), title: m().app.copyOf(displayTitle(source.title)),
           context: context ? { ...structuredClone(source.context), ...structuredClone(context) } : structuredClone(source.context),
           widgets: source.widgets.map(w => ({ ...structuredClone(w), id: newId() })),
         };

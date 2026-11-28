@@ -28,7 +28,10 @@
 .db-banner{background:var(--db-warn-bg);color:var(--db-warn-text);border-radius:var(--an-control-radius);padding:var(--an-space-sm) var(--an-space-md);font-size:var(--an-font-small);margin-bottom:var(--an-space-md)}
 .db-banner--info{background:var(--an-row);color:var(--an-muted)}
 /* A section is a visible container: its header (period, comparison, filters) and its widgets share one background. */
-.db-section{margin-top:var(--an-space-lg);background:var(--an-section-bg);border:1px solid var(--an-section-border);border-radius:var(--an-section-radius);padding:var(--an-section-padding)}
+.db-page-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--an-space-lg);margin-top:var(--an-space-lg);align-items:stretch}
+.db-sw-XL{grid-column:span 12}.db-sw-L{grid-column:span 8}.db-sw-H{grid-column:span 6}.db-sw-M{grid-column:span 4}
+.db-section--collapsed{align-self:start}
+.db-section{min-width:0;background:var(--an-section-bg);border:1px solid var(--an-section-border);border-radius:var(--an-section-radius);padding:var(--an-section-padding)}
 .db-section--editing{border-style:dashed;border-color:var(--an-section-edit-border)}
 .db-shell .db-section-head{display:flex;align-items:center;gap:var(--an-space-sm);flex-wrap:wrap;margin-bottom:var(--an-space-md);padding:0 var(--an-space-xs)}
 .db-section--collapsed .db-section-head{margin-bottom:0}
@@ -127,14 +130,15 @@
 .db-error{background:#fff2f2;border:1px solid #ebc2c2;color:#8b2020;border-radius:var(--an-control-radius);padding:var(--an-space-md);display:grid;gap:var(--an-space-sm);font-size:var(--an-font-small);margin-bottom:var(--an-space-md)}
 .db-shell .db-error button{justify-self:start;border:1px solid #ebc2c2;padding:4px 10px;background:#fff}
 .db-empty{color:var(--an-muted);font-size:var(--an-font-small);margin:auto 0!important;text-align:center}
-@media(max-width:1200px){.db-w-S,.db-w-M,.db-w-H{grid-column:span 6}.db-w-L,.db-w-T{grid-column:span 12}}
+@media(max-width:1200px){.db-sw-L,.db-sw-H,.db-sw-M{grid-column:span 12}.db-w-S,.db-w-M,.db-w-H{grid-column:span 6}.db-w-L,.db-w-T{grid-column:span 12}}
 @media(max-width:650px){.db-toolbar{padding:8px 16px;gap:6px}.db-toolbar h1{font-size:1rem}.db-toolbar-title p{display:none}.db-actions{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:thin}.db-section{--an-section-padding:10px;--an-section-radius:18px}.db-xaxis span:nth-child(even){display:none}.db-grid{grid-template-columns:minmax(0,1fr)}.db-w-S,.db-w-M,.db-w-H,.db-w-L,.db-w-T,.db-w-XL{grid-column:auto}.db-count{margin-left:0}.db-shell .db-main{padding:12px 16px 40px}}
 @media(prefers-reduced-motion:reduce){.db-skeleton,.db-card[aria-busy=true]::after{animation:none}}
 
 /* Editing (stage 4) */
 .db-card--editing{outline:1px dashed var(--an-border);outline-offset:3px}
 .db-shell .db-icon-button--strong{color:var(--an-text);background:var(--an-row)}
-.db-section-actions{display:flex;gap:var(--an-space-xs);flex-wrap:wrap}
+.db-section-actions{display:flex;gap:var(--an-space-xs);flex-wrap:wrap;align-items:center}
+.db-shell .db-section-actions .db-size{max-width:190px}
 .db-shell .db-add-widget,.db-shell .db-add-section{border:1px dashed var(--an-section-edit-border);border-radius:var(--an-card-radius);color:var(--an-muted);padding:var(--an-space-lg);min-height:84px;font-size:var(--an-font-small)}
 .db-shell .db-add-widget{grid-column:span 3}
 .db-shell .db-add-section{display:block;width:100%;margin-top:var(--an-space-lg)}
@@ -196,9 +200,24 @@
 .db-card-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--an-space-sm);margin:calc(-1 * var(--an-space-xs)) 0 var(--an-space-xs);padding-bottom:var(--an-space-xs);border-bottom:1px dashed var(--an-border)}
 .db-card-tools-right{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .db-shell .db-drag-handle{cursor:grab;touch-action:none;color:var(--an-muted);height:24px;padding:0 8px 0 4px!important;display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:-6px;font-size:15px;line-height:1}
-.db-drag-handle::after{content:'Перетащить';font-size:11px}
+.db-drag-handle span{font-size:11px}
 .db-drag-handle:hover{background:var(--an-row);color:var(--an-text)}
 .db-drag-handle:active{cursor:grabbing}
 .db-shell .db-size{font:inherit;font-size:11px;border:1px solid var(--an-border);border-radius:6px;padding:1px 2px;background:var(--an-surface);color:var(--an-muted);max-width:110px}
 .db-drag-ghost{display:flex;gap:8px;align-items:flex-start;height:100%;background:var(--an-surface);border:1px solid var(--an-series-1);border-radius:var(--an-card-radius);box-shadow:0 12px 32px #00000026;padding:var(--an-card-padding);font:600 var(--an-font-title)/1.3 var(--an-font);color:var(--an-text);cursor:grabbing;opacity:.95}
 .db-drag-ghost span{color:var(--an-muted)}
+
+.db-narrow-hint{margin:0 0 var(--an-space-sm) var(--an-space-xs)!important}
+
+/* Language switcher */
+.db-lang{display:flex;border:1px solid var(--an-border);border-radius:var(--an-control-radius);overflow:hidden;flex-shrink:0}
+.db-shell .db-lang button{padding:6px 9px;font-size:11px;font-weight:600;color:var(--an-muted);border-radius:0}
+.db-shell .db-lang button+button{border-left:1px solid var(--an-border)}
+.db-shell .db-lang button[aria-pressed=true]{background:var(--an-text);color:var(--an-surface)}
+
+/* Section drag and drop */
+.db-section--dragging{opacity:.35}
+.db-section-head .db-drag-handle{margin-left:0}
+/* Compact bar instead of a full-size copy, so the page under it stays visible. */
+.db-drag-ghost--section{height:auto;background:var(--an-section-bg);border-color:var(--an-series-1);border-radius:var(--an-control-radius);font-size:1rem;align-items:center;padding:12px 16px}
+.db-drag-ghost--section small{margin-left:auto;color:var(--an-muted);font-weight:400;font-size:var(--an-font-small)}

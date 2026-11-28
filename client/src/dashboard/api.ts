@@ -1,6 +1,8 @@
 // Server data for widgets via TanStack Query. Configuration lives in Zustand.
 import { QueryClient, useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 import type { QueryBody } from './model';
+import { m, useT, type Messages } from '../i18n';
 import type { Unit, Value } from './format';
 import type { DimensionId, Period } from './types';
 
@@ -23,18 +25,29 @@ export type QueryResult = {
   breakdown: string;
   split: string | null;
   ranges: (Period & { days: number; series: Series[] })[];
-  warnings: { code: string; message: string; metrics?: string[] }[];
+  warnings: { code: string; message: string; metrics?: string[]; params?: { count?: number; values?: string[] } }[];
   meta: { source: { mode: string }; time_zone: string; fetched_at: { oldest: string | null; newest: string | null }; cache: { days_from_cache: number; days_loaded: number } };
 };
 
 export class ApiError extends Error {
-  constructor(message: string, readonly status: number) { super(message); }
+  constructor(message: string, readonly status: number, readonly code?: string) { super(message); }
+}
+
+/** User-facing message in the current language; server detail is kept for invalid queries. */
+export function errorMessage(error: unknown): string {
+  const t = m();
+  if (error instanceof ApiError) {
+    if (error.code === 'source_unavailable') return t.errors.source_unavailable;
+    if (error.code === 'invalid_query') return `${t.errors.invalid_query}: ${error.message}`;
+    if (!error.code) return error.message;
+  }
+  return error instanceof Error && error.message ? error.message : t.errors.refresh;
 }
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, { ...init, headers: { 'content-type': 'application/json', ...init?.headers } });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new ApiError(body.error || `Ошибка сервера (${response.status}).`, response.status);
+  if (!response.ok) throw new ApiError(body.error || m().errors.server(response.status), response.status, body.code);
   return body as T;
 }
 
@@ -49,17 +62,56 @@ export const queryClient = new QueryClient({
   },
 });
 
+// The server describes metrics and dimensions in Russian; labels, notes and warnings
+// are translated here, once, so components always receive the current language.
+const dimensionValue = (t: Messages, dimension: string, key: string, fallback: string) =>
+  (t.dimensions as Record<string, { values: Record<string, string> }>)[dimension]?.values[key] ?? fallback;
+
+export function localizeCatalog(catalog: Catalog, t: Messages): Catalog {
+  return {
+    ...catalog,
+    metrics: catalog.metrics.map(metric => ({ ...metric, ...(t.metrics[metric.id] ?? {}) })),
+    dimensions: catalog.dimensions.map(d => {
+      const own = (t.dimensions as Record<string, { label: string; note: string }>)[d.id];
+      return { ...d, ...(own ? { label: own.label, note: own.note } : {}), values: d.values.map(v => ({ ...v, label: dimensionValue(t, d.id, v.key, v.label) })) };
+    }),
+  };
+}
+
+export function localizeResult(result: QueryResult, t: Messages): QueryResult {
+  const label = (dimension: string | null, key: string, fallback: string) => dimension ? dimensionValue(t, dimension, key, fallback) : fallback;
+  return {
+    ...result,
+    metrics: result.metrics.map(metric => ({ ...metric, ...(t.metrics[metric.id] ?? {}) })),
+    ranges: result.ranges.map(range => ({
+      ...range,
+      series: range.series.map(series => ({
+        ...series,
+        label: label(result.split, series.key, series.label),
+        points: series.points.map(point => ({ ...point, label: label(result.breakdown, point.key, point.label) })),
+      })),
+    })),
+    warnings: result.warnings.map(w => ({ ...w, message: t.warnings[w.code]?.(w.params ?? {}) ?? w.message })),
+  };
+}
+
 export function useCatalog() {
-  return useQuery({ queryKey: ['catalog'], queryFn: ({ signal }) => request<Catalog>('/api/catalog', { signal }), staleTime: 60 * 1000 });
+  const t = useT();
+  const query = useQuery({ queryKey: ['catalog'], queryFn: ({ signal }) => request<Catalog>('/api/catalog', { signal }), staleTime: 60 * 1000 });
+  const data = useMemo(() => query.data && localizeCatalog(query.data, t), [query.data, t]);
+  return { ...query, data } as typeof query;
 }
 
 export function useMetrics(body: QueryBody | null) {
-  return useQuery({
+  const t = useT();
+  const query = useQuery({
     queryKey: ['metrics', body],
     queryFn: ({ signal }) => request<QueryResult>('/api/query', { method: 'POST', body: JSON.stringify(body), signal }),
     enabled: body !== null,
     placeholderData: previous => previous, // keep the old chart while a new period loads
   });
+  const data = useMemo(() => query.data && localizeResult(query.data, t), [query.data, t]);
+  return { ...query, data } as typeof query;
 }
 
 /** Reloads the given periods from BigQuery, then refetches every widget. */

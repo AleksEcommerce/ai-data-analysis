@@ -4,8 +4,9 @@ import { SOURCE, DIMENSIONS, METRICS, BREAKDOWNS, TIME_BREAKDOWNS, LIMITS } from
 import { toUnits, formatUnits, unitsToCount } from './decimal.js';
 import { isValidDate, dayCount, eachDay, weekStart, monthStart, monthEnd, addDays } from './dates.js';
 
+// Messages stay in Russian for logs and API users; the dashboard translates by code.
 export class QueryError extends Error {
-  constructor(message) { super(message); this.status = 400; }
+  constructor(message) { super(message); this.status = 400; this.code = 'invalid_query'; }
 }
 
 const SEGMENT = 'customer_segment';
@@ -189,14 +190,14 @@ export function runQuery(query, sourceRows, { today } = {}) {
   }
   const affected = query.metrics.filter(id => METRICS[id].returnsAffected);
   if (returnRows && affected.length) warnings.push({
-    code: 'returns_present', metrics: affected,
+    code: 'returns_present', metrics: affected, params: { count: returnRows },
     message: `В периоде есть строки возвратов (${returnRows}): отрицательные значения учитываются, дата учёта возврата не подтверждена.`,
   });
   if (segmentFilter) {
     const ignoring = query.metrics.filter(id => (METRICS[id].ignoresFilters ?? []).includes(SEGMENT));
     if (ignoring.length) warnings.push({ code: 'filter_ignored', metrics: ignoring, message: 'Фильтр типа клиента не применяется к долям новых клиентов.' });
   }
-  if (unknownValues.size) warnings.push({ code: 'unknown_values', message: `Значения без описания в каталоге: ${[...unknownValues].join(', ')}.` });
+  if (unknownValues.size) warnings.push({ code: 'unknown_values', params: { values: [...unknownValues] }, message: `Значения без описания в каталоге: ${[...unknownValues].join(', ')}.` });
 
   return {
     metrics: query.metrics.map(id => ({ id, label: METRICS[id].label, unit: METRICS[id].unit, status: METRICS[id].status, note: METRICS[id].note })),

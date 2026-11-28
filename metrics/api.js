@@ -45,7 +45,7 @@ export function registerMetricsApi(app, {
     headers(res);
     let query;
     try { query = parseQuery(req.body); }
-    catch (error) { return res.status(error instanceof QueryError ? 400 : 500).json({ error: error.message }); }
+    catch (error) { return res.status(error instanceof QueryError ? 400 : 500).json({ error: error.message, code: error instanceof QueryError ? 'invalid_query' : 'server' }); }
     const from = query.ranges.map(r => r.from).sort()[0];
     const to = query.ranges.map(r => r.to).sort().at(-1);
     // Ranges may be far apart: load each range separately instead of the whole span.
@@ -67,7 +67,7 @@ export function registerMetricsApi(app, {
       });
     } catch (cause) {
       console.error('Metrics query failed:', cause.code || cause.name);
-      res.status(502).json({ error: SOURCE_ERROR });
+      res.status(502).json({ error: SOURCE_ERROR, code: 'source_unavailable' });
     }
   });
 
@@ -76,14 +76,14 @@ export function registerMetricsApi(app, {
     headers(res);
     const { from, to } = req.body ?? {};
     if (!isValidDate(from) || !isValidDate(to) || from > to || dayCount(from, to) > LIMITS.maxDays) {
-      return res.status(400).json({ error: `Период: существующие даты YYYY-MM-DD, от 1 до ${LIMITS.maxDays} дней.` });
+      return res.status(400).json({ error: `Период: существующие даты YYYY-MM-DD, от 1 до ${LIMITS.maxDays} дней.`, code: 'invalid_query' });
     }
     try {
       const loaded = await cache.getRange({ from, to }, { refresh: true });
       res.json({ from, to, rows: loaded.rows.length, fetched_at: loaded.fetched_at.newest });
     } catch (cause) {
       console.error('Metrics refresh failed:', cause.code || cause.name);
-      res.status(502).json({ error: SOURCE_ERROR });
+      res.status(502).json({ error: SOURCE_ERROR, code: 'source_unavailable' });
     }
   });
 }

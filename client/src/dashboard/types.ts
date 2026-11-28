@@ -63,10 +63,16 @@ export type Widget = {
   context: ContextOverrides;
 };
 
+/** Section width on the page's 12-column grid: M ⅓, H ½, L ⅔, XL full (default). */
+export type SectionSize = 'M' | 'H' | 'L' | 'XL';
+export const SECTION_SIZES: SectionSize[] = ['XL', 'L', 'H', 'M'];
+
 export type Section = {
   id: string;
   title: string;
   collapsed: boolean;
+  /** Missing in layouts saved before 2026-11-28: full width. */
+  size?: SectionSize;
   context: ContextOverrides;
   widgets: Widget[];
 };

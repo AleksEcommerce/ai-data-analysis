@@ -12,6 +12,14 @@ Rows are cached per day in ignored `.cache/metrics/` until midnight in `SHOP_TIM
 
 Development without BigQuery: `METRICS_FIXTURE_FILE=.cache/bigquery/<file>.json npm start` reads rows from a saved report; responses carry a `fixture_mode` warning.
 
+## Interface languages
+
+Russian, English and German, switched with RU / EN / DE in the dashboard toolbar and remembered in the browser; the first visit follows the browser language (otherwise English). Texts live in `client/src/i18n/ru.ts` (reference), `en.ts`, `de.ts`; en and de are typed by the Russian dictionary, so a missing key fails the build. To add a language, add a dictionary and register it in `client/src/i18n/index.ts`. Numbers and dates follow the language (English: American style). Metric, dimension and warning texts are translated on the client by code; the server keeps Russian messages for logs and direct API use. The German translation is a draft to be reviewed.
+
+## Section widths
+
+Sections have a page width (full, ⅔, ½, ⅓) on a 12-column page grid and sit side by side when they fit; widget widths are relative to their section. Choose it in the section header (edit mode) or in «Настроить секцию». Sections are dragged by the «⠿» handle in their header (mouse, keyboard, touch); order buttons show ← → for sections sharing a row and ↑ ↓ otherwise. Below 1200px sections stack. Layouts saved before this change keep full-width sections; «Сбросить раскладку» shows the new default with «Дни 1–10» and «Дни 11–21» side by side.
+
 ## Drag and drop (alpha, stage 5)
 
 In edit mode each widget has a «Перетащить» handle (@dnd-kit). The layout is an ordered list per section on a 12-column grid (widths ¼, ⅓, ½, ⅔, ¾, full; no x/y): drop on a widget to take its place, on a section's free area to insert at that position in reading order (e.g. the empty space at the end of a row); the target section is highlighted and a bar marks the insertion point in another section. Keyboard: focus the handle, Space, arrows step to the previous/next position (crossing into the neighbouring section at the edges), Space to drop, Escape to cancel. Touch: hold the handle for 0.2 s. A width selector is on each card, ↑/↓ move sections. Every drop is undoable. Logic: `client/src/dashboard/dnd.ts`. After pulling run `npm install` (new: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities).

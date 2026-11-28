@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { dropTarget, insertionIndex, sectionDropId } from './dnd';
+import { dropTarget, insertionIndex, sectionDropId, sectionRows, sharesRow } from './dnd';
 import { createDashboardStore } from './store';
 import type { Page, Widget } from './types';
 
@@ -61,4 +61,22 @@ test('free-area drop position follows reading order', () => {
   expect(insertionIndex(cells, { x: 1100, y: 140 }, 'kpi')).toBe(3);  // under a short KPI, still row 1
   expect(insertionIndex(cells, { x: 1100, y: 600 }, 'kpi')).toBe(4);  // below everything
   expect(insertionIndex(cells, { x: 1100, y: 300 }, 'k1')).toBe(4);   // right of the chart row
+});
+
+test('section rows follow the 12-column packing', () => {
+  expect(sectionRows(['XL', 'H', 'H', 'M', 'L', 'H', undefined])).toEqual([0, 1, 1, 2, 2, 3, 4]);
+  expect(sharesRow(['XL', 'H', 'H'], 0)).toBe(false);
+  expect(sharesRow(['XL', 'H', 'H'], 2)).toBe(true);
+  expect(sharesRow(['H', 'XL'], 0)).toBe(false); // half section alone in its row
+});
+
+test('moving a section keeps array-move semantics and is undoable', () => {
+  const store = createDashboardStore({ today: '2026-11-28', storage: null });
+  store.setState({ page: page(), past: [] });
+  store.getState().moveSection('c', 0);
+  expect(store.getState().page.sections.map(s => s.id)).toEqual(['c', 'a', 'b']);
+  store.getState().moveSection('c', 2);
+  expect(store.getState().page.sections.map(s => s.id)).toEqual(['a', 'b', 'c']);
+  store.getState().undo();
+  expect(store.getState().page.sections.map(s => s.id)).toEqual(['c', 'a', 'b']);
 });

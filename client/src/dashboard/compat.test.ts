@@ -40,3 +40,13 @@ test('half and three-quarter widths are valid; old layouts still load', () => {
   expect(parsePage(JSON.parse(JSON.stringify(page)))?.sections[0].widgets.map(w => w.size).slice(0, 2)).toEqual(['H', 'T']);
   expect(parsePage(JSON.parse(JSON.stringify(defaultPage('2026-11-28'))))).not.toBeNull();
 });
+
+test('section width is optional (old layouts) and validated', () => {
+  const page = defaultPage('2026-11-28');
+  expect(page.sections.slice(1).map(s => s.size)).toEqual(['H', 'H']);
+  const old = JSON.parse(JSON.stringify(page));
+  delete old.sections[1].size;
+  expect(parsePage(old)?.sections[1].size).toBeUndefined();
+  old.sections[1].size = 'Q';
+  expect(parsePage(old)).toBeNull();
+});

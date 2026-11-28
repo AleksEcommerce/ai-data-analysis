@@ -55,7 +55,7 @@ test('totals, zero-filled days and return rows', () => {
   assert.deepEqual(series.totals, { orders: 7, net_sales: '430.25', net_items_sold: 13, aov: '64.32' }); // return row has basis 0
   assert.equal(series.points.length, 7);
   assert.deepEqual(series.points.find(p => p.key === '2026-11-03').values, { orders: 0, net_sales: '0.00', net_items_sold: 0, aov: null });
-  assert.ok(result.warnings.some(w => w.code === 'returns_present'));
+  assert.deepEqual(result.warnings.find(w => w.code === 'returns_present').params, { count: 1 });
   assert.ok(!result.warnings.some(w => w.code === 'recent_days'));
   assert.equal(result.metrics.find(m => m.id === 'aov').status, 'provisional');
 });
@@ -142,9 +142,13 @@ test('HTTP API: catalog, query and errors', async () => {
     const body = await ok.json();
     assert.equal(body.ranges[0].series[0].totals.orders, 7);
     assert.equal(body.meta.cache.days_loaded, 7);
-    assert.equal((await post('/api/query', { metrics: ['nope'], ranges: [] })).status, 400);
+    const bad = await post('/api/query', { metrics: ['nope'], ranges: [] });
+    assert.equal(bad.status, 400);
+    assert.equal((await bad.json()).code, 'invalid_query');
     fail = true;
-    assert.equal((await post('/api/query', { metrics: ['orders'], ranges: [{ from: '2026-12-01', to: '2026-12-02' }] })).status, 502);
+    const down = await post('/api/query', { metrics: ['orders'], ranges: [{ from: '2026-12-01', to: '2026-12-02' }] });
+    assert.equal(down.status, 502);
+    assert.equal((await down.json()).code, 'source_unavailable');
     assert.equal((await post('/api/query/refresh', { from: '2026-12-02', to: '2026-12-01' })).status, 400);
   } finally { server.close(); await rm(directory, { recursive: true, force: true }); }
 });

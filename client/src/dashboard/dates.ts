@@ -1,6 +1,8 @@
 // Calendar logic in shop days (YYYY-MM-DD). "today" comes from /api/catalog,
 // which computes it in the shop time zone; the browser clock is not used.
 import type { Compare, DateRange, Granularity, Period, RelativePreset } from './types';
+import { m } from '../i18n';
+import { formatPeriod } from './format';
 
 const DAY = 86400000;
 const parse = (d: string) => Date.parse(`${d}T00:00:00Z`);
@@ -12,17 +14,9 @@ const weekStart = (d: string) => addDays(d, -((new Date(parse(d)).getUTCDay() + 
 const monthStart = (d: string) => `${d.slice(0, 7)}-01`;
 const yearStart = (d: string) => `${d.slice(0, 4)}-01-01`;
 
-export const PRESET_LABELS: Record<RelativePreset, string> = {
-  yesterday: 'Вчера',
-  last_7_days: 'Последние 7 дней',
-  last_30_days: 'Последние 30 дней',
-  last_90_days: 'Последние 90 дней',
-  this_week: 'Эта неделя по вчера',
-  last_week: 'Прошлая неделя',
-  this_month: 'Этот месяц по вчера',
-  last_month: 'Прошлый месяц',
-  this_year: 'Этот год по вчера',
-};
+/** Preset names in the current interface language. */
+export const presetLabel = (preset: RelativePreset) => m().presets[preset];
+export const PRESETS: RelativePreset[] = ['yesterday', 'last_7_days', 'last_30_days', 'last_90_days', 'this_week', 'last_week', 'this_month', 'last_month', 'this_year'];
 
 /** Relative presets end yesterday: today is incomplete in the source. */
 export function resolvePreset(preset: RelativePreset, today: string): Period {
@@ -66,5 +60,5 @@ export function resolveGranularity(granularity: Granularity, period: Period): 'd
 }
 
 export function describeRange(range: DateRange): string {
-  return range.kind === 'relative' ? PRESET_LABELS[range.preset] : `${range.from} – ${range.to}`;
+  return range.kind === 'relative' ? presetLabel(range.preset) : formatPeriod(range);
 }
