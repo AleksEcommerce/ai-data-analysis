@@ -136,6 +136,21 @@ describe('store', () => {
     const safe = createDashboardStore({ today: TODAY, storage: throwing });
     expect(() => safe.getState().resetLayout()).not.toThrow();
   });
+  test('undo restores previous versions; collapsing is not recorded', () => {
+    const { s } = setup();
+    s().updatePage({ title: 'Новое' });
+    s().removeSection('a');
+    s().updateSection('b', { collapsed: true });
+    expect(s().past).toHaveLength(2);
+    s().undo();
+    expect(s().page.sections.map(x => x.id)).toEqual(['a', 'b']);
+    s().undo();
+    expect(s().page.title).toBe('t');
+    s().resetLayout();
+    expect(s().page.sections).toHaveLength(3);
+    s().undo();
+    expect(s().page.title).toBe('t');
+  });
   test('default page is valid and has the 1-10 / 11-21 scenario', () => {
     const p = defaultPage(TODAY);
     expect(parsePage(JSON.parse(JSON.stringify(p)))).not.toBeNull();

@@ -3,7 +3,7 @@ import { useMetrics, type Catalog, type QueryResult } from './api';
 import { BarList, DataList, DonutChart, MetricTable, Sparkline, TrendChart } from './charts';
 import { delta, formatPeriod, formatValue } from './format';
 import { buildQuery, ownSettings, resolveContext } from './model';
-import { describeRange } from './dates';
+import { addDays, describeRange } from './dates';
 import type { DashboardState } from './store';
 import type { ContextKey, Page, Section, Widget } from './types';
 
@@ -55,7 +55,9 @@ function Body({ widget, result, granularity, compareLabel, catalog }: { widget: 
   return <MetricTable metrics={result.metrics} points={series.points} totals={series.totals} comparePoints={previous?.series[0]?.points} dimensionLabel={dimension}/>;
 }
 
-export function WidgetCard({ widget, page, section, catalog, store }: { widget: Widget; page: Page; section: Section; catalog: Catalog; store: StoreApi<DashboardState> }) {
+type CardProps = { widget: Widget; page: Page; section: Section; catalog: Catalog; store: StoreApi<DashboardState>; preview?: boolean; editing?: boolean; onEdit?(): void };
+
+export function WidgetCard({ widget, page, section, catalog, store, preview = false, editing = false, onEdit }: CardProps) {
   const context = resolveContext(page, section, widget, catalog.today);
   const query = useMetrics(buildQuery(widget, context));
   const own = ownSettings(widget);
@@ -65,20 +67,24 @@ export function WidgetCard({ widget, page, section, catalog, store }: { widget: 
   const ownTitle = (key: ContextKey) => key === 'range' && widget.context.range ? describeRange(widget.context.range)
     : key === 'filters' ? Object.entries(widget.context.filters ?? {}).map(([d, v]) => `${catalog.dimensions.find(x => x.id === d)?.label}: ${v.length ? v.join(', ') : 'все'}`).join('; ') : '';
 
-  return <article className={`db-card db-w-${widget.size} db-type-${widget.type}`} aria-busy={query.isFetching}>
+  return <article className={`db-card db-w-${widget.size} db-type-${widget.type} ${editing ? 'db-card--editing' : ''}`} aria-busy={query.isFetching}>
     <header className="db-card-head">
       <h3>{widgetTitle(widget, catalog)}</h3>
       <div className="db-badges">
         {provisional.length > 0 && <span className="db-badge db-badge--warn" title={provisional.map(m => `${m.label}: ${m.note}`).join('\n')}>предварительно</span>}
         {own.map(key => <span key={key} className="db-badge db-badge--own" title={ownTitle(key)}>{OWN_LABELS[key]}</span>)}
-        {own.length > 0 && <button type="button" className="db-icon-button" title="Вернуть к настройкам секции" aria-label="Вернуть к настройкам секции" onClick={() => store.getState().resetWidgetContext(widget.id)}>↺</button>}
+        {own.length > 0 && !preview && <button type="button" className="db-icon-button" title="Вернуть к настройкам секции" aria-label="Вернуть к настройкам секции" onClick={() => store.getState().resetWidgetContext(widget.id)}>↺</button>}
+        {editing && !preview && <>
+          <button type="button" className="db-icon-button" title="Копировать виджет" aria-label={`Копировать виджет «${widgetTitle(widget, catalog)}»`} onClick={() => store.getState().copyWidget(widget.id)}>⧉</button>
+          <button type="button" className="db-icon-button db-icon-button--strong" title="Настроить виджет" aria-label={`Настроить виджет «${widgetTitle(widget, catalog)}»`} onClick={onEdit}>⚙</button>
+        </>}
       </div>
     </header>
     <p className="db-period">{formatPeriod(context.period)}{context.comparePeriod && <span> · сравнение с {compareLabel}</span>}</p>
     <div className="db-card-body">
       {query.isPending ? <div className="db-skeleton" aria-label="Загрузка"/>
         : query.isError ? <div className="db-error" role="alert"><p>{query.error.message}</p><button type="button" onClick={() => query.refetch()}>Повторить</button></div>
-        : isEmpty(query.data) ? <p className="db-empty">Нет данных за период.</p>
+        : isEmpty(query.data) ? <p className="db-empty">Нет данных за период.{context.period.to >= addDays(catalog.today, -2) && <><br/>Последние дни могут быть ещё не загружены в источник.</>}</p>
         : <Body widget={widget} result={query.data} granularity={context.granularity} compareLabel={compareLabel} catalog={catalog}/>}
     </div>
     {query.data && (query.data.warnings.length > 0 || metrics.length > 0) && <details className="db-notes">

@@ -12,6 +12,10 @@ Rows are cached per day in ignored `.cache/metrics/` until midnight in `SHOP_TIM
 
 Development without BigQuery: `METRICS_FIXTURE_FILE=.cache/bigquery/<file>.json npm start` reads rows from a saved report; responses carry a `fixture_mode` warning.
 
+## Dashboard editing (alpha, stage 4)
+
+«Настроить доску» switches to edit mode: page settings (title, default period, comparison, step, filters), «Настроить секцию» (title, own period/comparison/step/filters or «Как у страницы», duplicate, move up/down, delete), «+ Виджет» (templates or own configuration with live preview using the section context), widget settings (type, metric(s), dimension, split, view, top N, size, title; own context settings or «Как у секции»; copy or move to another section; delete). Only valid combinations are offered (`compat.ts`: donut only for additive metrics; shares cannot be split by customer type). Changes apply immediately, are saved in the browser and can be undone with «↶ Отменить» (30 steps, not persisted). Drag and drop arrives in stage 5.
+
 ## Dashboard page (alpha, stage 3)
 
 Open http://localhost:3000/dashboard (also `/`). Widgets load data through `/api/query` with TanStack Query: KPI with sparkline and comparison, trends (line, bar, area, split series, dashed comparison, hover values), breakdowns (bars, donut, list), sortable tables with totals. Provisional metrics carry a «предварительно» badge; data warnings and metric notes are under «Примечания». «Обновить данные» reloads all visible periods from BigQuery. «Сбросить раскладку» restores the default page. Layout editing arrives in stages 4–5.

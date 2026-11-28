@@ -5,7 +5,7 @@ import type { Unit, Value } from './format';
 import type { DimensionId, Period } from './types';
 
 export type Status = 'observed' | 'provisional' | 'confirmed';
-export type CatalogMetric = { id: string; label: string; unit: Unit; status: Status; note: string; ignores_filters: string[]; disallowed_dimensions: string[] };
+export type CatalogMetric = { id: string; label: string; unit: Unit; status: Status; note: string; additive: boolean; ignores_filters: string[]; disallowed_dimensions: string[] };
 export type CatalogDimension = { id: DimensionId; label: string; status: Status; note: string; values: { key: string; label: string }[] };
 export type Catalog = {
   source: { id: string; table: string; note: string };

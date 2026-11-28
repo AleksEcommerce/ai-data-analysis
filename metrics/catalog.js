@@ -1,4 +1,5 @@
 // Metric catalog: the only place that knows source fields and formulas.
+// additive: values can be summed across days and dimension values (shares of a whole make sense).
 // Status of a metric or dimension definition:
 //   observed     - consistent with the data, not yet confirmed by the analyst;
 //   provisional  - formula or meaning is an assumption; the UI marks it "предварительно".
@@ -54,22 +55,22 @@ const sum = field => ({ sums }) => sums(null)[field];
 
 export const METRICS = {
   orders: {
-    label: 'Заказы', unit: 'count', status: 'observed',
+    label: 'Заказы', unit: 'count', status: 'observed', additive: true,
     note: 'Веб-заказы. Строки возвратов могут иметь 0 заказов.',
     compute: sum('orders'),
   },
   net_sales: {
-    label: 'Чистые продажи', unit: 'money', status: 'provisional', returnsAffected: true,
+    label: 'Чистые продажи', unit: 'money', status: 'provisional', returnsAffected: true, additive: true,
     note: 'Валюта и состав не подтверждены. Возвраты уменьшают значение; дата учёта возврата не подтверждена.',
     compute: sum('net_sales'),
   },
   total_sales: {
-    label: 'Общие продажи', unit: 'money', status: 'provisional', returnsAffected: true,
+    label: 'Общие продажи', unit: 'money', status: 'provisional', returnsAffected: true, additive: true,
     note: 'Отличие от чистых продаж (налоги, доставка, скидки) и валюта не подтверждены.',
     compute: sum('total_sales'),
   },
   net_items_sold: {
-    label: 'Проданные товары', unit: 'count', status: 'provisional', returnsAffected: true,
+    label: 'Проданные товары', unit: 'count', status: 'provisional', returnsAffected: true, additive: true,
     note: 'Возвраты уменьшают значение; дата учёта возврата не подтверждена.',
     compute: sum('net_items_sold'),
   },
@@ -100,7 +101,7 @@ export function publicCatalog() {
   return {
     source: { id: SOURCE.id, table: SOURCE.table, note: SOURCE.note },
     metrics: Object.entries(METRICS).map(([id, m]) => ({
-      id, label: m.label, unit: m.unit, status: m.status, note: m.note,
+      id, label: m.label, unit: m.unit, status: m.status, note: m.note, additive: Boolean(m.additive),
       ignores_filters: m.ignoresFilters ?? [], disallowed_dimensions: m.disallowedDimensions ?? [],
     })),
     dimensions: Object.entries(DIMENSIONS).map(([id, d]) => ({ id, label: d.label, status: d.status, note: d.note, values: d.values })),

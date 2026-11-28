@@ -7,13 +7,18 @@ import { parsePage } from './schema';
 import type { ContextKey, ContextOverrides, Page, PageContext, Section, Widget } from './types';
 
 export const STORAGE_KEY = 'puremetics.dashboard';
+const HISTORY = 30;
 
 export type KeyValueStorage = { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void };
 
 export type DashboardState = {
   page: Page;
+  /** Previous versions of the page for undo (not persisted). */
+  past: Page[];
   /** Message for the owner when a saved layout could not be restored. */
   notice: string | null;
+  undo(): void;
+  updatePage(patch: Partial<Pick<Page, 'title'>>): void;
   setPageContext<K extends keyof PageContext>(key: K, value: PageContext[K]): void;
   addSection(section?: Partial<Section>, index?: number): string;
   duplicateSection(sectionId: string, context?: ContextOverrides): string | null;
@@ -63,12 +68,23 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
   } catch { notice = 'Сохранённую раскладку не удалось прочитать: показана стандартная.'; }
 
   const store = createStore<DashboardState>()((set, get) => {
-    const update = (recipe: (page: Page) => Page) => set({ page: recipe(structuredClone(get().page)) });
+    // Every configuration change is undoable; collapsing a section is not recorded.
+    const update = (recipe: (page: Page) => Page, record = true) => {
+      const previous = get().page;
+      const page = recipe(structuredClone(previous));
+      set({ page, past: record ? [...get().past, previous].slice(-HISTORY) : get().past });
+    };
     const mapSection = (id: string, fn: (s: Section) => Section) => update(p => ({ ...p, sections: p.sections.map(s => s.id === id ? fn(s) : s) }));
     const mapWidget = (id: string, fn: (w: Widget) => Widget) => update(p => ({ ...p, sections: p.sections.map(s => ({ ...s, widgets: s.widgets.map(w => w.id === id ? fn(w) : w) })) }));
     return {
       page: initial,
+      past: [],
       notice,
+      undo: () => {
+        const past = get().past;
+        if (past.length) set({ page: past[past.length - 1], past: past.slice(0, -1) });
+      },
+      updatePage: patch => update(p => ({ ...p, ...patch })),
       setPageContext: (key, value) => update(p => ({ ...p, context: { ...p.context, [key]: structuredClone(value) } })),
       addSection: (section = {}, index) => {
         const id = newId();
@@ -91,7 +107,10 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
         update(p => { const sections = [...p.sections]; sections.splice(index + 1, 0, copy); return { ...p, sections }; });
         return copy.id;
       },
-      updateSection: (sectionId, patch) => mapSection(sectionId, s => ({ ...s, ...patch })),
+      updateSection: (sectionId, patch) => {
+        const onlyCollapse = Object.keys(patch).every(key => key === 'collapsed');
+        update(p => ({ ...p, sections: p.sections.map(s => s.id === sectionId ? { ...s, ...patch } : s) }), !onlyCollapse);
+      },
       setSectionContext: (sectionId, key, value) => mapSection(sectionId, s => ({ ...s, context: setContext(s.context, key, value) })),
       removeSection: sectionId => update(p => ({ ...p, sections: p.sections.filter(s => s.id !== sectionId) })),
       moveSection: (sectionId, toIndex) => update(p => {
@@ -127,7 +146,7 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
         target.widgets.splice(clamp(toIndex, target.widgets.length), 0, found.widget);
         return p;
       }),
-      resetLayout: () => set({ page: defaultPage(today), notice: null }),
+      resetLayout: () => { update(() => defaultPage(today)); set({ notice: null }); },
       dismissNotice: () => set({ notice: null }),
     };
   });
