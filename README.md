@@ -1,5 +1,31 @@
 # Shopify Analytics POC
 
+## Deploy to Google Cloud Run (public demo, no login)
+
+Anyone with the link sees the data: there is no authentication yet (see SPEC.md, «Хостинг (демо)»). `Dockerfile` builds the client and runs `node server.js --production` on port 8080 with `HOST=0.0.0.0`; locally the server still binds to localhost. `.gcloudignore`/`.dockerignore` keep `.env`, `.cache/`, `data/` and keys out of the upload.
+
+One-time setup (replace `PROJECT_ID` with the Google Cloud project you deploy to):
+
+```bash
+gcloud auth login
+gcloud config set project PROJECT_ID
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com bigquery.googleapis.com
+gcloud iam service-accounts create dashboard-run --display-name="Puremetics dashboard (Cloud Run)"
+SA=dashboard-run@PROJECT_ID.iam.gserviceaccount.com
+gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:$SA" --role=roles/bigquery.jobUser
+gcloud projects add-iam-policy-binding puremetics-metrics --member="serviceAccount:$SA" --role=roles/bigquery.dataViewer
+```
+
+Deploy (and every update afterwards), from the project folder:
+
+```bash
+gcloud run deploy puremetics-dashboard --source . --region europe-west3 \
+  --service-account "$SA" --allow-unauthenticated --max-instances 1 --memory 512Mi \
+  --set-env-vars BIGQUERY_PROJECT_ID=PROJECT_ID,SHOP_TIMEZONE=Europe/Berlin
+```
+
+The command prints the service URL; the dashboard is at `<URL>/dashboard`. Queries run (and are billed) in `BIGQUERY_PROJECT_ID`. If deploying into `puremetics-metrics` itself, `PROJECT_ID` is `puremetics-metrics` and the last two IAM commands can be merged. Granting `dataViewer` on `puremetics-metrics` needs an owner of that project. Logs: `gcloud run services logs read puremetics-dashboard --region europe-west3`. Take the site offline: `gcloud run services delete puremetics-dashboard --region europe-west3`.
+
 ## Dashboard metrics API (alpha, stage 1)
 
 Server layer for dashboard widgets: `metrics/`. Plan: [docs/alpha-plan.md](./docs/alpha-plan.md).

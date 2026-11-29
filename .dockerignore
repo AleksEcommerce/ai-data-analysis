@@ -1,0 +1,17 @@
+# Never send secrets, local data or local builds into the image
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+*.pem
+*.key
+.cache/
+node_modules/
+client/node_modules/
+dist/
+.git/
+Claude outputs/
+data/
+*.log
+.DS_Store

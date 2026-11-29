@@ -1,0 +1,3 @@
+# Files NOT uploaded by `gcloud run deploy --source .` (same rules as .dockerignore)
+#!include:.dockerignore
+.gcloudignore

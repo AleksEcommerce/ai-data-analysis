@@ -40,7 +40,9 @@ server.on('error', async error => {
   console.error(error.code === 'EADDRINUSE' ? `Порт ${port} занят. Остановите предыдущий сервер через Ctrl+C.` : error.message);
   await vite?.close(); process.exitCode = 1;
 });
-server.listen(port, 'localhost', () => console.log(`Puremetics dashboard: http://localhost:${port}/dashboard`));
+// Locally only this computer can connect; Cloud Run sets HOST=0.0.0.0 (see Dockerfile).
+const host = process.env.HOST || 'localhost';
+server.listen(port, host, () => console.log(`Puremetics dashboard: http://${host === '0.0.0.0' ? 'localhost' : host}:${port}/dashboard`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, async () => {
   await vite?.close(); server.close(() => process.exit(0));
 });
