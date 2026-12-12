@@ -3,11 +3,8 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { SOURCE, publicCatalog, LIMITS } from './catalog.js';
 import { parseQuery, runQuery, QueryError } from './query.js';
-import { createDayCache } from './day-cache.js';
-import { loadFromBigQuery, fixtureLoader } from './source.js';
-import { appSettings } from '../config/app.js';
-import { reportCacheSettings } from '../config/report-cache.js';
-import { calendarDay, isValidDate, dayCount } from './dates.js';
+import { createMetricsRuntime } from './runtime.js';
+import { isValidDate, dayCount } from './dates.js';
 
 const SOURCE_ERROR = 'Не удалось получить данные BigQuery. Проверьте локальную авторизацию Google и права BigQuery Data Viewer и Job User. Для локального входа: gcloud auth application-default login';
 
@@ -17,15 +14,7 @@ export function registerMetricsApi(app, {
   directory = fileURLToPath(new URL('../.cache/metrics', import.meta.url)),
   now = () => new Date(),
 } = {}) {
-  const timeZone = () => appSettings(env).shopTimeZone;
-  const fixtureFile = env.METRICS_FIXTURE_FILE;
-  const load = loader ?? (fixtureFile ? fixtureLoader(fixtureFile) : loadFromBigQuery);
-  const cache = createDayCache(load, {
-    directory, sourceId: SOURCE.id, timeZone, now,
-    enabled: () => reportCacheSettings(env).enabled,
-    namespace: () => fixtureFile ? `fixture:${fixtureFile}` : (env.BIGQUERY_PROJECT_ID || 'puremetics-metrics'),
-  });
-  const today = () => calendarDay(now(), timeZone());
+  const { cache, load, timeZone, today, fixtureFile, rowsFor } = createMetricsRuntime({ env, loader, directory, now });
   const headers = res => {
     res.set('Cache-Control', 'no-store');
     res.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
@@ -50,9 +39,7 @@ export function registerMetricsApi(app, {
     const to = query.ranges.map(r => r.to).sort().at(-1);
     // Ranges may be far apart: load each range separately instead of the whole span.
     try {
-      const loaded = [];
-      for (const range of query.ranges) loaded.push(await cache.getRange(range));
-      const rows = [...new Map(loaded.flatMap(l => l.rows).map(r => [`${r.report_day}|${r.entry_category_code}|${r.customer_segment}`, r])).values()];
+      const { rows, loaded } = await rowsFor(query.ranges);
       const result = runQuery(query, rows, { today: today() });
       if (fixtureFile) result.warnings.unshift({ code: 'fixture_mode', message: 'Режим разработки: данные из сохранённого файла, а не из BigQuery. Дни вне файла показаны как 0.' });
       const stamps = loaded.flatMap(l => [l.fetched_at.oldest, l.fetched_at.newest]).filter(Boolean).sort();

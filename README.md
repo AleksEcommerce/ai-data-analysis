@@ -1,5 +1,15 @@
 # Shopify Analytics POC
 
+## Slack-агент (прототип)
+
+Бот «Puremetics Analyst» пишет ежемесячный отчёт и отвечает на вопросы в Slack. Числа считает код (`agent/facts.js`, тот же каталог и агрегация, что у дашборда), Claude только пишет текст (`agent/analyst.js`). Для вопросов у Claude есть инструменты `get_month_facts` и `query_metrics` поверх `metrics/`.
+
+Запуск: `npm run bot` (отдельно от `npm start`). Нужны в `.env`: `ANTHROPIC_API_KEY` (Claude Console), `SLACK_BOT_TOKEN` (`xoxb-`), `SLACK_APP_TOKEN` (`xapp-`, Socket Mode, право `connections:write`); необязательно `ANTHROPIC_MODEL` (по умолчанию `claude-sonnet-5-5`). Данные берутся из BigQuery так же, как у дашборда (Google ADC).
+
+В Slack: пригласить бота в канал (`/invite @Puremetics Analyst`), затем `/report` (прошлый месяц) или `/report 2026-11`. Отчёт публикуется в канал; вопросы в треде под отчётом бот видит без упоминания, в других местах нужно `@Puremetics Analyst`. Неполный месяц сравнивается с теми же днями прошлого месяца.
+
+Треды и их факты хранятся в игнорируемой папке `.cache/agent/` (данные магазина). Socket Mode держит соединение, пока процесс запущен: для постоянной работы нужен всегда включённый хост (Cloud Run с минимум одним экземпляром или другой сервер).
+
 ## Deploy to Google Cloud Run (public demo, no login)
 
 Anyone with the link sees the data: there is no authentication yet (see SPEC.md, «Хостинг (демо)»). `Dockerfile` builds the client and runs `node server.js --production` on port 8080 with `HOST=0.0.0.0`; locally the server still binds to localhost. `.gcloudignore`/`.dockerignore` keep `.env`, `.cache/`, `data/` and keys out of the upload.
