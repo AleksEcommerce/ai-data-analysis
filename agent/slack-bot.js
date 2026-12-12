@@ -11,6 +11,22 @@ import { createThreadStore } from './thread-store.js';
 
 const WORKING = 'Смотрю данные, это займёт до минуты…';
 
+export const HELP_TEXT = [
+  '*Puremetics Analyst: что я умею*',
+  '• `/report`: отчёт за прошлый месяц в этот канал',
+  '• `/report 2026-11`: отчёт за указанный месяц (ГГГГ-ММ)',
+  '• Вопрос в треде под отчётом: отвечу без упоминания',
+  '• `@Puremetics Analyst вопрос`: в любом месте канала',
+  '',
+  '*Примеры вопросов*',
+  '• Почему упал средний чек?',
+  '• Как шли заказы новых клиентов по неделям?',
+  '• Сравни октябрь и сентябрь по категориям входа',
+  '',
+  '_Пока я вижу заказы, продажи, средний чек, новых и повторных клиентов и категории страниц входа. Товаров, остатков, скидок, сессий и рекламы в данных нет._',
+  '_Если меня нет в канале: /invite @Puremetics Analyst_',
+].join('\n');
+
 /** A message the shop owner can act on; details go to the log without secrets. */
 export function explainError(error) {
   if (error instanceof FactsError || error instanceof QueryError) return error.message;
@@ -53,6 +69,11 @@ export async function startSlackBot({
       return { ...result, metrics: result.metrics.map(({ note, ...metric }) => metric) };
     }
     throw new Error(`Неизвестный инструмент: ${name}`);
+  }
+
+  // Slack may reserve /help in some workspaces, so /analyst-help is registered as well.
+  for (const name of ['/help', '/analyst-help']) {
+    app.command(name, async ({ ack }) => { await ack({ response_type: 'ephemeral', text: HELP_TEXT }); });
   }
 
   app.command('/report', async ({ command, ack, respond, client }) => {
