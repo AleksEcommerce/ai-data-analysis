@@ -16,7 +16,11 @@
 
 ## Slack-агент (прототип)
 
-Бот «Puremetics Analyst» пишет ежемесячный отчёт и отвечает на вопросы в Slack. Числа считает код (`agent/facts.js`, тот же каталог и агрегация, что у дашборда), Claude только пишет текст (`agent/analyst.js`). Для вопросов у Claude есть инструменты `get_month_facts` и `query_metrics` поверх `metrics/`.
+Бот «Puremetics Analyst» пишет ежемесячный отчёт и отвечает на вопросы в Slack. Числа считает код (`agent/facts.js`, тот же каталог и агрегация, что у дашборда), Claude только пишет текст (`agent/analyst.js`) и вызывает инструменты из реестра `agent/tools/`: каждый инструмент — объект `{ name, description, input_schema, run }`, новая возможность агента добавляется новым модулем в реестр (`slack-bot.js`).
+
+Инструменты: `get_month_facts`, `query_metrics` (BigQuery, `agent/tools/metrics.js`) и, если в `.env` есть ключи магазина, `shopify_sales` (продажи по товарам, типам, промокодам, каналам, по дням), `shopify_sessions` (сессии, корзина, оформление, конверсия; источники трафика, страницы входа), `shopify_inventory` (заканчивающиеся и отрицательные остатки), `shopify_order_statuses` (отменённые, возвращённые, ожидающие оплаты заказы), `shopify_shopifyql` (произвольный отчёт по sales или sessions) — `agent/tools/shopify.js`. Персональные данные покупателей не запрашиваются.
+
+Shopify (`shopify/client.js`): только запросы на чтение, мутации блокируются в коде независимо от прав приложения. Ключи: `PUREMETICS_SHOPIFY_SHOP`, `PUREMETICS_SHOPIFY_CLIENT_ID`, `PUREMETICS_SHOPIFY_CLIENT_SECRET` (client credentials: приложение и магазин в одной организации Shopify; токен на 24 часа обновляется сам) или `PUREMETICS_SHOPIFY_ACCESS_TOKEN` для старого custom app. Префикс меняется через `AGENT_SHOPIFY_PREFIX`. Чистые продажи и заказы Shopify совпадают с витриной BigQuery (проверено на 22.11.2026).
 
 Запуск: `npm run bot` (отдельно от `npm start`). Нужны в `.env`: `ANTHROPIC_API_KEY` (Claude Console), `SLACK_BOT_TOKEN` (`xoxb-`), `SLACK_APP_TOKEN` (`xapp-`, Socket Mode, право `connections:write`); необязательно `ANTHROPIC_MODEL` (по умолчанию `claude-sonnet-5-5`). Данные берутся из BigQuery так же, как у дашборда (Google ADC).
 

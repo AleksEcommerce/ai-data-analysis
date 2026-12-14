@@ -11,4 +11,5 @@ if (missing.length) {
 const { startSlackBot } = await import('./agent/slack-bot.js');
 const app = await startSlackBot();
 console.log('Puremetics Analyst запущен (Socket Mode). В Slack: /report или вопрос в треде отчёта. Остановить: Ctrl+C.');
+console.log(`Инструменты агента: ${app.toolNames.join(', ')}`);
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, async () => { await app.stop().catch(() => {}); process.exit(0); });

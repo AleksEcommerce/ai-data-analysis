@@ -1,10 +1,9 @@
 // The analyst: Claude writes the monthly report and answers follow-up questions.
-// Numbers come only from agent/facts.js and from the query_metrics tool (same code as the dashboard).
+// Numbers come only from agent/facts.js and from the tools of agent/tools (registry): BigQuery metrics, Shopify.
 import Anthropic from '@anthropic-ai/sdk';
-import { METRICS, DIMENSIONS, BREAKDOWNS, LIMITS } from '../metrics/catalog.js';
 
 export const DEFAULT_MODEL = 'claude-sonnet-5-5';
-const MAX_TOOL_STEPS = 6;
+const MAX_TOOL_STEPS = 8;
 
 export const SYSTEM_PROMPT = `Ты аналитик интернет-магазина. Ты пишешь владельцу магазина в Slack по-русски: коротко, по делу, как опытный коллега.
 
@@ -16,65 +15,33 @@ export const SYSTEM_PROMPT = `Ты аналитик интернет-магаз�
 - Показатели со статусом provisional (предварительные) упоминай без категоричных выводов.
 - Причины изменений не выдумывай. Гипотезу помечай словом «возможно» и предлагай, что проверить.
 
+Источники данных:
+- Факты и query_metrics — витрина BigQuery (категория страницы входа, новые и повторные клиенты). Её чистые продажи и заказы совпадают с Shopify.
+- Инструменты shopify_* — данные магазина напрямую из Shopify: продажи по товарам, типам, промокодам и каналам; сессии, конверсия, источники трафика и страницы входа; остатки; статусы заказов. Если инструментов shopify_* нет в списке, магазин не подключён.
+- Когда главное изменение месяца непонятно по фактам (рост или падение, всплеск, падение выручки на единицу), проверь причину в Shopify: какие товары и промокоды дали изменение, откуда пришёл трафик, на какие страницы входили. Называй источник, если сравниваешь цифры из разных источников.
+- Персональные данные покупателей не запрашивай и не упоминай.
+
 Формат Slack: *жирный* одной звёздочкой с каждой стороны, списки «• » или «1. », без заголовков через #, без таблиц, без эмодзи.
 
 Ежемесячный отчёт строй так (не длиннее 1 300 знаков):
 1. Первая строка: *Магазин, месяц* и период сравнения в скобках.
 2. Общая картина в 2–3 предложениях: заказы, чистые продажи, средний чек с изменениями; кто дал рост или падение.
-3. *Обратить внимание*: 2–3 пункта, самое важное для решений владельца. Каждый пункт: что произошло (с числом), почему это важно, что проверить или сделать.
+3. *Обратить внимание*: 2–3 пункта, самое важное для решений владельца. Каждый пункт: что произошло (с числом), почему это важно, что проверить или сделать. Перед отчётом сделай до 4 запросов в Shopify, чтобы объяснить эти пункты (например, товары и промокоды, давшие рост, источники трафика в день всплеска).
 4. Строка оговорок курсивом (_так_): неполный месяц, спорные данные — только то, что влияет на выводы.
 5. Последняя строка: «Задайте вопрос в треде под этим сообщением».
 
-Отвечая на вопросы в треде: отвечай на заданный вопрос, коротко (обычно до 600 знаков). Если для ответа нужен другой разрез или период, вызови инструмент. Если вопрос про данные, которых нет (товары, остатки, реклама, сессии), так и скажи и предложи, что можно подключить.`;
-
-const metricIds = Object.keys(METRICS);
-const dimensionIds = Object.keys(DIMENSIONS);
-
-export const TOOLS = [
-  {
-    name: 'get_month_facts',
-    description: 'Готовая сводка за месяц в сравнении с предыдущим: ключевые показатели, новые и повторные клиенты, категории входа с наибольшим изменением, всплески по дням, оговорки. Используй для вопросов о другом месяце.',
-    input_schema: {
-      type: 'object',
-      properties: { month: { type: 'string', description: 'Месяц в формате ГГГГ-ММ, например 2026-10' } },
-      required: ['month'],
-    },
-  },
-  {
-    name: 'query_metrics',
-    description: `Запрос показателей магазина за произвольные периоды, с разрезом и фильтрами. Показатели: ${metricIds.map(id => `${id} (${METRICS[id].label})`).join(', ')}. Измерения: ${dimensionIds.map(id => `${id} (${DIMENSIONS[id].label}; значения: ${DIMENSIONS[id].values.map(v => v.key).join(', ')})`).join('; ')}. До ${LIMITS.maxRanges} периодов по ${LIMITS.maxDays} дней. Доли новых клиентов нельзя делить по типу клиента.`,
-    input_schema: {
-      type: 'object',
-      properties: {
-        metrics: { type: 'array', items: { type: 'string', enum: metricIds }, minItems: 1, maxItems: LIMITS.maxMetrics },
-        breakdown: { type: 'string', enum: BREAKDOWNS, description: 'none, разбивка по времени (day, week, month) или по измерению' },
-        split: { type: 'string', enum: dimensionIds, description: 'Дополнительная разбивка на серии по измерению (необязательно)' },
-        filters: {
-          type: 'object',
-          description: 'Фильтры: измерение -> список значений',
-          properties: Object.fromEntries(dimensionIds.map(id => [id, { type: 'array', items: { type: 'string' } }])),
-        },
-        ranges: {
-          type: 'array', minItems: 1, maxItems: LIMITS.maxRanges,
-          items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } }, required: ['from', 'to'] },
-          description: 'Периоды с датами ГГГГ-ММ-ДД включительно',
-        },
-      },
-      required: ['metrics', 'ranges'],
-    },
-  },
-];
+Отвечая на вопросы в треде: отвечай на заданный вопрос, коротко (обычно до 600 знаков). Если для ответа нужен другой разрез, период или данные магазина, вызови инструмент. Если нужных данных нет ни в одном инструменте (например, расходы на рекламу), так и скажи и предложи, что можно подключить.`;
 
 const textOf = message => message.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
 
 /**
  * Runs Claude with tools until it answers in text.
- * @param {{ client: Anthropic, model: string, messages: object[], executeTool: (name: string, input: object) => Promise<unknown> }} options
+ * @param {{ client: Anthropic, model: string, messages: object[], tools: object[], executeTool: (name: string, input: object) => Promise<unknown> }} options
  */
-export async function runAnalyst({ client, model = DEFAULT_MODEL, messages, executeTool, maxTokens = 2000 }) {
+export async function runAnalyst({ client, model = DEFAULT_MODEL, messages, tools = [], executeTool, maxTokens = 2000 }) {
   const history = [...messages];
   for (let step = 0; step <= MAX_TOOL_STEPS; step++) {
-    const response = await client.messages.create({ model, max_tokens: maxTokens, system: SYSTEM_PROMPT, tools: TOOLS, messages: history });
+    const response = await client.messages.create({ model, max_tokens: maxTokens, system: SYSTEM_PROMPT, ...(tools.length ? { tools } : {}), messages: history });
     if (response.stop_reason !== 'tool_use' || step === MAX_TOOL_STEPS) {
       const text = textOf(response);
       if (text) return text;

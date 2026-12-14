@@ -148,7 +148,7 @@ export function buildMonthlyFacts(rows, { month, today, shop = 'Puremetics' }) {
   notes.push(`Категория входа: ${DIMENSIONS.entry_category.note}`);
   notes.push(`Тип клиента: ${DIMENSIONS.customer_segment.note}`);
   for (const id of ['net_sales', 'aov']) notes.push(`${METRICS[id].label}: ${METRICS[id].note}`);
-  notes.push('В данных нет товаров, скидок, сессий и расходов на рекламу: причины изменений по ним не определить.');
+  notes.push('В витрине BigQuery нет товаров, промокодов, сессий и остатков: их дают инструменты shopify_*, если магазин подключён. Расходов на рекламу нет нигде.');
 
   return {
     shop,
