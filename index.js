@@ -11,6 +11,8 @@ dotenv.config({ path: fileURLToPath(new URL('.env', import.meta.url)), quiet: tr
 
 let token;
 let analytics;
+// Read-only scopes: reports (ShopifyQL) for the dashboard; orders, products and inventory for the Slack agent.
+const SHOPIFY_SCOPES = ['read_reports', 'read_orders', 'read_products', 'read_inventory'];
 const clientId = process.env.SHOPIFY_CLIENT_ID?.trim();
 const clientSecret = process.env.SHOPIFY_CLIENT_SECRET?.trim();
 
@@ -186,7 +188,7 @@ function startServer() {
     pendingStates.set(state, Date.now() + 10 * 60_000);
     res.cookie('oauth_state', state, { httpOnly: true, sameSite: 'lax', maxAge: 10 * 60_000, path: '/auth' });
     const url = new URL(`https://${shop}/admin/oauth/authorize`);
-    url.search = new URLSearchParams({ client_id: clientId, scope: 'read_reports', redirect_uri: callbackUrl, state }).toString();
+    url.search = new URLSearchParams({ client_id: clientId, scope: SHOPIFY_SCOPES.join(','), redirect_uri: callbackUrl, state }).toString();
     res.redirect(url.toString());
   });
 
@@ -222,9 +224,12 @@ function startServer() {
       await saveToken();
       console.log('OAuth successful');
       console.log('Granted scopes:', safe(result.scope || '(none)'));
-      if (!(result.scope || '').split(',').map(scope => scope.trim()).includes('read_reports')) {
+      const granted = (result.scope || '').split(',').map(scope => scope.trim());
+      if (!granted.includes('read_reports')) {
         fail('Permission error', 'Missing read_reports scope. Enable it in the existing app configuration and authorize again.');
       }
+      const missing = SHOPIFY_SCOPES.filter(scope => !granted.includes(scope));
+      if (missing.length) console.warn(`Not granted (needed by the Slack agent): ${missing.join(', ')}. Add them to the app version in the Dev Dashboard, release it and open /auth again.`);
       analytics = await runAnalytics(shop, version);
       res.redirect('/orders');
     } catch (error) {

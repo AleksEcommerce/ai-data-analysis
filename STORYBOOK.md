@@ -23,6 +23,16 @@
 
 **Commit:** `[STORY-020] Add sign-in, roles, clients and server-side boards`.
 
+## 2026-12-14 · STORY-021 · Права Shopify только на чтение для агента
+
+**Результат:** старый сервер (`index.js`) при авторизации в Shopify запрашивает `read_reports`, `read_orders`, `read_products`, `read_inventory` и предупреждает, каких прав не выдали. Выяснено: магазин из `.env` (`wdbywq-vr.myshopify.com`) — iLera, приложение «iLera Data - analys» (разработчик Aleks.Ecommerce), сейчас только `read_reports`. Магазин Puremetics — `puremetics-shop.myshopify.com`; для него в `.env` заведены `PUREMETICS_SHOPIFY_*` (client credentials приложения Puremetics). `seed` больше не записывает Puremetics адрес магазина iLera.
+
+**Проверка:** запрос к Shopify с текущим токеном iLera (только чтение) вернул магазин, приложение и права. Обмен client credentials для Puremetics пока не прошёл: Shopify ответил `app_not_installed`, затем `application_cannot_be_found`; ждём верную пару ключей от владельцев приложения.
+
+**Риски и ограничения:** новые права iLera появятся только после новой версии приложения в Dev Dashboard и повторной авторизации. Client credentials работают, только если приложение и магазин в одной организации Shopify.
+
+**Commit:** `[STORY-021] Request read-only Shopify scopes for the agent`.
+
 ## 2026-12-12 · STORY-019 · Команда /help в Slack-агенте
 
 **Результат:** команда `/help` (и запасная `/analyst-help`, если в воркспейсе `/help` занята) показывает вызвавшему список команд агента, примеры вопросов и какие данные агент пока не видит. Ответ виден только вызвавшему, в канал ничего не публикуется. Команда создаётся владельцем в настройках Slack-приложения (Slash Commands); README дополнен.
