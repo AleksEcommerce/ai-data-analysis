@@ -5,6 +5,8 @@ import './styles.css';
 import AnalyticsPage from './analytics/AnalyticsPage';
 import DashboardPage from './dashboard/DashboardPage';
 import { AppHeader } from './AppHeader';
+import { AccountGate } from './account/AccountGate';
+import { authHeaders } from './account/session';
 
 type Period = { from: string; to: string };
 type Report = { source: string; period: Period; fetched_at: string; row_count: number; cache: { enabled: boolean; hit: boolean; day: string; time_zone: string }; rows: Record<string, unknown>[] };
@@ -27,7 +29,7 @@ function App() {
     const params = new URLSearchParams(selected ?? {});
     if (selected) history.replaceState(null, '', `/bigquery-report?${params}`);
     try {
-      const response = await fetch(`/api/bigquery-report${refresh ? '/refresh' : ''}?${params}`, { method: refresh ? 'POST' : 'GET', signal: current.signal });
+      const response = await fetch(`/api/bigquery-report${refresh ? '/refresh' : ''}?${params}`, { method: refresh ? 'POST' : 'GET', signal: current.signal, headers: await authHeaders() });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || 'Не удалось получить данные.');
       setReport(body);
@@ -53,4 +55,4 @@ function App() {
 }
 const routes: Record<string, () => React.ReactElement> = { '/': DashboardPage, '/dashboard': DashboardPage, '/analytics-preview': AnalyticsPage, '/bigquery-report': App };
 const Page = routes[location.pathname] ?? App;
-createRoot(document.getElementById('root')!).render(<><AppHeader/><Page/></>);
+createRoot(document.getElementById('root')!).render(<AccountGate><AppHeader/><Page/></AccountGate>);

@@ -1,0 +1,16 @@
+.acc-center{min-height:70vh;display:grid;place-items:center;padding:24px}
+.acc-card{background:#fff;border:1px solid #e1e5e9;border-radius:12px;padding:28px;max-width:420px;width:100%;display:grid;gap:14px}
+.acc-card h1{font-size:24px;margin:0}
+.acc-card p{margin:0}
+.acc-form label{display:grid;gap:6px;font-size:13px;color:#243740}
+.acc-form input{width:100%}
+.acc-muted{color:#52616c;font-size:13px}
+.acc-error{color:#8b2020;font-size:13px}
+.acc-button{justify-self:start}
+.acc-button--ghost{background:#fff;color:#285e43;border-color:#d5dce1;padding:6px 12px}
+.acc-bar{margin-left:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.acc-select{display:flex;gap:6px;align-items:center;font-size:12px;color:#52616c}
+.acc-select select{font:inherit;font-size:13px;border:1px solid #d5dce1;border-radius:7px;padding:6px 8px;background:#fff;color:#243740}
+.acc-email{display:flex;gap:6px;align-items:center}
+.acc-role{background:#e7f2eb;color:#285e43;border-radius:999px;padding:1px 8px;font-size:11px}
+@media(max-width:600px){.acc-bar{margin-left:0}}

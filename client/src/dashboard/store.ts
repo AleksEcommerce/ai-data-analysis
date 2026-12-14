@@ -36,6 +36,8 @@ export type DashboardState = {
   /** Moves a widget inside or between sections; its own settings travel with it, the rest is inherited from the target. */
   moveWidget(widgetId: string, toSectionId: string, toIndex: number): void;
   resetLayout(): void;
+  /** Replaces the whole page (moving a board saved in this browser to the server); undoable. */
+  replacePage(page: Page): void;
   dismissNotice(): void;
 };
 
@@ -56,10 +58,27 @@ export function browserStorage(): KeyValueStorage | null {
   try { return globalThis.localStorage ?? null; } catch { return null; }
 }
 
-export function createDashboardStore({ today, storage = browserStorage() }: { today: string; storage?: KeyValueStorage | null }): StoreApi<DashboardState> {
+/** A valid page saved in this browser before boards moved to the server, or null. */
+export function readLocalPage(storage: KeyValueStorage | null = browserStorage()): Page | null {
+  try { const raw = storage?.getItem(STORAGE_KEY); return raw ? parsePage(JSON.parse(raw)) : null; } catch { return null; }
+}
+
+/**
+ * remote: the board comes from the server and every change is handed to onChange (saved there);
+ * the browser storage is then not used. Without remote the page lives in localStorage (no sign-in).
+ */
+export type RemoteSource = { page: unknown | null; onChange(page: Page): void };
+
+export function createDashboardStore({ today, storage = browserStorage(), remote }: { today: string; storage?: KeyValueStorage | null; remote?: RemoteSource }): StoreApi<DashboardState> {
   let initial: Page = defaultPage(today);
   let notice: DashboardState['notice'] = null;
-  try {
+  if (remote) {
+    if (remote.page !== null) {
+      const saved = parsePage(remote.page);
+      if (saved) initial = saved;
+      else notice = 'outdated';
+    }
+  } else try {
     const raw = storage?.getItem(STORAGE_KEY);
     if (raw) {
       const saved = parsePage(JSON.parse(raw));
@@ -148,6 +167,7 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
         return p;
       }),
       resetLayout: () => { update(() => defaultPage(today)); set({ notice: null }); },
+      replacePage: page => update(() => structuredClone(page)),
       dismissNotice: () => set({ notice: null }),
     };
   });
@@ -155,6 +175,7 @@ export function createDashboardStore({ today, storage = browserStorage() }: { to
   // Persist every change; storage errors (private mode, quota) do not break the dashboard.
   store.subscribe((state, previous) => {
     if (state.page === previous.page) return;
+    if (remote) { remote.onChange(state.page); return; }
     try { storage?.setItem(STORAGE_KEY, JSON.stringify(state.page)); } catch { /* keep working in memory */ }
   });
   return store;

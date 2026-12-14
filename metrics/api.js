@@ -13,6 +13,7 @@ export function registerMetricsApi(app, {
   loader,
   directory = fileURLToPath(new URL('../.cache/metrics', import.meta.url)),
   now = () => new Date(),
+  guard = [], // middleware run before every route (sign-in and store access when accounts are enabled)
 } = {}) {
   const { cache, load, timeZone, today, fixtureFile, rowsFor } = createMetricsRuntime({ env, loader, directory, now });
   const headers = res => {
@@ -25,12 +26,12 @@ export function registerMetricsApi(app, {
     ...(fixtureFile && load.coverage ? { fixture_coverage: await load.coverage().catch(() => null) } : {}),
   });
 
-  app.get('/api/catalog', async (req, res) => {
+  app.get('/api/catalog', ...guard, async (req, res) => {
     headers(res);
     res.json({ ...publicCatalog(), time_zone: timeZone(), today: today(), source_mode: await sourceInfo() });
   });
 
-  app.post('/api/query', express.json({ limit: '16kb' }), async (req, res) => {
+  app.post('/api/query', ...guard, express.json({ limit: '16kb' }), async (req, res) => {
     headers(res);
     let query;
     try { query = parseQuery(req.body); }
@@ -59,7 +60,7 @@ export function registerMetricsApi(app, {
   });
 
   // Explicit reload of a period from the source (the dashboard "Обновить" button).
-  app.post('/api/query/refresh', express.json({ limit: '4kb' }), async (req, res) => {
+  app.post('/api/query/refresh', ...guard, express.json({ limit: '4kb' }), async (req, res) => {
     headers(res);
     const { from, to } = req.body ?? {};
     if (!isValidDate(from) || !isValidDate(to) || from > to || dayCount(from, to) > LIMITS.maxDays) {

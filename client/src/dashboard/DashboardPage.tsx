@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { useStore, type StoreApi } from 'zustand';
 import { errorMessage, mergePeriods, queryClient, refreshPeriods, useCatalog, type Catalog } from './api';
 import { LOCALES, useLocale, useT } from '../i18n';
-import { createDashboardStore, type DashboardState } from './store';
+import { createDashboardStore, readLocalPage, type DashboardState } from './store';
+import { createBoardSaver, fetchBoard, httpPut, type RemoteBoard, type SaveStatus } from './remote';
+import { useSession } from '../account/session';
 import { resolveContext } from './model';
 import { describeRange } from './dates';
 import { formatDay, formatPeriod, formatTime } from './format';
@@ -25,16 +27,30 @@ import './dashboard.css';
 export default function DashboardRoot() {
   const t = useT();
   useEffect(() => { document.title = t.app.documentTitle; }, [t]);
-  return <QueryClientProvider client={queryClient}><DashboardLoader/></QueryClientProvider>;
+  // Switching the client or store remounts the board with that store's layout and data.
+  const storeKey = useSession(s => s.selection ? `${s.selection.clientId}/${s.selection.storeId}` : 'local');
+  return <QueryClientProvider client={queryClient}><DashboardLoader key={storeKey}/></QueryClientProvider>;
 }
 
 function DashboardLoader() {
   const catalog = useCatalog();
   const t = useT();
-  if (catalog.isPending) return <div className="db-shell"><main className="db-main"><div className="db-skeleton db-skeleton--page" aria-label={t.common.loading}/></main></div>;
-  if (catalog.isError || !catalog.data) return <div className="db-shell"><main className="db-main"><div className="db-error" role="alert"><p>{errorMessage(catalog.error)}</p><button type="button" onClick={() => catalog.refetch()}>{t.common.retry}</button></div></main></div>;
-  return <Board catalog={catalog.data}/>;
+  const selection = useSession(s => s.status === 'signedIn' ? s.selection : null);
+  const board = useQuery({
+    queryKey: ['board', selection?.clientId, selection?.storeId],
+    queryFn: ({ signal }) => fetchBoard(selection!, signal),
+    enabled: selection !== null,
+    staleTime: Infinity, gcTime: 0, // read once per mount: later edits are saved, not refetched
+  });
+  const loading = <div className="db-shell"><main className="db-main"><div className="db-skeleton db-skeleton--page" aria-label={t.common.loading}/></main></div>;
+  const failed = (error: unknown, retry: () => void) => <div className="db-shell"><main className="db-main"><div className="db-error" role="alert"><p>{errorMessage(error)}</p><button type="button" onClick={retry}>{t.common.retry}</button></div></main></div>;
+  if (catalog.isPending || (selection && board.isPending)) return loading;
+  if (catalog.isError || !catalog.data) return failed(catalog.error, () => catalog.refetch());
+  if (selection && (board.isError || !board.data)) return failed(board.error, () => board.refetch());
+  return <Board catalog={catalog.data} remote={selection && board.data ? board.data : null}/>;
 }
+
+const IMPORT_DISMISSED_KEY = 'puremetics.dashboard.importDismissed';
 
 /** Sections sit side by side only above 1200px (see dashboard.css). */
 function useMediaQuery(query: string) {
@@ -61,8 +77,23 @@ function allPeriods(page: Page, today: string): Period[] {
   }));
 }
 
-function Board({ catalog }: { catalog: Catalog }) {
-  const store = useMemo(() => createDashboardStore({ today: catalog.today }), [catalog.today]);
+function Board({ catalog, remote }: { catalog: Catalog; remote: RemoteBoard | null }) {
+  const selection = useSession(s => s.selection);
+  const me = useSession(s => s.me);
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
+  const saver = useMemo(() => remote && selection ? createBoardSaver({ put: httpPut(selection), version: remote.version, onStatus: setSaveStatus }) : null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [remote]);
+  const store = useMemo(() => createDashboardStore({ today: catalog.today, ...(remote && saver ? { remote: { page: remote.page, onChange: page => saver.save(page) } } : {}) }), [catalog.today, remote, saver]);
+  useEffect(() => { const flush = () => saver?.flush(); addEventListener('pagehide', flush); return () => { removeEventListener('pagehide', flush); flush(); }; }, [saver]);
+  // A board set up in this browser before sign-in existed can be moved to the server once.
+  const [localPage, setLocalPage] = useState(() => {
+    if (!remote || remote.page !== null) return null;
+    try { if (localStorage.getItem(IMPORT_DISMISSED_KEY)) return null; } catch { /* ignore */ }
+    return readLocalPage();
+  });
+  const dismissImport = () => { setLocalPage(null); try { localStorage.setItem(IMPORT_DISMISSED_KEY, '1'); } catch { /* ignore */ } };
+  const viewedClient = me?.role === 'admin' && selection ? me.clients.find(c => c.id === selection.clientId)?.name : null;
   const page = useLocalizedPage(store);
   const notice = useStore(store, s => s.notice);
   const t = useT();
@@ -197,6 +228,7 @@ function Board({ catalog }: { catalog: Catalog }) {
         <div className="db-actions">
           {catalog.source_mode.mode === 'fixture' && <span className="db-badge db-badge--warn" title="METRICS_FIXTURE_FILE">{t.app.devMode}</span>}
           {refresh.done && !refresh.busy && <span className="db-muted">{t.app.updatedAt(refresh.done)}</span>}
+          {(saveStatus === 'saving' || saveStatus === 'saved') && <span className="db-muted" role="status">{saveStatus === 'saving' ? t.account.saving : t.account.saved}</span>}
           {canUndo && <button type="button" className="db-button db-button--ghost" onClick={() => store.getState().undo()} title={t.app.undoTitle}>{t.app.undo}</button>}
           <button type="button" className={`db-button ${editing ? '' : 'db-button--ghost'}`} aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? t.app.done : t.app.configure}</button>
           <button type="button" className="db-button" onClick={reload} disabled={refresh.busy}>{refresh.busy ? t.app.refreshing : t.app.refresh}</button>
@@ -212,6 +244,10 @@ function Board({ catalog }: { catalog: Catalog }) {
     </div>
     <main className="db-main">
       {refresh.error && <div className="db-error" role="alert"><p>{refresh.error}</p></div>}
+      {saveStatus === 'conflict' && <div className="db-banner" role="alert">{t.account.conflict} <button type="button" className="db-link" onClick={() => location.reload()}>{t.account.reloadBoard}</button></div>}
+      {saveStatus === 'error' && <div className="db-banner" role="alert">{t.account.saveError} <button type="button" className="db-link" onClick={() => saver?.retry()}>{t.account.saveRetry}</button></div>}
+      {localPage && <div className="db-banner db-banner--info" role="status">{t.account.importLocal} <button type="button" className="db-link" onClick={() => { store.getState().replacePage(localPage); dismissImport(); }}>{t.account.importLocalDo}</button> <button type="button" className="db-link" onClick={dismissImport}>{t.account.importLocalSkip}</button></div>}
+      {viewedClient && <p className="db-banner db-banner--info">{t.account.adminViewing(viewedClient)}</p>}
       {notice && <div className="db-banner" role="status">{notice === 'outdated' ? t.app.noticeOutdated : t.app.noticeUnreadable} <button type="button" className="db-link" onClick={() => store.getState().dismissNotice()}>{t.app.noticeOk}</button></div>}
       <p className="db-banner db-banner--info">{t.app.alphaNote}</p>
       <DndContext sensors={sensors} collisionDetection={collision}

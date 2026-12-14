@@ -1,5 +1,19 @@
 # Shopify Analytics POC
 
+## Вход и кабинеты клиентов (этап 1)
+
+С `FIREBASE_PROJECT_ID` в `.env` дашборд и все данные доступны только после входа (Firebase Authentication, email и пароль). Регистрации нет: пользователей создаёт администратор в Firebase Console → Authentication → Users. Админы перечислены в `ADMIN_EMAILS` и видят всех клиентов; остальные пользователи видят только клиентов, к которым им дан доступ. Сервер проверяет токен Firebase и доступ к клиенту на каждом запросе (`accounts/`).
+
+Модель: клиент → магазины; доска у каждого магазина своя и хранится в Firestore проекта продукта, а не в браузере. Клиент и админ видят одну доску; каждое сохранение получает новую версию и запись в истории (кто и когда), устаревшая версия отклоняется (409), и браузер предлагает загрузить актуальную. Доску, настроенную раньше в браузере, можно один раз перенести на сервер (баннер на пустой доске).
+
+Первый запуск:
+1. `.env`: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID` (Firebase → Project settings → Your apps → Config), `ADMIN_EMAILS`.
+2. Доступ сервера к Firestore: локально Google ADC (`gcloud auth application-default login`) под аккаунтом с доступом к проекту продукта; запросы к Firestore идут с квотой этого проекта, BigQuery по-прежнему с `puremetics-metrics`.
+3. `npm run accounts -- seed` создаёт клиента `puremetics` с магазином `main`.
+4. Доступ пользователю клиента: создать пользователя в Firebase, затем `npm run accounts -- add-member <email> puremetics`. Проверить: `npm run accounts -- list`.
+
+`/api/bigquery-report` доступен только админам. `AUTH_DISABLED=true` выключает вход локально (как раньше, доска в браузере).
+
 ## Slack-агент (прототип)
 
 Бот «Puremetics Analyst» пишет ежемесячный отчёт и отвечает на вопросы в Slack. Числа считает код (`agent/facts.js`, тот же каталог и агрегация, что у дашборда), Claude только пишет текст (`agent/analyst.js`). Для вопросов у Claude есть инструменты `get_month_facts` и `query_metrics` поверх `metrics/`.

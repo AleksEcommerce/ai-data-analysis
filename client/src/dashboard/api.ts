@@ -5,6 +5,7 @@ import type { QueryBody } from './model';
 import { m, useT, type Messages } from '../i18n';
 import type { Unit, Value } from './format';
 import type { DimensionId, Period } from './types';
+import { authHeaders, useSession } from '../account/session';
 
 export type Status = 'observed' | 'provisional' | 'confirmed';
 export type CatalogMetric = { id: string; label: string; unit: Unit; status: Status; note: string; additive: boolean; ignores_filters: string[]; disallowed_dimensions: string[] };
@@ -38,6 +39,7 @@ export function errorMessage(error: unknown): string {
   const t = m();
   if (error instanceof ApiError) {
     if (error.code === 'source_unavailable') return t.errors.source_unavailable;
+    if (error.code === 'unauthenticated') return t.account.sessionExpired;
     if (error.code === 'invalid_query') return `${t.errors.invalid_query}: ${error.message}`;
     if (!error.code) return error.message;
   }
@@ -45,7 +47,7 @@ export function errorMessage(error: unknown): string {
 }
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(url, { ...init, headers: { 'content-type': 'application/json', ...init?.headers } });
+  const response = await fetch(url, { ...init, headers: { 'content-type': 'application/json', ...(await authHeaders()), ...init?.headers } });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new ApiError(body.error || m().errors.server(response.status), response.status, body.code);
   return body as T;
@@ -57,7 +59,7 @@ export const queryClient = new QueryClient({
       staleTime: 5 * 60 * 1000,
       refetchOnWindowFocus: false,
       // Validation errors (400) will not succeed on retry.
-      retry: (count, error) => !(error instanceof ApiError && error.status === 400) && count < 1,
+      retry: (count, error) => !(error instanceof ApiError && [400, 401, 403, 404, 409].includes(error.status)) && count < 1,
     },
   },
 });
@@ -95,17 +97,22 @@ export function localizeResult(result: QueryResult, t: Messages): QueryResult {
   };
 }
 
+/** Data of different stores never share a cache entry. */
+const useStoreKey = () => useSession(s => s.selection ? `${s.selection.clientId}/${s.selection.storeId}` : 'local');
+
 export function useCatalog() {
   const t = useT();
-  const query = useQuery({ queryKey: ['catalog'], queryFn: ({ signal }) => request<Catalog>('/api/catalog', { signal }), staleTime: 60 * 1000 });
+  const store = useStoreKey();
+  const query = useQuery({ queryKey: ['catalog', store], queryFn: ({ signal }) => request<Catalog>('/api/catalog', { signal }), staleTime: 60 * 1000 });
   const data = useMemo(() => query.data && localizeCatalog(query.data, t), [query.data, t]);
   return { ...query, data } as typeof query;
 }
 
 export function useMetrics(body: QueryBody | null) {
   const t = useT();
+  const store = useStoreKey();
   const query = useQuery({
-    queryKey: ['metrics', body],
+    queryKey: ['metrics', store, body],
     queryFn: ({ signal }) => request<QueryResult>('/api/query', { method: 'POST', body: JSON.stringify(body), signal }),
     enabled: body !== null,
     placeholderData: previous => previous, // keep the old chart while a new period loads
