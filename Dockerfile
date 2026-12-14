@@ -14,6 +14,8 @@ COPY --from=build /app/dist ./dist
 COPY package.json server.js bigquery-report.js report-cache.js ./
 COPY config ./config
 COPY metrics ./metrics
+# Sign-in, roles and server-side boards (Firebase Auth + Firestore of the product project)
+COPY accounts ./accounts
 # The daily BigQuery cache (.cache/) is written at runtime; Cloud Run keeps it only while the instance lives.
 RUN mkdir -p .cache && chown -R node:node /app
 USER node

@@ -23,6 +23,16 @@
 
 **Commit:** `[STORY-022] Give the Slack agent read-only Shopify tools`.
 
+## 2026-12-14 · STORY-023 · Образ для Cloud Run со входом
+
+**Результат:** `Dockerfile` копирует `accounts/`, без которой новая версия сервера не запускается. Выяснено: сайт — сервис Cloud Run `ai-data-analysis` (europe-west1) в проекте «My First Project» (`project-b56c0646-1716-4e31-aed`), выкладывается автоматически триггером Cloud Build из ветки `feature/react-alpha-1`. Сборки после STORY-017 падали на шаге Deploy: у сервисного аккаунта `132715338793-compute@developer.gserviceaccount.com` не было права `iam.serviceAccounts.actAs`; владелец выдал роль Service Account User, повтор сборки `64d8ff6` прошёл, сайт обновился. Переменные Firebase и `ADMIN_EMAILS` заданы в сервисе.
+
+**Проверка:** сборка коммита `64d8ff6` воспроизведена локально (`npm ci`, `npm run build`); после выдачи роли сборка в Cloud Build зелёная, сайт отвечает. Сборка образа с `accounts/` в Docker не запускалась (Docker в этой среде нет).
+
+**Риски и ограничения:** до выкладки этой ветки данные на сайте открыты без входа. Для входа на сайте нужны роль Cloud Datastore User для сервисного аккаунта в `shop-analyst` и адрес сайта в Authorized domains Firebase.
+
+**Commit:** `[STORY-023] Include accounts in the Cloud Run image`.
+
 ## 2026-12-14 · STORY-020 · Вход, роли, клиенты и доска на сервере
 
 **Результат:** с `FIREBASE_PROJECT_ID` в `.env` дашборд и данные доступны только после входа (Firebase Authentication, email и пароль, без регистрации; пользователей создаёт администратор). Роли: админы из `ADMIN_EMAILS` видят всех клиентов, остальные — только клиентов из своей записи `members/{email}`. Сервер проверяет ID-токен Firebase и доступ к клиенту на каждом запросе (`accounts/`); `/api/catalog`, `/api/query`, `/api/query/refresh` требуют вход и выбранный магазин (заголовок `x-store`), `/api/bigquery-report` — только админ. Модель «клиент → магазины» в Firestore проекта продукта `shop-analyst` (europe-west3); заведены клиент `puremetics` и магазин `main` (`npm run accounts -- seed | add-member | remove-member | list`). Доска хранится на сервере у каждого магазина: клиент и админ видят одну доску, каждое сохранение увеличивает версию и пишет историю (кто и когда, `board_history`), устаревшая версия отклоняется (409) с предложением загрузить актуальную; сохранение с паузой 0,7 с, одна запись за раз. В браузере: форма входа (RU/EN/DE), выбор клиента и магазина в шапке, email с меткой «админ», выход; баннер для админа о том, что клиент увидит изменения; одноразовый перенос доски, сохранённой раньше в браузере. Без `FIREBASE_PROJECT_ID` или с `AUTH_DISABLED=true` всё работает как раньше без входа. Зависимости: `firebase` 12 (браузер), `firebase-admin` 13 и `@google-cloud/firestore` 7 (работают на Node 20); версии внутренних пакетов `@firebase/*` сведены через `overrides`, иначе в браузере две копии реестра компонентов и ошибка «Component auth has not been registered». `.env.example` и README дополнены.
